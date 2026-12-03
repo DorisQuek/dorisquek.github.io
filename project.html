@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same voice as Archive, Teaching and Conversations
+   IDEA one project read as an index card: what it is, how it was done, what came of it, who made it
+   PICTURE the project's five focus marks (the Archive spine, in miniature) beside its photographs
+   COLOUR white ground, near-black ink, warm grey; platform colours as small chips; yellow only for hover on focus
+   TYPE Inter with Noto Sans TC
+   LAYOUT 12 modules between 72px margins: section label in modules 1–3, text in 4–9, facts in 10–12; below 1100px everything stacks
+   DATA more.js (more detail) and less.js (less detail); ?p=<id> */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--hi:#f3ff00;--m:72px;--tbc:#1d47a8;--tbcbg:#e3ecff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0}
+nav.g{min-height:44px;padding-top:6px;font-size:10px;white-space:nowrap;align-items:center}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.u:hover,a.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tbc{color:var(--tbc);background:var(--tbcbg);padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.crumb{font-size:10px;color:var(--mute);padding:26px 0 0;align-items:center}
+.crumb a:hover{color:var(--ink)}
+.head{padding:18px 0 32px;align-items:start}
+.ti{grid-column:1/span 3;padding-right:24px}
+h1{margin:0;font-size:19px;line-height:22px;font-weight:700}
+h1 .zh{display:block;font-weight:500;margin-top:2px}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.plat{margin-top:14px;font-size:10px;line-height:15px}
+.plat b{font-weight:500;padding:2px 4px;margin:0 -4px;background:var(--hl)}
+.plat div+div{margin-top:5px}
+.quote{grid-column:4/span 6;margin:0;font-size:15px;line-height:1.5;padding-right:24px}
+.quote.q{font-size:19px;line-height:1.35;font-weight:500}
+.fm{grid-column:10/span 3;font-size:10px}
+.fm .lab{display:block;font-size:11px;font-weight:700;margin-bottom:6px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;min-height:22px;border-top:1px solid var(--rule)}
+.fr:last-child{border-bottom:1px solid var(--rule)}
+.fr span{padding:1px 4px;margin-left:-4px;justify-self:start}
+.fr:hover span{background:var(--hi)}
+.fr i{justify-self:center;display:block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--ink);box-sizing:border-box}
+.fr i.s{background:none}.fr i.n{border:0;background:none}
+.fr.L span,.fr:has(i.s) span{font-weight:500}
+
+/* photos */
+.ph{position:relative;background:#fff;height:min(76vh,54vw)}
+.ph img.main{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ph img.main.tall{object-fit:contain}
+.ph .nb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.ph .nb.l{left:16px}.ph .nb.r{right:16px}
+.ph .ct{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.9);font-size:10px;padding:3px 7px}
+.ph.empty{display:flex;align-items:flex-end;padding:18px;border:1px solid var(--rule);background:#fff;height:min(40vh,30vw)}
+.ph.empty span{font-size:11px;color:var(--mute)}
+.th{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.th button{flex:0 0 auto;width:76px;height:52px;background:#fff;outline:1px solid var(--rule);outline-offset:-1px;opacity:.45;transition:opacity .2s}
+.th button[aria-current=true],.th button:hover{opacity:1}
+.th img{width:100%;height:100%;object-fit:cover}
+
+/* sections */
+section.s{border-top:1px solid var(--ink);margin-top:56px;padding-top:26px;align-items:start}
+.s>h2{grid-column:1/span 3;margin:0;font-size:19px;line-height:22px;font-weight:700;padding-right:24px}
+.s>h2 small{display:block;font-size:10px;font-weight:400;font-style:italic;color:var(--mute);margin-top:6px;line-height:15px}
+.txt{grid-column:4/span 6;padding-right:24px}
+.txt p{margin:0 0 20px;font-size:15px;line-height:1.55;max-width:62ch}
+.txt .lb{display:block;font-size:10px;color:var(--mute);margin-bottom:4px}
+.facts{grid-column:10/span 3;margin:0;font-size:11px}
+.facts div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--rule)}
+.facts div:last-child{border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.facts i{display:inline-block;width:12px;height:7px;margin-right:6px;vertical-align:0}
+.full{grid-column:4/span 9}
+.rows{font-size:11px}
+.rw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:baseline;padding:7px 0;border-top:1px solid var(--rule)}
+.rw:last-child{border-bottom:1px solid var(--rule)}
+.rw .a{grid-column:1/span 2;color:var(--mute);padding-right:12px}
+.rw .b{grid-column:3/span 3;font-size:13px;padding-right:16px}
+.rw .c{grid-column:6/span 4;color:#3a3a38}
+.rw.cr .b{grid-column:3/span 7;font-size:11px;color:#3a3a38;line-height:1.55}
+.rw.cr .a{color:var(--ink);font-weight:500}
+.links .rw .b{grid-column:3/span 7}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.vids video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.note{font-size:11px;color:var(--mute);margin:12px 0 0}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dg button{border:1px solid var(--rule);background:#fff;aspect-ratio:4/3;padding:10px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.dg button:hover{border-color:var(--ink)}
+.dg img{max-width:100%;max-height:100%;object-fit:contain}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card .im{display:block;aspect-ratio:4/3;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;position:relative}
+.card .im em{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font-style:normal;font-size:11px;color:var(--mute);border:1px solid var(--rule);background:#fff}
+.card img{position:relative;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .4s,transform .5s}
+.card:hover img{filter:none;transform:scale(1.03)}
+.card .t{display:block;font-size:13px;margin-top:10px}
+.card .m{display:block;font-size:10px;color:var(--mute);margin-top:2px}
+.card:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pn{border-top:1px solid var(--ink);margin-top:56px;padding:16px 0 48px;font-size:11px;align-items:start}
+.pn a{display:block}.pn small{display:block;font-size:10px;color:var(--mute);margin-bottom:3px}
+.pn b{font-weight:500;font-size:13px}
+.pn a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.missing{padding:120px 0;font-size:15px}
+.lbx{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:20;display:none;align-items:center;justify-content:center;padding:56px 72px}
+.lbx.on{display:flex}.lbx img{max-width:100%;max-height:100%;object-fit:contain}
+.lbx button{position:absolute;width:44px;height:44px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.lbx .x{top:10px;right:14px}.lbx .l{left:14px;top:50%}.lbx .r{right:14px;top:50%}
+.lbx .ct{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute)}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;padding:24px 0 8px;font-size:13px}
+ .crumb{display:flex;justify-content:space-between}
+ .ti{padding:0;margin-bottom:16px}
+ .quote{padding:0;margin-bottom:22px}.quote.q{font-size:17px}
+ .ph{height:68vw}
+ .s>h2{margin-bottom:14px}
+ .txt{padding:0}
+ .facts{margin-top:8px}
+ .rw{grid-template-columns:96px minmax(0,1fr);column-gap:12px}
+ .rw .a{grid-column:1;grid-row:1/span 2}.rw .b,.rw .c,.rw.cr .b,.links .rw .b{grid-column:2}
+ .rw .c{margin-top:2px}
+ .vids{grid-template-columns:1fr}
+ .dg{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:20px 14px}
+ .pn{display:flex;justify-content:space-between;gap:24px}
+ .lbx{padding:56px 12px}
+}
+@media (max-width:560px){.dg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card img,.th button{transition:none}}
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+
+/* Doris Quek (personal practice) is black: anything highlighted in it carries white text */
+[style*="#121212"] b,b[style*="#121212"]{color:#fff}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span,h1 .zh{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before{counter-increment:sec;content:none}
+.s>h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+.lab{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.lab>span{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+.quote,.quote.q{font-family:"IBM Plex Mono","Noto Sans TC",monospace!important;font-weight:400!important;font-size:clamp(14px,1.15vw,17px)!important;line-height:1.5!important;letter-spacing:0!important}
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+/* old film stock, as on Home: warm black and white, soft contrast; hover a card to see it in colour */
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1.2%,.8%)}50%{transform:translate(.9%,-1%)}75%{transform:translate(-.6%,-.9%)}100%{transform:translate(0,0)}}
+.ph img.main{filter:none}
+.ph:not(.empty){overflow:hidden}
+/* project photos stay in full colour, without grain */
+.ph .nb,.ph .ct{z-index:2}
+.card img{filter:grayscale(1) contrast(1.13)}.card:hover img{filter:none}
+@media (prefers-reduced-motion:reduce){.ph::after{animation:none}}
+.vids.emb{grid-template-columns:minmax(0,1fr)}.vids.emb iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+
+/* PROCESS as columns: one vertical column per stage, a picture at the top (the stage's own, or the next gallery
+   photo), then when, what and a line below; no rules between them */
+.stg{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:28px 16px}
+.stg .sc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stg .si{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--rule);margin-bottom:8px}
+.stg .si img{width:100%;height:100%;object-fit:cover;display:block}
+.stg .a{font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.stg .b{font-size:13px;line-height:1.3;font-weight:500}
+.stg .c{font-size:11px;line-height:1.5;color:#3a3a38}
+@media (max-width:1099px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Films: the first film runs the full width of the page and plays on its own, muted and looping; the YouTube list is gone */
+.filmbig{grid-column:1/-1;margin:0 0 16px}
+.s .full:has(.filmbig){grid-column:1/-1}
+.filmbig video{display:block;width:100%;height:auto;background:#000}
+
+/* WIX CARRY-OVER: elements the old site used, rebuilt quietly. A short looping clip beside the text; each process
+   stage keeps its own small set of photos (they turn over slowly, click to enlarge); list items can carry their own
+   film, clip and photos; short clips run as a strip at their own shape; the team's portraits sit above the credits */
+.side{grid-column:10/span 3}.side .facts{grid-column:auto}
+.loop{display:block;width:100%;height:auto;margin-top:18px;background:#000}
+.stg button.si{padding:0;border:0;cursor:zoom-in;width:100%;position:relative}
+.stg .si img{transition:opacity .5s}
+.stg .si .k{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.92);font:500 10px/14px "IBM Plex Mono",monospace;padding:1px 6px;color:var(--ink)}
+.rm{display:flex;gap:10px;align-items:flex-start;padding:4px 0 16px;overflow-x:auto;scrollbar-width:thin}
+.rm>*{flex:0 0 auto}
+.rm iframe{width:min(480px,70vw);aspect-ratio:16/9;border:0;background:#000;display:block}
+.rm video,.rm button img{height:270px;width:auto;display:block;background:#000}
+.rm button{padding:0;border:0;cursor:zoom-in}
+.wall{columns:4 220px;column-gap:12px}
+.wall button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}
+.wall img{width:100%;height:auto;display:block}
+.wall button:hover img{opacity:.85}
+.wall .more{columns:auto;display:block;width:100%;margin:4px 0 0;padding:10px;border:1px solid var(--rule);cursor:pointer;font:inherit;font-size:12px}
+.clips{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.clips figure{margin:0;flex:0 0 auto}
+.clips video{height:340px;width:auto;display:block;background:#000}
+.clips figcaption,.vids figcaption{font-size:10px;color:var(--mute);margin-top:5px}
+.vids figure{margin:0}
+.vids.emb2{grid-template-columns:repeat(2,minmax(0,1fr))}.vids.emb2 iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.ppl{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:22px}
+.ppl figure{margin:0;width:104px}.ppl img{width:104px;height:104px;object-fit:cover;display:block}
+.ppl figcaption{font-size:10px;line-height:1.35;margin-top:6px;color:#3a3a38}
+@media (max-width:1099px){.loop{max-width:320px}.rm video,.rm button img{height:200px}.clips video{height:260px}.vids.emb2{grid-template-columns:1fr}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html" aria-current="page">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+  <div id="page"></div>
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+<script src="more.js"></script>
+<script src="less.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=s=>`<span class="tbc">${s}</span>`;
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek · Personal'};
+const FOC=[['Participatory','part'],['Creative Archival','archive'],['Curatorial Design','reimagine'],['Material & Tectonic','make'],['Space Activation','place']];
+/* Archive order and focus marks, newest first (same as the Archive index) */
+const ORD=[['sungai-lembing','LLLss'],['new-villages','-LLs-'],['rezeki','-LLs-'],['chung-hwa','-sL--'],['unfolding-daylight','---L-'],['xiao-en','--sL-'],['cycu-eco-materiality','s--L-'],['origami','---L-'],['creative-archival','LL---'],['reimagining-charcoal','-LsLs'],['gap-space','sL-sL'],['hands-together','L--LL'],['light-up-sinderut','L----'],['barely-grounded','s--LL'],['symphony-pavilion','s--LL'],['shoka','L----'],['unreel','LLssL'],['living-museum-studio','s--LL'],['body-architecture','--Ls-'],['a-room-to','--L--'],['invisible-city','--L--'],['tan-kah-kee','-sLs-'],['hainan','-sLs-'],['new-vernacular-ground','--sL-'],['paws-eden','L--sL'],['bamboo-joinery','---L-'],['project-cosimo','--L--'],['paper-reciprocal','---L-'],['lukis-siang-malam','-L---'],['temu-tamu-timun','-L---'],['keramat','L--LL'],['public-plays','L--LL'],['pasal-pasar','-LL--'],['form-play','---L-'],['wooden-joinery','---L-'],['carpark-intervention','----L'],['pj6-micro-park','s--sL'],['kongsikl','s---L'],['parking-day','----L'],['cosmicomic','s-Ls-'],['urban-linear-park','----L'],['latrine','L----'],['tracing-calvino','--L--'],['miniature-town','--L--'],['sasaran','Ls-LL']];
+const FM=Object.fromEntries(ORD);
+
+const MORE=(window.MORE||[]).map(p=>Object.assign({tier:'more'},p));
+const LESS=(window.LESS||[]).map(p=>Object.assign({tier:'less'},p));
+const ALL=[...MORE,...LESS];
+/* RECOGNITION: grants and awards sit with the project they belong to (the full list is on Conversations · Awards & grants) */
+const RECOG={
+ 'new-villages':['Grant · Tourism Selangor, 2026'],
+ 'gap-space':['Village Vision Pitching Competition · Village Vision, 2025'],
+ 'reimagining-charcoal':['Connections Through Culture grant · British Council, with UEL Unit H, 2024–25'],
+ 'unreel':['Best Community Project, with Star of the Sea (winner and first runner-up) · My Starfish Foundation, 2023'],
+ 'new-vernacular-ground':['Research grant · UCSI SABE × Shih Chien University, 2022'],
+ 'paws-eden':['Best Community Project, first runner-up · My Starfish Foundation, 2022'],
+ 'keramat':['Best Community Project, with Public Plays (winner and first runner-up) · My Starfish Foundation, 2020'],
+ 'public-plays':['Best Community Project, with Assemble to Assembly (winner and first runner-up) · My Starfish Foundation, 2020'],
+ 'cosmicomic':['George Town Festival Grant, 2017']};
+const BYID=Object.fromEntries(ALL.map(p=>[p.id,p]));
+const LIST=ORD.map(([id])=>BYID[id]).filter(Boolean);
+/* the film at the head of Films plays big, full width, on its own: a cut that starts at the chosen moment */
+const FILMCUT={keramat:'f10'};
+const photos=p=>p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]);
+const U=(id,f,e)=>`media/${id}/${f}.${e}`;/* standalone copy: every file lives under media/ */
+const src=(p,f)=>U(p.id,f,'jpg');
+/* a clip uploaded without a still has no poster */
+const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
+
+const id=new URLSearchParams(location.search).get('p')||location.hash.slice(1);
+const p=BYID[id];
+const el=$('page');
+if(!p){el.innerHTML='<p class="missing">This project page isn’t ready yet. <a class="u" href="archive.html"><u>Back to the Archive</u></a></p>'}
+else{
+ document.title=p.n+' · Doris Quek';
+ const f=FM[p.id]||'-----',ph=photos(p);
+ const plats=(p.plat&&p.plat.length?p.plat:['Independent']);
+ const platHtml=plats.map(x=>`<div><b style="--hl:${PC[x]||PC.Independent}">${esc(PN[x]||x)}</b>${x==='Independent'&&p.hatNote?` · ${esc(p.hatNote)}`:''}</div>`).join('');
+ const lead=FOC[f.indexOf('L')];
+ const quote=p.quote?(p.quote.includes('tbc')?`<p class="quote">${p.quote}</p>`:`<p class="quote q">“${p.quote}”</p>`):'<span class="quote"></span>';
+ const fmHtml=FOC.map(([n,k],i)=>{const c=f[i];return `<a class="fr${c==='L'?' L':''}" href="research.html#${k}" title="${n}: ${c==='L'?'main focus':c==='s'?'supporting focus':'not a focus'}"><span>${n}</span><i class="${c==='L'?'':c==='s'?'s':'n'}"></i></a>`}).join('');
+
+ const photo=ph.length?`<div class="ph" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
+  :`<div class="ph empty"><span>${esc(p.photoNote||'Photos to supply')}</span></div>`;
+
+ const facts=[['Year',p.y],['Place',p.place],['Format',esc(p.fmt)],['Platform',plats.map(x=>`<i style="background:${PC[x]||PC.Independent}"></i>${esc(x==='Independent'?'Doris Quek':x)}`).join('<br>')],['Role',p.role],['Partners',p.partners],...(RECOG[p.id]?[['Recognition',RECOG[p.id].map(x=>`${esc(x)}`).join('<br>')+'<br><a class="u" href="conversations.html#awards">All awards and grants →</a>']]:[]),['Focus',lead?`<a class="u" href="research.html#${lead[1]}">${lead[0]}</a>${[...f].map((c,i)=>c==='s'?' · '+FOC[i][0].toLowerCase():'').join('')}`:'—']];
+ const yt=(id,l)=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&color=white" title="${esc(l||p.n+' film')}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ const media=(m,k)=>`<div class="rm">${m.yt?yt(m.yt,''):''}${(m.clip?[].concat(m.clip):[]).map(x=>`<video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>`).join('')}${(m.img||[]).map((x,j)=>`<button type="button" data-li="${k}" data-j="${j}" aria-label="Enlarge photo"><img src="${U(p.id,x,'jpg')}" alt="" loading="lazy"></button>`).join('')}</div>`;
+ const S=(h,sm,body)=>`<section class="g s"><h2>${h}${sm?`<small>${sm}</small>`:''}</h2>${body}</section>`;
+
+ let h=`<div class="g crumb"><a style="grid-column:1/span 3" href="archive.html">← Archive</a><span style="grid-column:10/span 3">${p.sel?'<a class="u" href="index.html">Selected work</a> · ':''}${esc(p.fmt.split(' · ')[0])} · ${esc(String(p.y).replace(/<[^>]+>.*$/,'').trim())}</span></div>
+ <header class="g head"><div class="ti"><h1>${esc(p.n)}${p.zh?`<span class="zh">${esc(p.zh)}</span>`:''}</h1><p class="sub">${p.y}<br>${p.place}</p><div class="plat">${platHtml}</div></div>${quote}<div class="fm"><span class="lab">Study focus</span>${fmHtml}</div></header>
+ ${photo}`;
+
+ h+=S('The project','',`<div class="txt"><p><span class="lb">About</span>${p.p1}</p><p><span class="lb">Method · medium</span>${p.p2}</p>${p.p3?`<p><span class="lb">Outcome</span>${p.p3}</p>`:''}</div>${p.loop?'<div class="side">':''}<dl class="facts">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${p.loop?`<video class="loop" data-auto muted loop playsinline preload="none" ${PO(p.id,p.loop)} data-src="${U(p.id,p.loop,'mp4')}"></video></div>`:''}`);
+
+ if(p.steps&&p.steps.length){const pp=photos(p).filter(x=>x!==ph[0]);h+=S('Process',`${p.steps.length} stages`,`<div class="full stg" style="--n:${Math.min(p.steps.length,6)}">${p.steps.map((s,i)=>{const set=Array.isArray(s[3])?s[3]:null,im=set?set[0]:(s[3]||(pp.length?pp[i%pp.length]:''));return `<div class="sc">${set?`<button type="button" class="si" data-st="${i}" aria-label="${esc(s[1])}: ${set.length} photos"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy">${set.length>1?`<span class="k">1/${set.length}</span>`:''}</button>`:im?`<span class="si"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"></span>`:'<span class="si e"></span>'}<span class="a">${s[0]}</span><span class="b">${s[1]}</span><span class="c">${s[2]||''}</span></div>`}).join('')}</div>`)}
+ if(p.list&&p.list.items.length)h+=S(esc(p.list.lab),'',`<div class="full rows">${p.list.items.map((s,k)=>p.list.items.length===1?`<div class="rw cr"><span class="a"></span><span class="b">${s[0]}</span></div>`:`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>${s[2]?media(s[2],k):''}`).join('')}</div>`);
+ const v=p.vid||[],y=p.yt||[],em=(p.ytv||[]).map(x=>Array.isArray(x)?x:[x,'']),cl=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']);
+ /* films kept on YouTube play here in a quiet player (privacy-enhanced, no related videos at the end) */
+ if(v.length||em.length||cl.length||p.films)h+=S('Films','',`<div class="full">${em.length?`<div class="vids emb"><figure>${yt(em[0][0],em[0][1])}${em[0][1]?`<figcaption>${esc(em[0][1])}</figcaption>`:''}</figure></div>${em.length>1?`<div class="vids emb2">${em.slice(1).map(([id,l])=>`<figure>${yt(id,l)}${l?`<figcaption>${esc(l)}</figcaption>`:''}</figure>`).join('')}</div>`:''}`:''}${v.length?`<div class="filmbig"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,FILMCUT[p.id]||v[0],'jpg')}" src="${U(p.id,FILMCUT[p.id]||v[0],'mp4')}"></video></div>${v.length>1?`<div class="vids">${v.slice(1).map(x=>`<video controls preload="none" playsinline ${PO(p.id,x)} src="${U(p.id,x,'mp4')}"></video>`).join('')}</div>`:''}`:''}${cl.length?`<div class="clips">${cl.map(([x,l])=>`<figure><video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${l?`<figcaption>${esc(l)}</figcaption>`:''}</figure>`).join('')}</div>`:''}${p.films?`<p class="note">${p.films}</p>`:''}</div>`);
+ if(p.dia&&p.dia.length)h+=S('Drawings','Click to enlarge',`<div class="full dg">${p.dia.map((x,k)=>`<button type="button" data-d="${k}" aria-label="Enlarge drawing ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`);
+ if(p.wall&&p.wall.length){const W=24;h+=S('Student work',`${p.wall.length} works · click to enlarge`,`<div class="full"><div class="wall">${p.wall.map((x,k)=>`<button type="button" data-w="${k}"${k>=W?' hidden':''} aria-label="Enlarge work ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>${p.wall.length>W?`<button type="button" class="more" data-wm>Show all ${p.wall.length}</button>`:''}</div>`)}
+ if(p.links&&p.links.length)h+=S('Online','',`<div class="full rows links">${p.links.map((s,k)=>`<a class="rw" href="${s[1]}" target="_blank" rel="noopener noreferrer"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b u">${esc(s[0])} ↗</span></a>`).join('')}</div>`);
+ if(p.credits&&p.credits.length)h+=S('Credits','',`${p.people?`<div class="full ppl">${p.people.map(([im,n])=>`<figure><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('')}</div>`:''}<div class="full rows">${p.credits.map(c=>`<div class="rw cr"><span class="a">${c[0]}</span><span class="b">${c[1]}</span></div>`).join('')}</div>`);
+ else if(p.credit)h+=S('Credits','',`<div class="full rows"><div class="rw cr"><span class="a">With</span><span class="b">${p.credit}</span></div></div>`);
+ const rel=(p.thread||[]).map(t=>t[0]).filter(i=>BYID[i]);const thr=rel.length>0;
+ if(!rel.length){const k=f.indexOf('L');if(k>=0)ORD.filter(([i,ff])=>i!==p.id&&ff[k]==='L'&&BYID[i]).slice(0,4).forEach(([i])=>rel.push(i))}
+ if(rel.length){
+  const card=i=>{const q=BYID[i];if(!q)return'';const qp=photos(q);return `<a class="card" href="project.html?p=${i}"><span class="im"><em>Photo to come</em>${qp.length?`<img src="${src(q,qp[0])}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span class="t">${esc(q.n)}</span><span class="m">${String(q.y).replace(/<[^>]+>.*$/,'')} · ${esc(q.fmt.split(' · ')[0])}</span></a>`};
+  h+=S(thr?'Threads':'Also led by '+(lead?lead[0].toLowerCase():''),thr?'Projects this one leads to or from':'Other projects with the same lead focus',`<div class="full cards">${rel.map(card).join('')}</div>`);
+ }
+ const i=LIST.indexOf(p),prev=LIST[(i-1+LIST.length)%LIST.length],next=LIST[(i+1)%LIST.length];
+ h+=`<div class="g pn"><a style="grid-column:1/span 4" href="project.html?p=${prev.id}"><small>← Newer in the Archive</small><b>${esc(prev.n)}</b></a><a style="grid-column:6/span 2;text-align:center" class="u" href="archive.html"><small>&nbsp;</small>All projects</a><a style="grid-column:9/span 4;text-align:right" href="project.html?p=${next.id}"><small>Older in the Archive →</small><b>${esc(next.n)}</b></a></div>`;
+ el.innerHTML=h;
+
+ /* photo viewer */
+ const lb=$('lbx'),li=lb.querySelector('img'),lc=lb.querySelector('.ct');let set=[],lk=0,last=null;
+ const show=k=>{lk=(k+set.length)%set.length;li.src=set[lk];lc.textContent=set.length>1?`${lk+1} / ${set.length}`:''};
+ const open=(arr,k,from)=>{set=arr;last=from;show(k);lb.classList.add('on');lb.querySelector('.x').focus()};
+ const close=()=>{lb.classList.remove('on');if(last)last.focus()};
+ lb.querySelector('.x').onclick=close;lb.querySelector('.l').onclick=()=>show(lk-1);lb.querySelector('.r').onclick=()=>show(lk+1);
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(lk-1);if(e.key==='ArrowRight')show(lk+1);return}
+  if(pm&&ph.length>1&&document.activeElement.tagName!=='INPUT'){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)}});
+ const pm=$('pm');let cur=0;
+ const go=k=>{cur=(k+ph.length)%ph.length;pm.src=src(p,ph[cur]);pm.classList.remove('tall');$('pc').textContent=`${cur+1} / ${ph.length}`;el.querySelectorAll('.th button').forEach((b,j)=>b.setAttribute('aria-current',j===cur))};
+ if(pm){
+  const fit=()=>{if(pm.naturalHeight>pm.naturalWidth*1.05)pm.classList.add('tall')};pm.addEventListener('load',fit);if(pm.complete)fit();
+  pm.onclick=()=>open(ph.map(x=>src(p,x)),cur,pm);
+  const l=el.querySelector('.ph .nb.l'),r=el.querySelector('.ph .nb.r');if(l){l.onclick=()=>go(cur-1);r.onclick=()=>go(cur+1)}
+  el.querySelectorAll('.th button').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+  let sx=null;pm.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});pm.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
+ }
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>open(p.wall.map(x=>src(p,x)),+b.dataset.w,b));
+ {const wm=el.querySelector('[data-wm]');if(wm)wm.onclick=()=>{el.querySelectorAll('[data-w][hidden]').forEach(b=>b.hidden=false);wm.remove()}}
+ el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>open(p.dia.map(x=>src(p,x)),+b.dataset.d,b));
+ /* stage photo sets: click to enlarge, and they turn over slowly while in view */
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ el.querySelectorAll('[data-st]').forEach((b,n)=>{const set=p.steps[+b.dataset.st][3];let c=0;const im=b.querySelector('img'),kk=b.querySelector('.k');
+  b.onclick=()=>open(set.map(x=>src(p,x)),c,b);
+  if(set.length>1&&!still)setTimeout(()=>setInterval(()=>{if(lb.classList.contains('on'))return;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;c=(c+1)%set.length;im.style.opacity=0;setTimeout(()=>{im.src=src(p,set[c]);im.style.opacity=1;if(kk)kk.textContent=`${c+1}/${set.length}`},350)},3800),n*600)});
+ el.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const m=p.list.items[+b.dataset.li][2];open(m.img.map(x=>src(p,x)),+b.dataset.j,b)});
+ /* clips load and play only while on screen */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target;if(e.isIntersecting){if(!vd.src)vd.src=vd.dataset.src;if(!still)vd.play().catch(()=>{})}else vd.pause()}),{rootMargin:'200px'});
+ el.querySelectorAll('video[data-auto]').forEach(vd=>{io.observe(vd);if(still)vd.controls=true});
+}
+let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('toast');t.textContent=a.textContent+' is a page still to design.';t.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>t.style.opacity=0,1800)}));
+}
+</script>
+<script>document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script>
+</body>
+</html>

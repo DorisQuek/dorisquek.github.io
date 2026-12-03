@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversations · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same as Archive, Teaching and the project pages
+   IDEA the practice in other people's words and in public: what was written, said and shown about it
+   PICTURE a ten-year band: one row per kind (publications, talks, interviews, features), one bar per item
+   COLOUR white ground, near-black ink, warm grey; yellow for the active row
+   LAYOUT 12 modules between 72px margins: label 1–3, content 4–12; stacks below 1100px */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--hi:#f3ff00;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+html{scroll-padding-top:24px}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0}
+nav.g{min-height:44px;padding-top:6px;font-size:10px;white-space:nowrap;align-items:center}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.u:hover,a.u:hover,button.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pill{display:inline-block;font-size:9px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);padding:0 4px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+
+.head{padding:32px 0 40px;align-items:start}
+h1{margin:0;font-size:19px;font-weight:700;line-height:22px}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.intro{grid-column:4/span 6;margin:0;font-size:15px;line-height:1.5;padding-right:24px}
+.toc{grid-column:10/span 3;font-size:11px}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) 32px;padding:4px 0;border-top:1px solid var(--rule)}
+.toc a:last-child{border-bottom:1px solid var(--rule)}
+.toc a span{color:var(--mute);text-align:right}
+.toc a:hover b{background:var(--hi)}
+.toc b{font-weight:400;padding:0 4px;margin-left:-4px;justify-self:start}
+
+/* band */
+.band{padding:0 0 64px}
+.band .lab{grid-column:1/span 2;font-size:11px;font-weight:700;padding-right:16px}
+.band .lab span{display:block;font-weight:400;font-style:italic;color:var(--mute);font-size:10px;margin-top:4px}
+.chart{grid-column:4/span 9;position:relative}
+.frow,.yrs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.frow{min-height:30px;align-items:end;border-bottom:1px solid var(--rule);position:relative}
+.frow .fn{position:absolute;right:calc(100% + 18px);bottom:6px;font-size:11px;font-weight:700;white-space:nowrap;padding:1px 4px;margin-right:-4px}
+.frow:hover .fn{background:var(--hi)}
+.frow:hover .bar{background:var(--hi);outline:1px solid var(--ink)}
+.cell{display:flex;align-items:flex-end;gap:2px;height:100%;padding:0 0 6px 6px;overflow:hidden}
+.bar{display:block;width:7px;height:16px;background:var(--ink);flex:none}
+.yrs{font-size:10px;color:var(--mute);padding-top:6px}
+.yrs span{padding-left:6px;border-left:1px solid var(--rule)}
+.nod{font-size:10px;color:var(--mute);margin-top:10px}
+
+/* sections */
+section.s{border-top:1px solid var(--ink);padding:24px 0 64px;align-items:start}
+.s>.sl{grid-column:1/span 3;padding-right:24px}
+.s>.sl h2{margin:0;font-size:19px;line-height:22px;font-weight:700}
+.s>.sl p{margin:8px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.s>.sl .flt{margin-top:16px;font-size:11px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.flt button{color:var(--mute);padding:1px 4px;margin-left:-4px}
+.flt button[aria-pressed=true]{color:var(--ink);background:var(--hi)}
+.c{grid-column:4/span 9}
+
+/* publications */
+.pubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.book{display:block;width:100%;aspect-ratio:3/4;position:relative;background:var(--soft);perspective:900px}
+.book img{width:100%;height:100%;object-fit:contain}
+.book .pg,.book .lf{position:absolute;inset:0}
+.book .pg{background:#fff;border:1px solid var(--rule)}
+.book .pg img{object-fit:contain}
+.book .lf{transform-origin:left center;transition:transform .35s ease;backface-visibility:hidden;background:var(--soft)}
+@media (hover:hover){.book:hover .lf{transform:rotateY(-50deg)}}
+.book.blank{background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;padding:14px;cursor:default}
+.book.blank b{font-size:15px;line-height:1.3;font-weight:500}
+.book.blank small{font-size:10px;color:var(--mute)}
+.pt{margin-top:12px;font-size:11px;line-height:1.5}
+.pt .m{color:var(--mute);display:block}
+.pt h3{margin:4px 0 4px;font-size:13px;font-weight:500;line-height:1.35}
+.pt p{margin:0 0 6px;color:var(--mute)}
+.pt .act{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+
+/* posters */
+.posters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.poster{display:block;text-align:left}
+.poster .im{display:block;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .4s}
+.poster:hover img{filter:none}
+.poster .t{display:block;font-size:11px;margin-top:8px;line-height:1.35}
+.poster .m{display:block;font-size:10px;color:var(--mute)}
+.poster:hover .t{text-decoration:underline;text-underline-offset:3px}
+
+/* rows */
+.rows{font-size:11px}
+.yh{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:14px 0 6px;font-size:13px;font-weight:700;border-bottom:1px solid var(--ink)}
+.rw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule)}
+.rows>.rw:first-child{border-top:1px solid var(--rule)}
+.rw .a{grid-column:1;color:var(--mute)}
+.rw .b{grid-column:2/span 4;font-size:13px;padding-right:16px;overflow-wrap:anywhere}
+.rw .b small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.rw .b button{font-size:13px;text-align:left}
+.rw .c2{grid-column:6/span 2;color:#3a3a38;padding-right:12px}
+.rw .d{grid-column:8/span 2;display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:flex-end;text-align:right}
+.rw .more{grid-column:2/span 7;font-size:11px;color:var(--mute);line-height:1.55;padding:6px 16px 4px 0;max-width:70ch}
+.rw .more p{margin:0 0 4px}
+.rw[hidden],.yh[hidden]{display:none}
+
+footer.g{min-height:64px;font-size:10px;align-items:center}
+.lbx{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 72px 48px}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:calc(100% - 24px);object-fit:contain}
+.lbx button{position:absolute;width:44px;height:44px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.lbx .x{top:10px;right:14px}.lbx .l{left:14px;top:50%}.lbx .r{right:14px;top:50%}
+.lbx .ct{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);text-align:center;max-width:80vw}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;padding:24px 0 16px;font-size:13px}
+ .intro{padding:0;margin:16px 0 20px}
+ .band .lab{display:block;margin-bottom:14px}
+ .chart{margin-left:88px}
+ .frow .fn{font-size:10px;right:calc(100% + 10px)}
+ .cell{padding-left:2px;gap:1px}.bar{width:4px}
+ .yrs span{font-size:8px;padding-left:2px}.yrs span:nth-child(even){visibility:hidden}
+ .s>.sl{padding:0;margin-bottom:16px}
+ .s>.sl .flt{flex-direction:row;flex-wrap:wrap;gap:4px 14px}
+ .pubs{grid-template-columns:1fr 1fr}
+ .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .yh,.rw{grid-template-columns:52px minmax(0,1fr);column-gap:12px}
+ .yh{display:block}
+ .rw .a{grid-column:1;grid-row:1/span 3}.rw .b,.rw .c2,.rw .d,.rw .more{grid-column:2}
+ .rw .c2{margin-top:2px}.rw .d{justify-content:flex-start;text-align:left;margin-top:4px}
+ .lbx{padding:56px 12px 48px}
+ footer.g{display:flex;justify-content:space-between}
+}
+@media (max-width:560px){.posters{grid-template-columns:1fr 1fr}.book.blank b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.book .lf,.poster img{transition:none}}
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before,.s>.sl h2::before{counter-increment:sec;content:none}
+.s>h2 small,.s>.sl h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+.lab{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.lab>span{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* Dec 3: no timeline diagram; the books smaller, five to a row; Talks & papers, Interviews and Features show their first
+   three, fading to white, with an arrow that opens the rest */
+section.band{display:none!important}
+#pub.pubs{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:28px 16px!important}
+#pub .pt h3{font-size:12px!important;line-height:1.3!important}
+#pub .pt p,#pub .pt .m{font-size:10px!important;line-height:1.4!important}
+#pub .book b{font-size:12px!important;line-height:1.25!important}
+.rows.clp{position:relative}
+.rows.clp:not(.open) .more-h{display:none!important}
+.rows.clp:not(.open) .fadeat{position:relative}
+.rows.clp:not(.open) .fadeat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 92%);pointer-events:none}
+.rows .moreb{display:flex;align-items:center;justify-content:center;width:100%;height:30px;margin-top:2px;font:500 15px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;border-top:1px solid var(--rule)}
+.rows .moreb span{display:inline-block;transition:transform .3s}
+.rows.open .moreb span{transform:rotate(180deg)}
+.rows .moreb:hover span{transform:translateY(2px)}.rows.open .moreb:hover span{transform:rotate(180deg) translateY(2px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html" aria-current="page">Conversations</a>
+  </nav>
+
+  <header class="g head">
+    <div style="grid-column:1/span 3"><h1>Conversations</h1><p class="sub">Publications, talks, interviews,<br>features and awards, 2016–2027</p></div>
+    <p class="intro">The practice in print, on stage and on air: what Doris has written and said about community architecture, and what newspapers, radio and television have reported on the projects, with the awards and grants the work has received.</p>
+    <div class="toc" id="toc"></div>
+  </header>
+
+  <section class="g band" aria-labelledby="h-band">
+    <h2 class="lab" id="h-band">Twelve years in public<span>Each bar is one item. Choose a row to jump to it.</span></h2>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="g s" id="publications" aria-labelledby="h-pub">
+    <div class="sl"><h2 id="h-pub">Publications</h2><p>Writing, chapters and books. Hover a cover to open it; click to read the pages.</p></div>
+    <div class="c"><div class="pubs" id="pub"></div></div>
+  </section>
+
+  <section class="g s" id="talks" aria-labelledby="h-talk">
+    <div class="sl"><h2 id="h-talk">Talks &amp; papers</h2><p>Conference papers, invited lectures and sharing sessions. Click a title for details.</p><a class="u" style="display:inline-block;margin-top:14px;font-size:11px" href="research.html#now">Current research →</a></div>
+    <div class="c"><div class="posters" id="posters"></div><div class="rows" id="talk"></div></div>
+  </section>
+
+  <section class="g s" id="interviews" aria-labelledby="h-int">
+    <div class="sl"><h2 id="h-int">Interviews</h2><p>Radio, podcast, television and video.</p></div>
+    <div class="c"><div class="rows" id="int"></div></div>
+  </section>
+
+  <section class="g s" id="features" aria-labelledby="h-fea">
+    <div class="sl"><h2 id="h-fea">Features</h2><p>Newspaper and magazine coverage of the projects.</p><div class="flt" id="flt" role="group" aria-label="Filter by project"></div></div>
+    <div class="c"><div class="rows" id="fea"></div></div>
+  </section>
+
+  <section class="g s" id="awards" aria-labelledby="h-awd">
+    <div class="sl"><h2 id="h-awd">Awards &amp; grants</h2><p>Recognition and funding for the work, 2017–2026. Each also appears on its project page.</p></div>
+    <div class="c"><div class="rows" id="awd"></div></div>
+  </section>
+
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
+<script>
+{
+const C={"interviews":[
+ {"year":"2018","source":"BFM 89.9 · I Love KL","title":"Where arts go down in the Gudang","url":"https://www.bfm.my/content/podcast/i-love-kl-where-arts-go-down-in-a-gudang","listen":"https://s3-ap-southeast-1.amazonaws.com/ilovekl/2018-04-07-ILOVEKL-Where-Arts-Go-Down-In-A-Gudang.mp3","format":"Podcast","date":"7 April 2018","description":"BFM’s I Love KL with Doris Quek, curator of KongsiKL, and Tay Tat Sing, co-founder of KongsiKL.","project":["kongsikl","Activating KongsiKL"]},
+ {"year":"","source":"Ai FM","title":"老社区记录工作者郭舒涵、黄悅秦 谈 社区里的老巴刹","url":"https://www.facebook.com/watch/live/?ref=watch_permalink&v=540664919970190","format":"Radio interview","note":"Facebook Live replay; playback unverified."},
+ {"year":"2019","source":"Bernama TV Chinese","title":"巴刹天逛一轮人情味 年轻人视角发掘市井美","url":"https://www.facebook.com/BernamaTV.CN/videos/1865687853534719/","format":"TV interview","date":"24 August 2019","project":["pasal-pasar","Pasal Pasar"]},
+ {"year":"2021","source":"Muar River Times 麻河时光","title":"新村回乡走走系列","url":"https://www.facebook.com/MuarRiverTimes/videos/416551362933877/","format":"Video"},
+ {"year":"","source":"CityPlus FM","title":"Assemble to Assembly, Community Activation","url":"","format":"Podcast","note":"Recording pending.","legacy":"https://cityplusfm.my/为社区建设一所图书馆/","project":["keramat","Keramat Garden Library"]},
+ {"year":"2021","source":"CityPlus FM","title":"Public Plays: A Sustainable Playscape","url":"https://web.archive.org/web/20250315095705/https://cityplusfm.my/疫情下的幸福建筑计划为新村建设移动式游乐场/","format":"Podcast","date":"25 May 2021","note":"Archived episode page; the original audio player is unavailable.","project":["public-plays","Public Plays"]}],
+"features":[
+ {"year":"2020","source":"The Interview","title":"若巴刹消失了，我们该“河去何从”？——专访社区记录者郭舒涵","url":"https://theinterview.asia/people/29173/","img":"media/item-38.jpg","format":"Written interview","project":["pasal-pasar","Pasal Pasar"]},
+ {"year":"2021","source":"The Star","title":"Building Bridges to Resilience with Pop-up Libraries and Community Playscapes","url":"https://www.thestar.com.my/lifestyle/culture/2021/06/02/building-bridges-to-resilience-with-pop-up-libraries-and-community-playscapes","img":"media/item-13.jpg","project":["public-plays","Public Plays"]},
+ {"year":"2019","source":"Sin Chew","title":"“巴刹天Pasal Pasar”创作联展","url":"https://www.sinchew.com.my/20190823/%E5%B7%B4%E5%88%B9%E5%A4%A9-pasal-pasar%E5%88%9B%E4%BD%9C%E8%81%94%E5%B1%95/?variant=zh-hant","img":"media/item-17.jpg","project":["pasal-pasar","Pasal Pasar"]},
+ {"year":"2019","source":"China Press","title":"【字游自在】巴刹天 尝一口日常味 找一条回家的心路","url":"https://www.chinapress.com.my/20190818/%E3%80%90%E5%AD%97%E6%B8%B8%E8%87%AA%E5%9C%A8%E3%80%91%E5%B7%B4%E5%88%B9%E5%A4%A9-%E5%B0%9D%E4%B8%80%E5%8F%A3%E6%97%A5%E5%B8%B8%E5%91%B3-%E6%89%BE%E4%B8%80%E6%9D%A1%E5%9B%9E%E5%AE%B6/","img":"media/item-18.jpg","project":["pasal-pasar","Pasal Pasar"]},
+ {"year":"2020","source":"Sin Chew","title":"【老建筑新魂记／01】改造老巴刹，再凝聚新力量","url":"https://www.sinchew.com.my/?p=3119261","img":"media/item-37.jpg","date":"8 November 2020"},
+ {"year":"2021","source":"China Press","title":"◤柔佛人头条◢文林望村民齐打造 全柔首创移动式游乐场","url":"http://johor.chinapress.com.my/20210117/%E2%97%A4%E6%9F%94%E4%BD%9B%E4%BA%BA%E5%A4%B4%E6%9D%A1%E2%97%A2%E6%96%87%E6%9E%97%E6%9C%9B%E6%9D%91%E6%B0%91%E9%BD%90%E6%89%93%E9%80%A0-%E5%85%A8%E6%9F%94%E9%A6%96%E5%88%9B%E7%A7%BB%E5%8A%A8/","img":"media/item-14.jpg","project":["public-plays","Public Plays"]},
+ {"year":"2021","source":"Sin Chew","title":"透过幸福计划 大学生实践社会关怀行动，种下为善的种子","url":"https://www.sinchew.com.my/content/content_2457422.html","img":"media/item-33.jpg","date":"13 April 2021"},
+ {"year":"2021","source":"Sin Chew","title":"“文林望，我们不一样！” 移动式游乐场方块完工了！","url":"https://www.sinchew.com.my/content/content_2403225.html","img":"media/item-34.jpg","date":"2 January 2021","project":["public-plays","Public Plays"]},
+ {"year":"2020","source":"Nanyang","title":"环保材料建造 移动游乐场发挥创意","url":"https://www.enanyang.my/%E6%9F%94%E4%BD%9B/%E7%8E%AF%E4%BF%9D%E6%9D%90%E6%96%99%E5%BB%BA%E9%80%A0-%E7%A7%BB%E5%8A%A8%E6%B8%B8%E4%B9%90%E5%9C%BA%E5%8F%91%E6%8C%A5%E5%88%9B%E6%84%8F","img":"media/item-35.jpg","date":"30 December 2020","project":["public-plays","Public Plays"]},
+ {"year":"2020","source":"Sin Chew","title":"打造移动式游乐场 年轻专长 激活麻河畔老镇","url":"https://www.sinchew.com.my/content/content_2399745.html","img":"media/item-36.jpg","date":"26 December 2020","project":["public-plays","Public Plays"]},
+ {"year":"2017","source":"Sin Chew","title":"【打破想像的图书馆】册厝、亚答屋： 84号图书馆","url":"https://www.sinchew.com.my/20170304/%E3%80%90%E6%89%93%E7%A0%B4%E6%83%B3%E5%83%8F%E7%9A%84%E5%9B%BE%E4%B9%A6%E9%A6%86%E3%80%91%E5%86%8C%E5%8E%9D%E3%80%81%E4%BA%9A%E7%AD%94%E5%B1%8B%EF%BC%9A-84%E5%8F%B7%E5%9B%BE%E4%B9%A6%E9%A6%86%C2%B7/","img":"media/item-22.jpg"},
+ {"year":"2018","source":"Oriental Daily","title":"【艺术廊】非正式舞台、即兴演出方式 不完美呈献完美","url":"https://www.orientaldaily.com.my/news/sh69/2018/11/16/267786","img":"media/item-19.jpg"},
+ {"year":"2017","source":"Oriental Daily","title":"【特写】“声”气勃勃 馆含新使命","url":"https://www.orientaldaily.com.my/news/shtx/2017/08/25/209971","img":"media/item-21.jpg"},
+ {"year":"2018","source":"China Press","title":"暴風雨毀數十年心血 買半成家具助老廠主","url":"https://kl.chinapress.com.my/20180911/%E6%9A%B4%E9%A2%A8%E9%9B%A8%E6%AF%80%E6%95%B8%E5%8D%81%E5%B9%B4%E5%BF%83%E8%A1%80-%E8%B2%B7%E5%8D%8A%E6%88%90%E5%AE%B6%E5%85%B7%E5%8A%A9%E8%80%81%E5%BB%A0%E4%B8%BB/","img":"media/item-20.jpg"}],
+"talks":[
+ {"year":"2027","source":"NUS / APRU Sustainable Cities and Landscapes Conference 2027 · Track 9, community engagement and co-design","title":"Reconstructing a buried tin mine through collective memory","format":"Paper","description":"Abstract on 重见林明 Revisit Sungai Lembing. Working title and status to confirm.","project":["sungai-lembing","Revisit Sungai Lembing"]},
+ {"year":"2026","source":"Kuala Sepetang International Conference: Living Model for Sustainable Development","title":"Living Model for Sustainable Development","format":"Conference","description":"Collaborating researcher, organising team and workshop leader.","project":["reimagining-charcoal","Re:imagining Charcoal"]},
+ {"year":"2025","source":"London Festival of Architecture · Innovative Construction Through Biomaterials","title":"Re:imagining Charcoal","format":"Workshop","description":"Invited speaker.","project":["reimagining-charcoal","Re:imagining Charcoal"]},
+ {"year":"2025","source":"Placemakers From China: A Malaysia Study & Exchange Tour","title":"Collaborative Placemaking Sharing and Exchange","format":"Sharing"},
+ {"year":"2024","source":"APARN 2024 · Art as Research, Multimedia University, Cyberjaya","title":"Cultural Heritage Archiving: Advancing Towards a Collaborative Living Museum","url":"https://www.youtube.com/watch?v=mBUb4VJbIlA","label":"Watch","format":"Conference","date":"13 June 2024","description":"APARN Track One stream. The timestamp for Doris’s segment is unconfirmed.","project":["unreel","Unreel Pangkor"]},
+ {"year":"2024","source":"Chung Yuan Christian University, Taiwan · international lecture series","title":"Architecture in Action 建筑在行动","format":"Lecture"},
+ {"year":"2024","source":"Beyond borders // Beyond Architecture","title":"Cambodia Live Build + Light-Up Sinderut","format":"Sharing","project":["hands-together","Hands Together"]},
+ {"year":"2023","source":"USL Bangkok · Placemaking Week 2023","title":"Placemaking \\ Scales","url":"https://www.facebook.com/permalink.php?story_fbid=pfbid02tkyhwzUS33hC1BF81NkMNpEZUeW95oWYUqJjUyiADbJn2UB88gyaFP5GrQ84Nf13l&id=100095617329083","label":"Event page","img":"media/item-7.jpg","format":"Lecture","date":"24 October 2023","description":"Lecture 2 of Placemaking Week Bangkok 2023, delivered online. The lecture series theme was Diverse + City."},
+ {"year":"2023","source":"Colllab × NUS","title":"Community Architecture","url":"https://www.instagram.com/p/Cwls6h5SpKG/","label":"Event page","img":"media/nus.jpg","format":"Lecture"},
+ {"year":"2023","source":"Let’s connect Kajang! · UCSI × CYCU International USR Workshop","title":"Community Architecture","url":"https://www.facebook.com/usr.cycu.1","label":"Organiser","img":"media/item-25.jpg","format":"Lecture","date":"17–26 November 2023"},
+ {"year":"2023","source":"UM Graduation Show · StudioXhibition","title":"Architecture in Action","url":"https://www.instagram.com/p/CuoC3-ISVkZ/","label":"Event page","img":"media/extra-talk.jpg","img2":"media/um-exhibition.jpg","format":"Sharing","date":"16 July 2023 · 3:00 pm","description":"Session 3 at the M.Arch Graduate Exhibition 2023, Bilik Pameran A, Blok Ukur, Universiti Malaya. The poster gives the fuller title Architecture in Action: Live Build Humanitarian Work."},
+ {"year":"2022","source":"Archifest, SUTD Singapore · Love of Community","title":"Pecha Kucha on Community Projects in Malaysia","format":"Pecha Kucha"},
+ {"year":"2022","source":"AUN-ADERA Community Engagement symposium","title":"Creativity without borders: Community Engagement in Architectural Education during the pandemic","url":"https://www.youtube.com/watch?v=LNsEz5zTEP8","label":"Watch","format":"Symposium","description":"Teoh Chee Keong and Doris Quek presented in Session 4."},
+ {"year":"2021","source":"Tianjin University · Architecture Webinar","title":"Community Aid Architecture","format":"Webinar"},
+ {"year":"2021","source":"Dualogue Community","title":"Community Architecture Beyond Charity: Colllab × Think Playground","url":"https://sabe.ucsiuniversity.edu.my/portfolio/","label":"UCSI listing","format":"Sharing"},
+ {"year":"","source":"UCSI SABE · staff training","title":"Brief-ly","format":"Staff training"}],
+"publications":[
+ {"year":"2016","format":"Magazine article","role":"Interviewer","source":"《建築師》 Taiwan Architect · issue 503, November 2016","title":"Architectural Force: Architectural Practice in Malaysia 馬來西亞建築環境","description":"The feature interviews TR Hamzah & Yeang, ZLG Design and Tetawowe Atelier.","url":"https://www.twarchitect.org.tw/special/建築原力/","legacy":"https://www.tetawowe.com/uploads/1/7/6/6/17668319/tam.pdf","img":"media/taiwan-architect-1.jpg","pages":[["media/taiwan-architect-3.jpg","Article page 105"],["media/taiwan-architect-2.jpg","Article spread, pages 106–107"]]},
+ {"year":"2026","format":"Book chapter","role":"Chapter author","status":"Forthcoming","title":"Reflections on “Rezeki”: An interrogation of work and play","source":"KLAF Logbook 2026","project":["rezeki","Rezeki"]},
+ {"year":"","format":"Magazine article","role":"Co-author, with William Tham","status":"Forthcoming","title":"Rezeki 隨遇而生","source":"On Colllab’s contribution to TANAHAIR: Navigating Asianness from Malaysia","project":["rezeki","Rezeki"]},
+ {"year":"","format":"Book chapter","role":"Chapter author","status":"Forthcoming","title":"Creativity without Borders: Community Engagement in Architectural Education","source":"Community Design in Asia"},
+ {"year":"2027","format":"Exhibition book","role":"Author & editor","status":"Planned 2027","title":"Rezeki","source":"Colllab","project":["rezeki","Rezeki"]}]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//.test(u||'')?u:'';
+const ext=(u,t)=>safe(u)?`<a class="u" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`:'';
+const proj=it=>it.project?`<a class="u" href="project.html?p=${it.project[0]}">${esc(it.project[1])} →</a>`:'';
+const byYear=a=>[...a].sort((x,y)=>(Number(y.year)||0)-(Number(x.year)||0));
+
+/* AWARDS & GRANTS: the full list, moved here from About (each also shows on its project page) */
+C.awards=[
+ {year:'2026',format:'Grant',title:'Reflections of New Villages',source:'Tourism Selangor',project:['new-villages','Reflections of New Villages']},
+ {year:'2025',format:'Award',title:'Village Vision Pitching Competition: Gap_Space.Pasar',source:'Village Vision',project:['gap-space','Gap_Space.Pasar']},
+ {year:'2024',format:'Grant',title:'Connections Through Culture: Re:imagining Charcoal',source:'British Council · with UEL Unit H',description:'2024–25.',project:['reimagining-charcoal','Re:imagining Charcoal']},
+ {year:'2024',format:'Research grant',title:'TRGS-SF: SULAM in Malaysian Higher Education',source:'Ministry of Higher Education (JPT) · research team member',description:'2024–25.'},
+ {year:'2024',format:'Award',title:'Best Art and Creativity Award',source:'UCSI University Annual Research Excellence Award'},
+ {year:'2023',format:'Award',title:'Best Community Project: Unreel Pangkor & Star of the Sea',source:'My Starfish Foundation · winner and first runner-up',project:['unreel','Unreel Pangkor Living Museum']},
+ {year:'2022',format:'Research grant',title:'New Vernacular Ground Research Grant',source:'UCSI SABE × Shih Chien University',project:['new-vernacular-ground','New Vernacular Ground']},
+ {year:'2022',format:'Award',title:'Best Community Project: Paw’s Eden',source:'My Starfish Foundation · first runner-up',project:['paws-eden','Paw’s Eden']},
+ {year:'2021',format:'Award',title:'Best Community Engagement Award',source:'UCSI SABE'},
+ {year:'2020',format:'Award',title:'Best Community Project: Assemble to Assembly & Public Plays',source:'My Starfish Foundation · winner and first runner-up',project:['keramat','Keramat Garden Library']},
+ {year:'2018',format:'Grant',title:'INXO Art Fund',source:'INXO Art & Culture Foundation'},
+ {year:'2017',format:'Grant',title:'George Town Festival Grant: Cosmicomics Toyscape',source:'George Town Festival',project:['cosmicomic','Cosmicomic Playscape']}];
+const KINDS=[['Publications','publications',C.publications],['Talks & papers','talks',C.talks],['Interviews','interviews',C.interviews],['Features','features',C.features],['Awards & grants','awards',C.awards]];
+$('toc').innerHTML=KINDS.map(([n,id,a])=>`<a href="#${id}"><b>${n}</b><span>${a.length}</span></a>`).join('');
+
+/* band */
+const Y0=2016,Y1=2027;let nod=0,h='';
+KINDS.forEach(([n,id,a])=>{h+=`<a class="frow" href="#${id}"><span class="fn">${n}</span>`;for(let y=Y0;y<=Y1;y++){const k=a.filter(x=>Number(x.year)===y).length;h+=`<span class="cell" title="${n}, ${y}: ${k}">${'<i class="bar"></i>'.repeat(k)}</span>`}h+='</a>';nod+=a.filter(x=>!Number(x.year)||Number(x.year)>Y1).length});
+h+=`<div class="yrs" aria-hidden="true">${Array.from({length:Y1-Y0+1},(_,i)=>`<span>’${String(Y0+i).slice(2)}</span>`).join('')}</div><p class="nod">${nod} undated or forthcoming items are not shown.</p>`;
+$('chart').innerHTML=h;
+
+/* lightbox */
+const lb=$('lbx'),li=lb.querySelector('img'),lc=lb.querySelector('.ct');let set=[],lk=0,last=null;
+const show=k=>{lk=(k+set.length)%set.length;li.src=set[lk][0];li.alt=set[lk][1]||'';lc.textContent=(set[lk][1]||'')+(set.length>1?` · ${lk+1} / ${set.length}`:'');lb.querySelector('.l').hidden=lb.querySelector('.r').hidden=set.length<2};
+const open=(arr,k,from)=>{set=arr;last=from;show(k);lb.classList.add('on');lb.querySelector('.x').focus()};
+const close=()=>{lb.classList.remove('on');if(last)last.focus()};
+lb.querySelector('.x').onclick=close;lb.querySelector('.l').onclick=()=>show(lk-1);lb.querySelector('.r').onclick=()=>show(lk+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(lk-1);if(e.key==='ArrowRight')show(lk+1)});
+const VIEW={};let vid=0;const reg=a=>{const k='v'+(vid++);VIEW[k]=a;return k};
+
+/* publications */
+$('pub').innerHTML=C.publications.map(p=>{
+ const meta=`<span class="m">${esc([p.year,p.format,p.role].filter(Boolean).join(' · '))}</span>`;
+ const acts=[p.pages?`<button type="button" class="u" data-v="${reg([[p.img,'Cover'],...p.pages])}">Read pages</button>`:'',ext(p.url,'Publisher'),ext(p.legacy,'PDF'),proj(p)].filter(Boolean).join('');
+ const cover=p.img?`<button type="button" class="book" data-v="${reg([[p.img,'Cover'],...(p.pages||[])])}" aria-label="Open ${esc(p.title)}">${p.pages?`<span class="pg"><img src="${esc(p.pages[0][0])}" alt="" loading="lazy"></span>`:''}<span class="lf"><img src="${esc(p.img)}" alt="" loading="lazy"></span></button>`
+  :`<div class="book blank" aria-hidden="true"><small>${p.status?`<span class="pill">${esc(p.status)}</span>`:''}</small><b>${esc(p.title)}</b><small>${esc(p.source)}</small></div>`;
+ return `<article>${cover}<div class="pt">${meta}<h3>${esc(p.title)}</h3><p>${esc(p.source)}</p>${p.description?`<p>${esc(p.description)}</p>`:''}${acts?`<div class="act">${acts}</div>`:''}</div></article>`}).join('');
+
+/* rows */
+function rows(list,opt){
+ let prev=null,out='';
+ byYear(list).forEach((it,k)=>{
+  const yr=it.year||'Undated';
+  if(opt.group&&yr!==prev){out+=`<div class="yh" data-y="${esc(yr)}">${esc(yr)}</div>`;prev=yr}
+  const det=[it.date,it.description,it.note].filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')+(it.legacy?`<p>${ext(it.legacy,'Original page')}</p>`:'');
+  const id='m'+opt.key+k;
+  const title=det?`<button type="button" class="u" aria-expanded="false" aria-controls="${id}">${esc(it.title)}</button>`:esc(it.title);
+  const imgs=it.img?[[it.img,it.title],...(it.img2?[[it.img2,'Exhibition poster']]:[])]:null;
+  const acts=[it.listen?ext(it.listen,'Listen'):'',imgs?`<button type="button" class="u" data-v="${reg(imgs)}">${opt.imgLabel||'Image'}</button>`:'',ext(it.url,it.label||opt.linkLabel(it)),opt.proj?'':proj(it)].filter(Boolean).join('');
+  out+=`<div class="rw" data-p="${it.project?it.project[0]:''}"><span class="a">${opt.group?'':esc(it.year||'—')}</span><span class="b">${title}<small>${esc(it.source)}</small></span><span class="c2">${opt.proj?proj(it):(it.format?`<span class="pill">${esc(it.format)}</span>`:'')}</span><span class="d">${acts}</span>${det?`<div class="more" id="${id}" hidden>${det}</div>`:''}</div>`;
+ });
+ return out;
+}
+const isVid=it=>/facebook\.com|youtube/.test(it.url||'');
+$('talk').innerHTML=rows(C.talks,{key:'t',imgLabel:'Poster',linkLabel:()=>'Open'});
+$('int').innerHTML=rows(C.interviews,{key:'i',linkLabel:it=>isVid(it)?'Watch':'Open'});
+$('fea').innerHTML=rows(C.features,{key:'f',group:true,proj:true,imgLabel:'Clipping',linkLabel:()=>'Read'});
+$('awd').innerHTML=rows(C.awards,{key:'a',linkLabel:()=>'Open'});
+
+/* posters */
+const P=byYear(C.talks).filter(t=>t.img);
+$('posters').innerHTML=P.map(t=>`<button type="button" class="poster" data-v="${reg([[t.img,t.title],...(t.img2?[[t.img2,'Exhibition poster']]:[])])}"><span class="im"><img src="${esc(t.img)}" alt="" loading="lazy"></span><span class="t">${esc(t.title)}</span><span class="m">${esc(t.year)} · ${esc(t.source.split(' · ')[0])}</span></button>`).join('');
+
+/* feature filter */
+const projs=[...new Map(C.features.filter(f=>f.project).map(f=>[f.project[0],f.project[1]]))];
+$('flt').innerHTML=[['','All features'],...projs].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===''}">${esc(n)}</button>`).join('');
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;
+ $('flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const fea=$('fea');fea.querySelectorAll('.rw').forEach(r=>r.hidden=!!k&&r.dataset.p!==k);
+ fea.querySelectorAll('.yh').forEach(y=>{let n=y.nextElementSibling,any=false;while(n&&!n.classList.contains('yh')){if(n.classList.contains('rw')&&!n.hidden)any=true;n=n.nextElementSibling}y.hidden=!any})});
+
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-v]');if(v){open(VIEW[v.dataset.v],v.classList.contains('book')&&VIEW[v.dataset.v].length>1?1:0,v);return}
+ const t=e.target.closest('[aria-controls]');if(t&&t.getAttribute('aria-controls').startsWith('m')){const d=$(t.getAttribute('aria-controls'));const o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',o)}
+});
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}
+</script>
+<script>
+/* first three entries of Talks & papers, Interviews and Features; the arrow opens (and closes) the rest */
+(()=>{const go=()=>['talks','interviews','features'].forEach(id=>{const R=document.querySelector('#'+id+' .rows');if(!R||R.classList.contains('clp'))return;
+  const kids=[...R.children],rws=kids.filter(e=>e.classList.contains('rw'));if(rws.length<=3)return;R.classList.add('clp');
+  const third=rws[2],i3=kids.indexOf(third);third.classList.add('fadeat');kids.forEach((e,i)=>{if(i>i3)e.classList.add('more-h')});
+  const b=document.createElement('button');b.type='button';b.className='moreb';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Show all '+rws.length);b.innerHTML='<span aria-hidden="true">↓</span>';
+  b.addEventListener('click',()=>{const o=R.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Show fewer':'Show all '+rws.length)});R.appendChild(b)});
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(go,50));else setTimeout(go,50);setTimeout(go,600)})();
+</script>
+</body>
+</html>

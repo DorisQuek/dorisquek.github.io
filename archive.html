@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet archive index, a catalogue rather than a dashboard
+   IDEA every project since 2012 read against the five study focuses; the focuses are the page grid
+   PICTURE the focus columns: a black band where a focus does not apply, broken by a black dot where it does
+   COLOUR white ground, near-black ink, warm grey; neon platform colours; neon yellow highlighter for focus
+   GRID left quarter for labels, then five equal columns (25 · 40 · 55 · 70 · 85 %) shared with the nav
+   VIEWS Index (rows grouped by year, dots only) · Platform (centred spine of five bands, groups left and right) */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--hi:#f3ff00;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* nav (shared) */
+nav.g{display:block;position:relative;height:44px;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translateY(-50%)}
+nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* header + platform filter: click a platform; a triangle points at the selected one, or at every one when All */
+.head{position:relative;padding:32px 0 36px;display:grid;grid-template-columns:25% 1fr;align-items:start}
+h1{margin:0;font-size:19px;font-weight:700;line-height:22px}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.key{margin:0;font-size:10px;line-height:15px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.key div{padding-right:24px}
+.key .pk{position:relative;cursor:pointer}
+.key .pk-all{grid-column:5;grid-row:1}
+.key .pal{display:inline-block;font-weight:500;font-size:10px;line-height:15px;padding:2px 0}
+.key .pk-all .pal{margin:0 0 0 11px;color:var(--ink)}.key .pk-all .ptri{left:0}
+.key .pk:hover .pal,.key .pk-all[aria-pressed=true] .pal{text-decoration:underline;text-underline-offset:3px}
+.ptri{position:absolute;left:-14px;top:5px;width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;visibility:hidden}
+.key.all .ptri,.key .pk[aria-pressed=true] .ptri{visibility:visible}
+.key:not(.all) .pk:not([aria-pressed=true]):not(.pk-all) b{opacity:.45}
+.key b{display:inline-block;font-weight:500;padding:2px 4px;margin:0 -4px;background:var(--hl);white-space:nowrap}
+.key span{display:block;color:var(--mute);margin-top:5px}
+
+/* view, outcome and focus headings */
+.th{position:relative;height:250px}
+.ctl{position:absolute;left:0;top:0;width:25%;padding-right:24px;font-size:11px}
+.views{font-size:11px;line-height:16px}.views button{font-size:11px;padding:0}
+.views button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.views button:hover{text-decoration:underline;text-underline-offset:3px}
+.views span{color:var(--mute);margin:0 4px}
+.flab{display:block;font-weight:700;margin:20px 0 6px}
+.ctl>.flab:first-child{margin-top:0}
+.ctl-o{left:85%;width:15%;padding-right:0}
+@media (min-width:1100px){.th{margin-bottom:24px}.ctl{top:var(--ct,auto)!important;bottom:auto}.ctl.ctl-o{top:var(--ct,auto)!important;bottom:auto;z-index:3;background:#fff}}
+.opts{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.opt{position:relative;font-size:11px;line-height:16px;color:var(--ink)}
+.opt .ar{display:inline-block;width:11px;color:var(--mute);position:relative;font-style:normal}
+.opt[aria-pressed=true] .ar{color:transparent}
+.opt[aria-pressed=true] .ar::before{content:"";position:absolute;left:0;top:50%;margin-top:-4px;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.opt:hover .ar{color:var(--ink)}
+.opt[aria-pressed=true] span{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.opt:hover span{text-decoration:underline;text-underline-offset:3px}
+.opt small{color:var(--mute);margin-left:4px;font-size:10px}
+.fh{position:absolute;bottom:12px;left:var(--x);width:0;height:0}
+.fh button{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(-90deg) translateY(-7.5px);width:220px;text-align:left;display:block;padding:0}
+.fh b{display:inline;font-size:11px;font-weight:700;padding:4.5px 4px;margin-left:-4px;line-height:15px}
+@media (min-width:1100px){body.v-spine .fh button{width:330px}}
+.fh button:hover b,.fh button[aria-pressed=true] b,.fh button.hov b,.fh button.sw b{background:var(--hi)}
+.fh .fbx{display:inline-block;width:12px;height:12px;background:var(--hi);margin-right:8px;vertical-align:-2px;position:relative}
+/* selected focus: a small triangle inside the yellow box (the heading is rotated, so it points up on the page) */
+.fh button[aria-pressed=true] .fbx::after,#fhs.all .fbx::after{content:"";position:absolute;left:2px;top:2.5px;border-right:6px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+
+/* marks: black band = focus does not apply; black dot = it does */
+.mk{position:absolute;top:0;bottom:0;left:var(--x);width:24px;margin-left:-12px;cursor:default;transition:background .2s}
+.mk::before{content:"";position:absolute;left:7px;width:10px;transition:background .2s}
+.mk.n::before{top:0;bottom:0;left:0;width:24px;background:var(--ink)}
+.mk.L::before,.mk.s::before{top:50%;height:10px;margin-top:-5px;border:1.5px solid var(--ink);border-radius:50%;box-sizing:border-box;background:var(--ink)}
+/* the yellow focus highlight mixes with the project colour where they cross, like two highlighter strokes */
+.row .mk{mix-blend-mode:multiply}
+/* supporting focus: open circle, no infill */
+.mk.s::before{background:transparent}
+
+/* rows */
+#rows{position:relative;padding:8px 0 96px;isolation:isolate}
+.row{position:relative;height:28px}
+.row::before{content:"";position:absolute;inset:2px 0;background:var(--pg,var(--hl));opacity:0;transform:scaleX(0);transform-origin:left center;transition:opacity .2s,transform .35s cubic-bezier(.3,.7,.2,1);z-index:-1}
+body.v-spine .row.R::before{transform-origin:right center}
+/* full-strength platform colour, the same neon as the header tags */
+.row.on::before,.row.lit::before{opacity:1;transform:none}
+.row.on .mk.L,.row.on .mk.s{background:var(--hi)}
+.nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm .zh{color:var(--ink)}
+.row[data-pg]{cursor:pointer}
+.row.on .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.chips{display:inline-flex;gap:2px;flex:none}
+.chips i{display:block;width:12px;height:7px}
+.meta{font-size:10px;color:var(--mute);white-space:nowrap;flex:none}
+.gh{position:relative;font-size:19px;font-weight:700;line-height:1;height:46px;display:flex;align-items:flex-end;padding-bottom:8px}
+.gh .pl{font-size:13px;padding:3px 5px;margin:0 -5px;background:var(--hl)}
+.gh .mk{display:none}
+.empty{padding:40px 0;font-size:15px;color:var(--mute)}
+/* hover a band or a focus heading: that column lights up */
+#rows[data-col="0"] .mk.k0,#rows[data-col="0"] .mk.k0.n::before,
+#rows[data-col="1"] .mk.k1,#rows[data-col="1"] .mk.k1.n::before,
+#rows[data-col="2"] .mk.k2,#rows[data-col="2"] .mk.k2.n::before,
+#rows[data-col="3"] .mk.k3,#rows[data-col="3"] .mk.k3.n::before,
+#rows[data-col="4"] .mk.k4,#rows[data-col="4"] .mk.k4.n::before{background:var(--hi)}
+
+/* INDEX view */
+body.v-list .row .yr{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:19px;font-weight:700}
+body.v-list .row .tx{position:absolute;left:25%;right:calc(100% - 55% + 24px);top:0;bottom:0;display:flex;align-items:center;gap:10px}
+body.v-list .row .chips{position:absolute;right:calc(100% + 10px)}
+body.v-list .row .meta{display:none}
+body.v-list .row.first{margin-top:14px}
+body.v-list .row.first::after{content:"";position:absolute;left:0;right:var(--le,0px);top:-8px;border-top:1px solid var(--rule)}
+body.v-list .mk.n{display:block!important;visibility:hidden}
+body.v-list .row .mk{top:2px;bottom:2px}
+body.v-list .gh{display:none}
+
+/* PLATFORM view: centred spine; bands run through the group headings, so each focus reads as one column */
+body.v-spine .row .yr{display:none}
+body.v-spine .row .tx{position:absolute;top:0;bottom:0;display:flex;align-items:center;gap:12px}
+body.v-spine .row.L .tx{left:0;right:calc(100% - var(--sl,35%) + 36px);justify-content:flex-start;flex-direction:row-reverse;text-align:right}
+body.v-spine .row.R .tx{left:calc(var(--sr,65%) + 36px);right:0}
+body.v-spine .gh.L{justify-content:flex-end;width:35%}
+body.v-spine .gh.R{padding-left:calc(var(--sr,65%) + 36px)}
+body.v-spine .row::before{left:0;right:0}
+body.v-spine .gh .mk{display:block}
+@media (min-width:1100px){
+ body.v-spine .gh.L,body.v-spine .gh.R{width:auto}body.v-spine .gh.L{padding-right:calc(100% - var(--sl,35%) + 36px);justify-content:flex-end}
+ body.v-list .row::before,body.v-list #rows .rflash{left:calc(25% - 6px);right:0}
+ /* in the Platform view a row's highlight starts at its colour boxes and runs across the focus columns */
+ body.v-spine #rows .row.L .rflash,body.v-spine .row.L::before{left:var(--cx,0px);right:var(--gr,0px)}
+ body.v-spine #rows .row.R .rflash,body.v-spine .row.R::before{right:var(--cxr,0px);left:var(--gl,0px)}
+}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}
+ nav.g a{position:static;transform:none}nav.g a:nth-child(1){flex-basis:100%}
+ .head{display:block}.key{grid-template-columns:1fr 1fr;gap:12px 0;margin-top:18px}
+ .key .pk-all{grid-column:auto;grid-row:auto}
+ .key{padding-left:14px}
+ .th{height:auto!important}
+ .ctl,.ctl.ctl-o{position:static;width:auto;padding:0 0 14px}
+ .opts{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+ .fhs{position:relative;height:120px;border-bottom:1px solid var(--ink)}
+ .fh{left:auto!important;right:calc((4 - var(--k)) * 26px + 13px)}
+ .fh button{width:110px}.fh .fbx{display:none}
+ .row{height:auto;min-height:40px;display:grid;grid-template-columns:minmax(0,1fr) repeat(5,26px);align-items:center;padding:6px 0}
+ .row .yr{display:none!important}
+ .row .tx,body.v-list .row .tx,body.v-spine .row .tx{position:static!important;width:auto!important;display:block!important;text-align:left!important;padding-right:8px}
+ body.v-list .row .chips,.row .chips{position:static;margin-right:6px;vertical-align:1px}
+ .nm{white-space:normal;display:inline}
+ .row .meta,body.v-list .row .meta{display:block;margin-top:2px}
+ .mk,body.v-list .row .mk{position:relative;left:auto;top:auto;bottom:auto;margin:0;justify-self:center;height:100%;min-height:28px}
+ .mk.n,body.v-list .mk.n{display:block!important;visibility:hidden}
+ body.v-list .row.first{margin-top:0}body.v-list .row.first::after{display:none}
+ .gh,body.v-list .gh,body.v-spine .gh.L,body.v-spine .gh.R{display:flex;width:auto;padding-left:0;padding-right:0;justify-content:flex-start;height:auto;padding-top:22px}
+ .gh .mk,body.v-spine .gh .mk{display:none!important}
+}
+
+/* entrance (first load and on switching to Platform): a yellow highlighter sweeps down each focus column in turn;
+   each dot is struck as it passes and its row flashes its platform colour; the name fades in on the first pass */
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes txin{from{color:transparent}}
+@keyframes bandin{from{opacity:0}to{opacity:1}}
+@keyframes strike{0%{opacity:0;transform:translate(-14px,-6px) scale(1.6)}38%{opacity:1;transform:translateY(0) scale(.72,.86)}62%{transform:scale(1.12)}100%{opacity:var(--io,1);transform:none}}
+@keyframes rowflash{0%{opacity:1;transform:scaleX(0)}14%{opacity:1;transform:scaleX(1)}72%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes sweep{to{transform:scaleY(1)}}@keyframes sweepout{to{opacity:0}}
+.mk.L::before,.mk.s::before{translate:var(--jx,0) var(--jy,0);opacity:var(--io,1)}
+#rows.enter .mk.L::before,#rows.enter .mk.s::before{animation:strike .24s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+body.v-spine #rows.enter .mk.n::before{animation:bandin .3s ease var(--bd,0ms) both}
+#rows.enter .tx,#rows.enter .yr{animation:fadein .52s ease both;animation-delay:var(--rt,0ms)}
+#rows.enter .gh{animation:txin .52s ease both;animation-delay:var(--rt,0ms)}
+#rows .rflash{position:absolute;inset:2px 0;background:var(--pg,var(--hl));z-index:-1;opacity:0;pointer-events:none;transform-origin:left center;animation:rowflash 1.5s cubic-bezier(.3,.7,.3,1) var(--fd,0ms) backwards}
+body.v-spine #rows .row.R .rflash{transform-origin:right center}
+#rows .sweep{position:absolute;width:24px;margin-left:-12px;background:var(--hi);mix-blend-mode:multiply;pointer-events:none;z-index:2;transform-origin:top center;transform:scaleY(0);will-change:transform;animation:sweep var(--D) linear var(--s) forwards,sweepout .3s ease calc(var(--s) + var(--D)) forwards}
+@media (prefers-reduced-motion:reduce){#rows .rflash,#rows .sweep{display:none}#rows.enter *::before,#rows.enter *{animation:none!important}.row::before{transition:none}}
+
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+
+/* Doris Quek (personal practice) is black: anything highlighted in it carries white text */
+[style*="#121212"] b,b[style*="#121212"],.pl[style*="#121212"]{color:#fff}
+.row[style*="#121212"].on .tx,.row[style*="#121212"].lit .tx,.row[style*="#121212"].on .meta,.row[style*="#121212"].lit .meta{color:#fff}
+.row[style*="#121212"].on .mk,.row[style*="#121212"].lit .mk{mix-blend-mode:normal}
+.row[style*="#121212"].on .mk.L::before,.row[style*="#121212"].on .mk.s::before,.row[style*="#121212"].lit .mk.L::before,.row[style*="#121212"].lit .mk.s::before{background:#fff;border-color:#fff}
+.row[style*="#121212"] .tx,.row[style*="#121212"] .meta{transition:color .2s}
+.row[style*="#121212"].on .mk,.row[style*="#121212"].lit .mk{background:none}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span,h1 .zh{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before,.s>.sl h2::before{counter-increment:sec;content:none}
+.s>h2 small,.s>.sl h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+.fl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:13px;line-height:20px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.lab,.flab,.fh b,.gh{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.lab>span{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+.gh{font-size:15px}.gh .pl{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+
+/* search by project name, top left of the index head */
+.ctl-s{position:absolute;left:0;top:0;width:25%;padding-right:24px;font-size:11px}.ctl-s .flab{margin-top:0}
+@media (max-width:1099px){.ctl-s{position:static;width:auto;padding:0 0 14px}}
+.srch{position:relative;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);max-width:220px}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;padding:3px 0;font:11px/16px "IBM Plex Mono","Noto Sans TC",monospace;color:var(--ink)}
+.srch input::placeholder{color:var(--mute)}
+.srch:focus-within{background:var(--hi)}
+.srch .sn{font-size:10px;color:var(--mute);white-space:nowrap}
+
+/* the selected outcome's triangle (All at first) flashes black and yellow, to show the list can be clicked */
+@keyframes arShine{0%,49%{border-left-color:var(--ink)}50%,100%{border-left-color:var(--hi)}}
+.opt[aria-pressed=true] .ar::before{animation:arShine 1.2s steps(1) infinite}
+.opt:hover .ar::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.opt .ar::before{animation:none}}
+
+/* chart (shared with Study Focus) */
+.chart{position:relative;padding-right:150px;align-self:start;--rh:26px}
+.yrs,.frow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.frow{min-height:var(--rh,34px);align-items:end;border-bottom:1px solid var(--rule);position:relative;cursor:pointer}
+.frow .fn{position:absolute;right:-150px;bottom:7px;font-size:11px;font-weight:700;white-space:nowrap;padding:1px 4px;margin-right:-4px}
+.frow:hover .fn,.frow.on .fn{background:var(--hi)}
+.frow{align-items:stretch}
+.cell{display:flex;flex-wrap:nowrap;align-items:stretch;gap:3px;padding:5px 0 5px 6px}
+.ov{position:absolute;top:0;pointer-events:none}
+.ov .paths{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ov .paths path{fill:none;stroke:var(--ink);stroke-width:1}
+.ov .paths .gd{stroke:#b9b9b3;stroke-dasharray:1 3}
+.ov .paths .hit{stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:default}
+.ov .paths text{pointer-events:auto}
+.ov .paths .pth.on path{stroke:var(--ink)}.ov .paths .pth.on .gd{stroke:var(--ink);stroke-dasharray:2 2}.ov .paths .pth.on text{font-weight:700}
+.ov .paths .pth.on .hit{stroke:transparent}
+.ov .paths text{font:italic 10px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ov .b{position:absolute;display:block;background:var(--bc,#ff3426);pointer-events:auto;cursor:pointer}
+.ov .b.tc{box-shadow:inset 0 4px 0 #ff3426}
+.lgd{display:flex;flex-direction:column;gap:6px;margin-top:18px;font-size:10px;line-height:14px;color:var(--mute)}
+.lgd span{display:flex;align-items:center;gap:8px}.lgd i{display:inline-block;width:6px;height:14px;flex:none}
+.lgd{margin-top:22px}
+.ov .b.hl,.ov .b.hl2{background:var(--hi)}
+.yrs{font-size:10px;color:var(--mute);padding-top:6px}
+.yrs span{padding-left:6px;border-left:1px solid var(--rule)}
+.yrs span:nth-child(odd){color:var(--ink)}
+.yrs span.brk{border-left:3px double var(--rule)}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);font-size:11px;font-weight:400;line-height:14px;padding:6px 3px;white-space:nowrap;writing-mode:vertical-rl;transform:translate(-50%,-100%) rotate(180deg);margin-top:-4px;opacity:0;z-index:5}
+.tip.on{opacity:1}
+/* PROJECTS BY FOCUS (the Study Focus diagram, at the head of the list) */
+.tchart{display:grid;grid-template-columns:25% 1fr;align-items:start;padding:8px 0 40px;border-top:1px solid var(--rule)}
+.tchart .tcl{padding:22px 24px 0 0}
+.tchart h2{margin:0;font:500 12px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em}
+.tchart .tcl p{margin:8px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.tchart .chart{margin-top:64px}
+.tchart .frow .fn{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500!important;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.tchart{padding-bottom:48px!important}
+@media (max-width:1099px){.tchart{display:block}.tchart .chart{margin-top:40px;padding-right:112px}.tchart .frow .fn{font-size:10px;right:-112px}.tchart .cell{padding-left:2px;gap:1px;overflow:hidden}.tchart .yrs span{padding-left:2px;font-size:8px}}
+
+/* study focus symbols */
+.fsym{display:inline-block;width:12px;height:12px;vertical-align:-1.5px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.3;overflow:visible}.fsym .f{fill:currentColor;stroke:none}
+/* the upright focus headings in the list show only the symbol (the name is in the diagram above and on hover) */
+.fh b.fsb{padding:3px 3px!important;margin-left:-3px!important}.fh b.fsb .fsym{margin:0;width:13px;height:13px;transform:rotate(90deg);vertical-align:-2px}
+.fh .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* focus names right of the diagram: left-aligned, starting at the "All" line */
+@media (min-width:1100px){.tchart .chart .frow .fn{right:auto!important;left:calc(-1 * var(--fnl,300px));text-align:left;margin:0 0 0 -4px}
+ .tchart .tcl .flab{margin:0;font-size:11px}
+ /* the header (title and platform key) stays at the top while the list scrolls, so a platform can be picked at any time */
+ header.head{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule);padding-bottom:20px!important}
+ .tchart{border-top:0!important}
+ .ctl.ctl-o{white-space:nowrap}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+nav.g a.pt:hover b,nav.g a.pt.on b{background:var(--hl)!important;padding:2px 5px!important;margin:0 -5px!important;text-decoration:none}
+#rows .row.pl .nm{background:var(--phl);padding:0 4px;margin-left:-4px}
+
+/* ARCHIVE: the platform key now lives in the menu (the four coloured tabs filter the list on this page), so the menu
+   stays at the top while scrolling and the key row in the header is hidden */
+@media (min-width:1100px){
+ nav.g{position:sticky!important;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--rule)}
+ header.head{position:relative!important;top:auto!important;border-bottom:0!important}}
+header.head .key{display:none!important}
+/* focus names beside the diagram: regular weight */
+.tchart .frow .fn{font-weight:400!important}
+/* Outcome sits under Search, in the left column */
+@media (min-width:1100px){.th .ctl.ctl-o{left:0!important;right:auto!important;width:25%!important;top:76px!important;background:none!important}}
+/* a hovered or chosen focus is one continuous yellow band down the list */
+#rows{position:relative}
+#rows .colband{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;background:var(--hi);mix-blend-mode:multiply;pointer-events:none;z-index:1;opacity:0;transition:opacity .15s}
+#rows .colband.on{opacity:1}
+
+/* LEFT COLUMN of the diagram: Search above Study focus; Outcome level with the "Museums & heritage exhibitions" bracket */
+.tchart .tcl .ctl-s,.tchart .tcl .ctl.ctl-o{position:static!important;width:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;padding:0!important;background:none!important}
+.tchart .tcl .ctl-s{padding-right:24px!important}
+.tchart .tcl #sf-lab{display:block}
+.tchart .tcl .ctl-o .flab{margin-top:0}
+@media (max-width:1099px){.tchart .tcl{display:flex;flex-direction:column}.tchart .tcl .ctl-s,.tchart .tcl .ctl.ctl-o{padding-bottom:18px!important}.tchart .tcl #sf-lab{order:3;margin-bottom:28px}}
+/* a platform tab hovered or picked in the menu: projects on other platforms fade in the diagram */
+#chart .ov .b{transition:opacity .15s}#chart .ov .b.pdim{opacity:.12}
+
+/* PLATFORM key under Outcome: black Doris Quek, red UCSI, blue Colllab, green Grassspace. Hover lights that platform's
+   projects in the diagram and the list; a click keeps only its projects (click again for all) */
+.tchart .tcl .pkey2{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:22px;font-size:11px}
+.tchart .tcl .pkey2 .flab{margin:0 0 4px}
+.pkey2 .pf{display:inline-flex;align-items:center;gap:8px;padding:1px 0}
+.pkey2 .pf i{display:block;width:12px;height:7px;background:var(--hl)}
+.pkey2 .pf b{font-weight:400!important;padding:1px 4px;margin-left:-4px;color:var(--ink)!important;background:none}
+.pkey2 .pf:hover b,.pkey2 .pf.on b{background:var(--hl)!important}
+.pkey2 .pf[data-pk=Independent]:hover b,.pkey2 .pf[data-pk=Independent].on b{color:#fff!important}
+@media (max-width:1099px){.tchart .tcl .pkey2{flex-direction:row;flex-wrap:wrap;gap:4px 16px;margin:0 0 18px}.tchart .tcl .pkey2 .flab{flex-basis:100%}}
+
+/* HOVER a project: its platform colour(s) sweep across the row from left to right, and the yellow of each study focus
+   it belongs to runs down that focus column from top to bottom */
+#rows{position:relative}
+#rows .row .pband{position:absolute;left:var(--cx,0px);right:0;top:2px;bottom:2px;background:var(--pg);mix-blend-mode:multiply;opacity:.55;
+ transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.3,.7,.2,1);pointer-events:none;z-index:0}
+#rows .row.on .pband{transform:scaleX(1)}
+#rows .fband{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;background:var(--hi);mix-blend-mode:multiply;pointer-events:none;z-index:1;
+ transform:scaleY(0);transform-origin:top center;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+#rows .fband.on{transform:scaleY(1)}
+@media (prefers-reduced-motion:reduce){#rows .row .pband,#rows .fband{transition:none}}
+#rows .row .pband{display:none}
+
+/* LAYOUT (Dec 3): the diagram is a full-width break, from the end of "Archive" to just before "Conversations", with the
+   focus names under "Conversations" in the menu's type; Search, then Outcome and Platform side by side one line below
+   it, sit over the list, which starts one line below the last platform */
+@media (min-width:1100px){
+ .tchart{display:block!important;position:relative;grid-template-columns:none!important;border-top:1px solid var(--rule)!important;border-bottom:1px solid var(--rule);padding:8px 0 40px!important;margin-bottom:32px}
+ .tchart .chart{margin-top:48px!important}
+ .tchart .tcl{position:absolute;left:80%;top:0;padding:0!important;z-index:2}
+ .tchart .tcl #sf-lab,.tchart .chart .frow .fn{font:400 11px/16px Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+ .tchart .tcl #sf-lab{color:var(--mute);margin:0!important}
+ .tchart .chart .frow .fn{left:var(--fnx,100%)!important;right:auto!important;margin:0 0 0 -4px!important}
+ .th{margin-bottom:0!important}
+ .th .thc{position:absolute;left:0;top:0;width:640px;z-index:3;font-size:11px}
+ .th .thc2{display:flex;gap:56px;align-items:flex-start;margin-top:18px}
+ .th .thc .opts{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:28px;row-gap:4px}}
+.th .thc .ctl-s,.th .thc .ctl.ctl-o{position:static!important;width:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;padding:0!important;background:none!important;margin:0!important}
+.th .thc .ctl-s{width:300px!important;max-width:100%}
+.th .thc .flab{margin:0 0 6px!important;display:block}
+.th .thc .pkey2{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:11px}
+@media (max-width:1099px){.th .thc2{display:flex;flex-wrap:wrap;gap:16px 40px;margin:16px 0 20px}.th .thc .pkey2{flex-direction:column}}
+
+/* Dec 3 (b): Platform key at the left of the diagram band, level with STUDY FOCUS; both labels in bold capitals */
+@media (min-width:1100px){
+ .tchart .tplat{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:11px}
+ .tchart .tcl #sf-lab,.tchart .tplat .flab{font:500 11px/16px "IBM Plex Mono","Noto Sans TC",monospace!important;text-transform:uppercase!important;letter-spacing:.03em!important;color:var(--ink)!important;margin:0 0 6px!important;display:block;white-space:nowrap}}
+@media (max-width:1099px){.tchart .tplat{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;font-size:11px}}
+
+/* Dec 3 (c): PLATFORM beside the focus headings of the list; PROJECT / STUDY FOCUS over the project names */
+@media (min-width:1100px){
+ .th .bplat{position:absolute;left:85%;top:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:11px}
+ .th .pslab{position:absolute;left:25%;top:0;z-index:3}
+ .th .bplat .flab,.th .pslab{font:500 11px/16px "IBM Plex Mono","Noto Sans TC",monospace!important;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);margin:0 0 6px!important;display:block;white-space:nowrap}}
+@media (max-width:1099px){.th .bplat{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;font-size:11px}.th .pslab{display:none}}
+
+/* Dec 3 (d): the row's colour band ends halfway between the last focus column and PLATFORM */
+#rows .row::before,#rows .rflash,body.v-list .row::before,body.v-list #rows .rflash{right:var(--pe,0px)!important}
+/* PLATFORM "All", with the blinking triangle as under Outcome */
+.th .bplat .pfa{margin:0 0 2px -1px}
+.th .bplat .pf{white-space:nowrap}
+/* the highlighter runs down each column like a hand with a marker: a slightly uneven edge, a touch of slant, and a
+   pace that hesitates and hurries rather than a machine-even stroke */
+@keyframes sweepH{0%{transform:rotate(var(--rot,0deg)) scaleY(0)}14%{transform:rotate(var(--rot,0deg)) scaleY(.11)}33%{transform:rotate(var(--rot,0deg)) scaleY(.36)}
+ 47%{transform:rotate(var(--rot,0deg)) scaleY(.45)}66%{transform:rotate(var(--rot,0deg)) scaleY(.66)}84%{transform:rotate(var(--rot,0deg)) scaleY(.9)}100%{transform:rotate(var(--rot,0deg)) scaleY(1)}}
+#rows .sweep{animation:sweepH var(--D) cubic-bezier(.45,.05,.55,.95) var(--s) forwards,sweepout .4s ease calc(var(--s) + var(--D)) forwards!important;margin-left:-12px}
+
+/* the marker stroke: a smooth hand pace (slow start, steady middle, easing off at the end) and faint ink streaks */
+@keyframes sweepM{from{transform:rotate(var(--rot,0deg)) scaleY(0)}to{transform:rotate(var(--rot,0deg)) scaleY(1)}}
+#rows .sweep{animation:sweepM var(--D) cubic-bezier(.42,.02,.28,1) var(--s) forwards,sweepout .5s ease calc(var(--s) + var(--D) + 150ms) forwards!important;
+ background:var(--hi)!important;--rot:0deg}
+/* before the highlighter starts, section two shows no projects yet */
+#rows.pre>*:not(.colband):not(.fband){visibility:hidden}
+
+/* the year beside the first project keeps its place while it fades in (no jump when the entrance ends) */
+@keyframes fadeinY{from{opacity:0;transform:translateY(calc(-50% + 4px))}to{opacity:1;transform:translateY(-50%)}}
+body.v-list #rows.enter .row .yr{animation-name:fadeinY}
+/* hover: a focus heading's yellow runs down its column from the top, like the platform colour runs across a row */
+#rows .colband{opacity:1!important;transform:scaleY(0);transform-origin:top center;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+#rows .colband.on{transform:scaleY(1)}
+
+/* focus names inside the diagram, in the gap after 2012 */
+@media (min-width:1100px){.tchart .tcl{display:none!important}.tchart .chart .frow .fn{left:var(--fnx)!important;bottom:5px!important;background:none}
+ .tchart .chart .frow:hover .fn,.tchart .chart .frow.on .fn{background:var(--hi)}}
+.frow .fgap,.yrs .fgap{display:block}
+
+/* recognition note: appears just under the project name once the row's colour band has run across */
+/* the note runs on in the row, just after the project name, written out left to right at the band's pace once the
+   colour band has crossed the row; no box */
+#rows .row .aw{position:absolute;left:var(--awl,85%);width:var(--aww,140px);top:6px;flex:none;z-index:7;font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace;letter-spacing:.03em;white-space:normal;color:var(--ink);pointer-events:none;
+ clip-path:inset(0 100% 0 0);transition:clip-path .35s cubic-bezier(.3,.7,.2,1) 0s}
+#rows .row:is(.on,.lit) .aw{clip-path:inset(0 0 0 0);transition-delay:.35s}
+/* Outcome: one column, the same height as Platform */
+@media (min-width:1100px){.th .thc .opts{grid-template-rows:repeat(5,auto)!important}}
+</style>
+</head>
+<body class="v-list">
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html" aria-current="page">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+
+  <header class="head">
+    <div><h1>Archive</h1><p class="sub">Projects by<br>Doris Quek, 2012–2026</p></div>
+    <div class="key all" id="pkey" role="group" aria-label="Platform">
+      <div class="pk pk-all" data-pk="All" role="button" tabindex="0" aria-pressed="true"><i class="ptri" aria-hidden="true"></i><span class="pal">All</span></div>
+      <div class="pk" data-pk="Independent" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#121212">Doris Quek</b><span>Personal practice</span></div>
+      <div class="pk" data-pk="Colllab" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#29c5ff">Colllab 社計手</b><span>NGO · Founder</span></div>
+      <div class="pk" data-pk="UCSI" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#ff3426">UCSI University</b><span>Lecturer</span></div>
+      <div class="pk" data-pk="Grassspace" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#52ff3d">Grassspace Design 草草</b><span>Founder &amp; Principal</span></div>
+    </div>
+  </header>
+
+  <section class="tchart" aria-label="Projects by focus">
+    <div class="tcl"><span class="flab" id="sf-lab">Study focus</span></div>
+    <div class="chart" id="chart" role="group" aria-label="Projects by focus, 2012 and 2016 to 2026"><div class="tip"></div></div>
+  </section>
+
+  <div class="th" role="group" aria-label="View, outcome and focus">
+    <div class="thc"><div class="ctl-s"><label class="flab" for="q">Search</label><div class="srch"><input type="search" id="q" placeholder="Project or place" autocomplete="off" spellcheck="false"><span class="sn" id="qn" aria-live="polite"></span></div></div>
+     <div class="thc2">
+    <div class="ctl ctl-o">
+      <span class="flab" id="lab-out">Outcome</span>
+      <div class="opts" id="opts" role="group" aria-labelledby="lab-out"></div>
+    </div>
+     </div>
+    </div>
+    <div class="pkey2 bplat" role="group" aria-labelledby="lab-pf"><span class="flab" id="lab-pf">Platform</span>
+      <button type="button" class="opt pfa" aria-pressed="true"><i class="ar" aria-hidden="true">&gt;</i><span>All</span></button>
+      <button type="button" class="pf" data-pk="Independent" style="--hl:#121212"><i></i><b>Doris Quek</b></button>
+      <button type="button" class="pf" data-pk="UCSI" style="--hl:#ff3426"><i></i><b>UCSI Architecture</b></button>
+      <button type="button" class="pf" data-pk="Colllab" style="--hl:#29c5ff"><i></i><b>Colllab 社計手</b></button>
+      <button type="button" class="pf" data-pk="Grassspace" style="--hl:#52ff3d"><i></i><b>Grassspace Design 草草</b></button>
+    </div>
+    <span class="pslab" aria-hidden="true">Project / Study focus</span>
+    <div class="fhs" id="fhs"></div>
+  </div>
+
+  <div id="rows" aria-live="polite"></div>
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<script>
+/* one symbol per study focus, used beside the focus names (and alone where the names stand upright) */
+window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 5.5h11M5.5 8.2h3"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11"/><rect class="f" x="5" y="5" width="4" height="4"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.6 12.2H1.4Z M7 1.8V12.2"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
+</script>
+<script src="more.js"></script>
+<script src="less.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const PL=[['Colllab','Colllab 社計手'],['UCSI','UCSI University'],['Grassspace','Grassspace Design 草草'],['Independent','Doris Quek · Personal']];
+const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',Independent:'R'};
+const FOC=[
+ ['Participatory','Co-design · Live-build · Community workshop · Participatory game'],
+ ['Creative Archival','Oral history · Measured drawing · Film & photography · Mapping'],
+ ['Curatorial Design','Curation · Exhibition design · Literary adaptation · Digital transformation · Artwork'],
+ ['Material & Tectonic','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping · Digital fabrication'],
+ ['Space Activation','Public-space intervention · Temporary installation · Play & programming · Tactical urbanism']];
+/* x positions (% of page width) of the five focus marks per view; refined by fitCols() once fonts load */
+let XL=[55,62.5,70,77.5,85];let XS=[42,46,50,54,58];
+const OUT=['Exhibition','Live-build / Installation','Studio / Workshop','Digital'];/* four outcomes */
+/* name, chinese, year label, year, outcomes, home platform, platforms, focus (L / s = has the focus, - = not), page */
+const P=[
+['Revisit Sungai Lembing','重见林明','2026–27',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLLss','sungai-lembing'],
+['Reflections of New Villages','映照新村','2025–26',2026,'Exhibition Digital','UCSI','UCSI Grassspace Colllab','-LLs-','new-villages'],
+['Rezeki','隨遇而生','2026',2026,'Exhibition Digital','Colllab','Colllab','-LLs-','rezeki'],
+['Chung Hwa Centenary Museum','中华女校百年印记','2026',2026,'Exhibition','Grassspace','Grassspace','-sL--','chung-hwa'],
+['Unfolding Daylight','','2026',2026,'Installation','UCSI','UCSI','---L-','unfolding-daylight'],
+['之索椅親','','2026',2026,'Installation','Grassspace','Grassspace','--sL-','xiao-en'],
+['CYCU × UCSI Eco-Materiality','','2026',2026,'Workshop','UCSI','UCSI','s--L-','cycu-eco-materiality'],
+['Origami Architecture Workshop','','2026',2026,'Workshop Digital','Grassspace','Grassspace','---L-','origami'],
+['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','LL---','creative-archival'],
+['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','-LsLs','reimagining-charcoal'],
+['Gap_Space.Pasar','','2025',2025,'Workshop','Colllab','Colllab','sL-sL','gap-space'],
+['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','L--LL','hands-together'],
+['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','L----','light-up-sinderut'],
+['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','s--LL','barely-grounded'],
+['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','s--LL','symphony-pavilion'],
+["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','L----','shoka'],
+['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LLssL','unreel'],
+['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','s--LL','living-museum-studio'],
+['Body Architecture','','2023',2023,'Studio Digital','UCSI','UCSI','--Ls-','body-architecture'],
+['A Room to ___','','2023',2023,'Studio','UCSI','UCSI','--L--','a-room-to'],
+['Invisible City','','2022',2022,'Studio','UCSI','UCSI','--L--','invisible-city'],
+['Tan Kah Kee Memorial','','2023',2023,'Exhibition','Grassspace','Grassspace','-sLs-','tan-kah-kee'],
+['Hainan Museum','','2023',2023,'Exhibition','Grassspace','Grassspace','-sLs-','hainan'],
+['New Vernacular Ground','','2022',2022,'Installation','Grassspace','UCSI Grassspace','--sL-','new-vernacular-ground'],
+["Paw's Eden",'','2022',2022,'Live-Build','Colllab','Colllab','L--sL','paws-eden'],
+['Bamboo Joinery','','2022',2022,'Studio','UCSI','UCSI','---L-','bamboo-joinery'],
+['Project Cosimo','','2021',2021,'Studio','UCSI','UCSI','--L--','project-cosimo'],
+['Paper Reciprocal','','2021',2021,'Studio','UCSI','UCSI','---L-','paper-reciprocal'],
+['Lukis Siang Malam','','2021',2021,'Workshop','UCSI','UCSI','-L---','lukis-siang-malam'],
+['Temu Tamu Timun','','2021',2021,'Exhibition Workshop','Independent','Independent','-L---','temu-tamu-timun'],
+['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','L--LL','keramat'],
+['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','L--LL','public-plays'],
+['Pasal Pasar','','2020',2020,'Exhibition Workshop','Independent','Independent','-LL--','pasal-pasar'],
+['Form Play Precedence','','2020',2020,'Studio','UCSI','UCSI','---L-','form-play'],
+['Wooden Joinery','','2019',2019,'Studio','UCSI','UCSI','---L-','wooden-joinery'],
+['Carpark Intervention','','2019',2019,'Installation','Independent','Independent','----L','carpark-intervention'],
+['PJ6 Micro Park','','2018–19',2019,'Live-Build','Independent','Independent','s--sL','pj6-micro-park'],
+['Activating KongsiKL','','2018–19',2019,'Installation','Independent','Independent','s---L','kongsikl'],
+['Parking Day @ Jalan Sultan','','2018',2018,'Installation','Independent','Independent','----L','parking-day'],
+['Cosmicomic Playscape','','2017',2017,'Exhibition Workshop','Independent','Independent','s-Ls-','cosmicomic'],
+['Urban Linear Park','','2017',2017,'Installation','UCSI','UCSI','----L','urban-linear-park'],
+['Latrine Project','','2017',2017,'Live-Build','UCSI','UCSI','L----','latrine'],
+['Tracing Calvino','','2016',2016,'Workshop','Independent','Independent','--L--','tracing-calvino'],
+['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','--L--','miniature-town'],
+['Sasaran Installation Park','','2012',2012,'Live-Build','Independent','Independent','Ls-LL','sasaran']
+].map(([n,zh,y,g,out,home,plat,f,id],i)=>({n,zh,y,g,out:out.split(' '),home,plat:plat.split(' '),f,id,i}));
+/* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
+{const MO={'Live-Build':'Live-build / Installation',Installation:'Live-build / Installation',Studio:'Studio / Workshop',Workshop:'Studio / Workshop'};P.forEach(p=>p.out=[...new Set(p.out.map(o=>MO[o]||o))])}
+/* recognition: grants and awards, shown as a one-line note once a project's row is highlighted */
+const RECOG={'new-villages':'Tourism Selangor grant, 2026','gap-space':'Village Vision pitch, 2025','reimagining-charcoal':'British Council grant, 2024–25','unreel':'Best Community Project, 2023','new-vernacular-ground':'Research grant, 2022','paws-eden':'Best Community Project, runner-up, 2022','keramat':'Best Community Project, 2020','public-plays':'Best Community Project, 2020','cosmicomic':'George Town Festival grant, 2017'};
+
+/* place of each project, from the project pages' data, so search finds titles or locations */
+const LOC=Object.fromEntries([...(window.MORE||[]),...(window.LESS||[])].map(x=>[x.id,String(x.place||'').replace(/<[^>]*>/g,'')]));
+const S={view:'list',out:'All',focus:-1,plat:'All',q:''};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let first=true;
+
+/* controls */
+$('opts').innerHTML=['All',...OUT].map(o=>`<button type="button" class="opt" data-o="${o}" aria-pressed="${o===S.out}"><i class="ar" aria-hidden="true">&gt;</i><span>${o==='Live-Build'?'Live-build':o}</span><small>${o==='All'?P.length:P.filter(p=>p.out.includes(o)).length}</small></button>`).join('');
+$('fhs').innerHTML=FOC.map(([n,s],k)=>`<span class="fh" style="--k:${k}"><button type="button" data-f="${k}" aria-pressed="false" title="${esc(n)}: ${esc(s)}"><i class="fbx" aria-hidden="true"></i><b>${esc(n)}</b></button></span>`).join('');
+
+const xs=()=>S.view==='list'?XL:XS;
+function marks(f){const X=xs();return [...f].map((c,k)=>`<span class="mk ${c==='-'?'n':(c==='s'?'s':'L')} k${k}" data-k="${k}" style="--x:${X[k]}%" aria-hidden="true"></span>`).join('')}
+function row(p,side,isFirst,showYear){
+ const order=S.plat==='All'?p.plat:[...p.plat.filter(x=>x!==S.plat),S.plat];
+ const chips=`<span class="chips">${order.map(x=>`<i style="background:${PC[x]}"></i>`).join('')}</span>`;
+ const name=`<span class="nm">${esc(p.n)}${p.zh?`<span class="zh"> · ${esc(p.zh)}</span>`:''}</span>`+(RECOG[p.id]?`<span class="aw">${esc(RECOG[p.id])}</span>`:'');
+ const meta=showYear?`<span class="meta">${esc(p.y)}</span>`:'';
+ const fs=[...p.f].map((c,k)=>c!=='-'?FOC[k][0]:'').filter(Boolean);
+ return `<div class="row ${side}${isFirst?' first':''}" data-pg="${p.id}" data-f="${p.f}" data-plat="${p.plat.join(' ')}" role="link" tabindex="0" style="--hl:${PC[p.home]}" aria-label="${esc(p.n)}, ${esc(p.y)}${fs.length?', focus: '+fs.join(', '):''}"><span class="yr">${isFirst?esc(p.g):''}</span><span class="tx">${chips}${name}${meta}</span>${marks(p.f)}</div>`;
+}
+function draw(){
+ document.body.className=S.view==='list'?'v-list':'v-spine';
+ const X=xs();document.querySelectorAll('.fh').forEach((h,k)=>h.style.left=X[k]+'%');
+ const vis=P.filter(p=>(S.out==='All'||p.out.includes(S.out))&&(S.plat==='All'||p.plat.includes(S.plat))&&(S.focus<0||p.f[S.focus]!=='-')&&(!S.q||(p.n+' '+(p.zh||'')+' '+(LOC[p.id]||'')).toLowerCase().includes(S.q)));{const qn=document.getElementById('qn');if(qn)qn.textContent=S.q?vis.length+(vis.length===1?' project':' projects'):''}
+ let h='';
+ if(!vis.length)h='<p class="empty">No projects match. Choose All under Outcome or platform, or click the focus heading again.</p>';
+ else if(S.view==='plat'){
+  PL.forEach(([k,lab])=>{const ps=vis.filter(p=>p.home===k).sort((a,b)=>b.g-a.g||a.i-b.i);if(!ps.length)return;const side=PSIDE[k];
+   h+=`<div class="gh ${side}"><span class="pl" style="--hl:${PC[k]}">${lab}</span>${marks('-----')}</div>`+ps.map(p=>row(p,side,false,true)).join('')});
+ }else{
+  let prev=null;
+  vis.sort((a,b)=>b.g-a.g||a.i-b.i).forEach(p=>{const isFirst=p.g!==prev;if(isFirst)h+=`<div class="gh L">${p.g}</div>`;h+=row(p,'L',isFirst,false);prev=p.g});
+ }
+ const R=$('rows');R.innerHTML=h;
+ HROW=null;HOV=-1;paint();
+ try{thH();chipEdges();fitCols()}catch(e){}
+ if(first){first=false;if(!RM.matches&&vis.length){
+  R.classList.add('pre');setTimeout(()=>{if(!R.classList.contains('enter'))R.classList.remove('pre')},12000);
+  /* five seconds after the page opens it glides from the diagram down to the list, and the highlighter then runs
+     focus by focus, Participatory to Space activation */
+  /* the page drifts slowly from the diagram down to the list over the first five seconds; the highlighter then runs
+     focus by focus (about 1.8 s each) while the page keeps drifting to the end of the list, then it glides back up to
+     the top of the list. Any wheel, touch or key from the visitor stops the drifting at once. */
+  let stop=false,raf=0;const halt=()=>{stop=true;cancelAnimationFrame(raf)};
+  ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,halt,{passive:true,once:true}));
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lin=t=>t;
+  const glide=(to,ms,fn,done)=>{if(stop)return;const from=scrollY,t0=performance.now();const f=t=>{if(stop)return;const k=Math.min(1,(t-t0)/ms);scrollTo(0,from+(to-from)*fn(k));if(k<1)raf=requestAnimationFrame(f);else done&&done()};raf=requestAnimationFrame(f)};
+  const secTop=()=>{const th=document.querySelector('.th'),nv=document.querySelector('nav.g');return th?th.getBoundingClientRect().top+scrollY-(nv?nv.offsetHeight:0)-16:0};
+  const listEnd=()=>{const R2=$('rows');return Math.max(0,R2.getBoundingClientRect().bottom+scrollY-innerHeight+40)};
+  setTimeout(()=>{if(scrollY>40)stop=true;
+   glide(secTop(),2500,ease);/* then it stays at the list */
+   setTimeout(()=>{if(!$('rows').classList.contains('enter'))enter($('rows'))},1200)/* the highlighter starts 1.5 s after the page opens */},300)}}
+}
+/* entrance: each focus in turn — a yellow highlighter runs down its column, striking the dots of the projects
+   involved; a project's row flashes its platform colour each time one of its focuses is swept */
+function enter(R){
+ if(R.classList.contains('enter'))return 0;
+ const kids=[...R.children].filter(e=>e.offsetHeight),X=xs();if(!kids.length)return;
+ const y0=kids[0].offsetTop,y1=kids[kids.length-1].offsetTop+kids[kids.length-1].offsetHeight,SH=Math.max(1,y1-y0);
+ const D=1600,gap=200,t0=200,start=k=>t0+k*(D+gap);/* about 1.8 s per focus */
+ const at=(k,y)=>Math.round(start(k)+Math.max(0,Math.min(1,(y-y0)/SH))*D),jr=()=>((Math.random()-.5)*1.2).toFixed(2)+'px';
+ kids.forEach(el=>{const y=el.offsetTop;let t1=Infinity;
+  el.querySelectorAll('.mk').forEach(m=>{const k=+m.dataset.k;m.style.setProperty('--bd',(start(k)+D)+'ms');
+   if(m.classList.contains('L')||m.classList.contains('s')){const d=at(k,y)+20+Math.round(Math.random()*12);m.style.setProperty('--d',d+'ms');m.style.setProperty('--jx',jr());m.style.setProperty('--jy',jr());m.style.setProperty('--io',(.86+Math.random()*.14).toFixed(2));t1=Math.min(t1,d);
+    /* the row flashes its platform colour every time a highlighter passes one of its dots, not only the first time */
+    if(el.classList.contains('row')){const f=document.createElement('i');f.className='rflash';f.setAttribute('aria-hidden','true');f.style.setProperty('--fd',Math.max(0,d-40)+'ms');f.style.animationDuration=(D+gap+260)+'ms';el.appendChild(f)}}});
+  el.style.setProperty('--rt',Math.max(0,(t1<Infinity?t1:at(0,y))-40)+'ms')});
+ const timers=[];
+ /* a hand-held marker: the stroke wanders gently left and right as it goes down, its width swells and thins with the
+    pressure, the ends are slightly tapered, and the ink has faint streaks */
+ const rnd=(a,b)=>a+Math.random()*(b-a),W=34,stroke=()=>{const p1=rnd(0,6.3),p2=rnd(0,6.3),p3=rnd(0,6.3),l1=rnd(380,620),l2=rnd(140,240),l3=rnd(900,1400),a1=rnd(1.4,2.6),a2=rnd(.4,.9),w0=rnd(11,12.5),L=[],Rr=[];
+   for(let i=0;i<=60;i++){const t=i/60,y=t*SH,m=a1*Math.sin(2*Math.PI*y/l1+p1)+a2*Math.sin(2*Math.PI*y/l2+p2),hw=w0+.9*Math.sin(2*Math.PI*y/l3+p3),tp=Math.min(1,t/.012,(1-t)/.008),h=hw*(.55+.45*Math.max(0,tp)),c=W/2+m;
+    L.push(`${((c-h)/W*100).toFixed(1)}% ${(t*100).toFixed(2)}%`);Rr.unshift(`${((c+h)/W*100).toFixed(1)}% ${(t*100).toFixed(2)}%`)}return `polygon(${L.concat(Rr).join(',')})`};
+ X.forEach((x,k)=>{const sw=document.createElement('i');sw.className='sweep';sw.dataset.k=k;sw.setAttribute('aria-hidden','true');sw.style.cssText=`left:${x}%;top:${y0}px;height:${SH}px;--s:${start(k)}ms;--D:${D}ms;width:24px;margin-left:-12px`;/* a straight highlighter stroke */R.appendChild(sw);
+  const b=document.querySelector(`.fh button[data-f="${k}"]`);if(b){timers.push(setTimeout(()=>b.classList.add('sw'),start(k)),setTimeout(()=>b.classList.remove('sw'),start(k)+D+gap))}});
+ R.classList.remove('pre');void R.offsetWidth;R.classList.add('enter');
+ const end=setTimeout(()=>{R.classList.remove('enter');R.querySelectorAll('.sweep,.rflash').forEach(e=>e.remove())},start(5)+700);
+ enter.stop=()=>{timers.forEach(clearTimeout);clearTimeout(end);R.classList.remove('enter');document.querySelectorAll('.fh button.sw').forEach(b=>b.classList.remove('sw'))};
+ return start(5);
+}
+let HOV=-1,HROW=null;
+function paint(){
+ const c=HOV>=0?HOV:(HROW?-1:S.focus),R=$('rows');R.dataset.col=c;
+ const rf=HROW?HROW.dataset.f:null;
+ document.querySelectorAll('.fh button').forEach((b,k)=>b.classList.toggle('hov',k===c||(!!rf&&rf[k]!=='-')));
+ R.querySelectorAll('.row').forEach(r=>{r.classList.toggle('on',r===HROW);r.classList.toggle('lit',HOV>=0&&r.dataset.f[HOV]!=='-')});
+}
+const redraw=(again)=>{if(enter.stop)enter.stop();if(again)first=true;draw()};
+document.querySelector('.views')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.view)return;S.view=b.dataset.v;document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw(S.view==='plat')});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;S.out=b.dataset.o;$('opts').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()});
+function syncFoc(){$('fhs').classList.toggle('all',S.focus<0);$('fhs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.f===S.focus))}
+$('fhs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.f;S.focus=S.focus===k?-1:k;syncFoc();redraw()});
+{const pk=$('pkey'),pick=d=>{if(!d)return;S.plat=d.dataset.pk;pk.classList.toggle('all',S.plat==='All');pk.querySelectorAll('.pk').forEach(x=>x.setAttribute('aria-pressed',x===d));redraw()};
+ pk.addEventListener('click',e=>pick(e.target.closest('.pk')));pk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('.pk'))}})}
+$('rows').addEventListener('mouseover',e=>{const m=e.target.closest('.mk');const k=m?+m.dataset.k:-1;const r=m?null:e.target.closest('.row');if(k!==HOV||r!==HROW){HOV=k;HROW=r;paint()}});
+$('rows').addEventListener('mouseleave',()=>{HOV=-1;HROW=null;paint()});
+$('rows').addEventListener('focusin',e=>{const r=e.target.closest('.row');if(r){HROW=r;HOV=-1;paint()}});
+$('rows').addEventListener('focusout',()=>{HROW=null;paint()});
+document.querySelectorAll('.fh button').forEach(b=>{b.addEventListener('mouseenter',()=>{HOV=+b.dataset.f;paint()});b.addEventListener('mouseleave',()=>{HOV=-1;paint()})});
+const go=e=>{const r=e.target.closest('[data-pg]');if(r)location.href='project.html?p='+r.dataset.pg};
+$('rows').addEventListener('click',go);
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter')go(e)});
+{const q=$('q');let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{S.q=q.value.trim().toLowerCase();redraw()},120)})}
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})});
+
+/* layout measured from the header once fonts are in: platform boxes share one width; Index marks run from 55 %
+   to where the right-most platform box ends; Platform bands spread from the Colllab box to the UCSI box */
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+function keyW(){const bs=[...document.querySelectorAll('.key b')];bs.forEach(b=>b.style.minWidth='');if(!wide())return;const w=Math.max(...bs.map(b=>b.getBoundingClientRect().width));bs.forEach(b=>b.style.minWidth=w+'px')}
+function fitCols(){const g=document.querySelector('.key>div:last-child b'),R=$('rows');if(!g||!wide())return;
+ const rr=R.getBoundingClientRect(),gr=g.getBoundingClientRect().right,st=55;
+ let ext=12;const lb=document.querySelector('.fh:last-child button');if(lb&&S.view==='list'){const lf=lb.parentNode.getBoundingClientRect().left;ext=Math.max(ext,lb.getBoundingClientRect().right-lf)}
+ const end=((gr-ext-rr.left)/rr.width)*100;
+ if(end>st)XL=[0,1,2,3,4].map(k=>+(st+(end-st)*k/4).toFixed(3));
+ const cb=document.querySelector('.pk[data-pk=Colllab] b'),ub=document.querySelector('.pk[data-pk=UCSI] b');
+ if(cb&&ub){const cl=cb.getBoundingClientRect().left-rr.left,ur=ub.getBoundingClientRect().right-rr.left,c0=cl+36,c4=ur-36;
+  if(c4>c0){XS=[0,1,2,3,4].map(k=>+((c0+(c4-c0)*k/4)/rr.width*100).toFixed(3));R.style.setProperty('--gl',cl+'px');R.style.setProperty('--gr',(rr.width-ur)+'px')}}
+ R.style.setProperty('--sl',XS[0]+'%');R.style.setProperty('--sr',XS[4]+'%');
+ const X=xs();document.querySelectorAll('.fh').forEach((h,k)=>h.style.left=X[k]+'%');R.querySelectorAll('.mk').forEach(m=>m.style.setProperty('--x',X[+m.dataset.k]+'%'));R.querySelectorAll('.sweep').forEach(e=>e.style.left=X[+e.dataset.k]+'%')}
+/* the heading area is just tall enough for the tallest focus title; View and Outcome sit on the row of yellow boxes */
+function thH(){const th=document.querySelector('.th');if(!wide()){th.style.height='';return}
+ let h=0;document.querySelectorAll('.fh').forEach(f=>{const a=f.getBoundingClientRect().top;f.querySelectorAll('b').forEach(b=>h=Math.max(h,a-b.getBoundingClientRect().top))});
+ const tcx=th.querySelector('.thc');th.style.height=Math.ceil(Math.max((h||120)+16,tcx?tcx.offsetHeight:0))+'px';/* Search and Outcome now sit beside the diagram */
+ const fb=document.querySelector('.fbx'),fl=document.querySelector('.ctl .flab');if(fb&&fl){const tt=th.getBoundingClientRect().top,bb=fb.getBoundingClientRect();th.style.setProperty('--ct',Math.round((bb.top+bb.bottom)/2-tt-fl.getBoundingClientRect().height/2)+'px')}}
+function chipEdges(){$('rows').querySelectorAll('.row').forEach(r=>{const c=r.querySelector('.chips');if(!c)return;const rr=r.getBoundingClientRect(),cr=c.getBoundingClientRect();r.style.setProperty('--cx',(cr.left-rr.left)+'px');r.style.setProperty('--cxr',(rr.right-cr.right)+'px')})}
+function layout(){keyW();fitCols();thH();chipEdges();
+ const k=document.querySelector('.key>div:last-child'),w=document.querySelector('.wrap');if(!k||!w)return;
+ const wr=w.getBoundingClientRect(),pad=parseFloat(getComputedStyle(w).paddingRight)||0;let r=0;
+ k.querySelectorAll('b,span').forEach(e=>{let x;if(e.tagName==='B')x=e.getBoundingClientRect().right;else{const rg=document.createRange();rg.selectNodeContents(e);x=rg.getBoundingClientRect().right}r=Math.max(r,x)});
+ $('rows').style.setProperty('--le',Math.max(0,wr.right-pad-r)+'px')}
+let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)});
+syncFoc();layout();draw();
+if(document.fonts)document.fonts.ready.then(layout);
+}
+</script>
+<script>
+/* PROJECTS BY FOCUS: the same diagram as on Study Focus, here at the head of the Archive list */
+{const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const P=[
+['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLLss','sungai-lembing',['Colllab','Grassspace']],
+['Reflections of New Villages','2025–26',2026,'-LLs-','new-villages',['UCSI','Colllab','Grassspace']],
+['Rezeki 隨遇而生','2026',2026,'-LLs-','rezeki',['Colllab']],
+['Chung Hwa Centenary Museum','2026',2026,'-sL--','chung-hwa',['Grassspace']],
+['Unfolding Daylight','2026',2026,'---L-','unfolding-daylight',['UCSI']],
+['之索椅親','2026',2026,'--sL-','xiao-en',['Grassspace']],
+['CYCU × UCSI Eco-Materiality','2026',2026,'s--L-','cycu-eco-materiality',['UCSI']],
+['Origami Architecture Workshop','2026',2026,'---L-','origami',['Grassspace']],
+['Creative Archival Workshop','2025–26',2026,'LL---','creative-archival',['Grassspace']],
+['Re:imagining Charcoal','2024–25',2025,'-LsLs','reimagining-charcoal',['Colllab']],
+['Gap_Space.Pasar','2025',2025,'sL-sL','gap-space',['Colllab']],
+['Hands Together','2024–25',2025,'L--LL','hands-together',['UCSI']],
+['Light-Up Sinderut','2024–25',2025,'L----','light-up-sinderut',['Colllab']],
+['Barely Grounded','2024',2024,'s--LL','barely-grounded',['Grassspace']],
+['Horizons of Intersection: Symphony Pavilion','2024',2024,'s--LL','symphony-pavilion',['UCSI','Grassspace']],
+["Sho'ka Participatory Game",'2024',2024,'L----','shoka',['Colllab']],
+['Unreel Pangkor Living Museum','2023',2023,'LLssL','unreel',['Colllab']],
+['Living Museum Studio','2023',2023,'s--LL','living-museum-studio',['UCSI']],
+['Body Architecture','2022–23',2023,'--Ls-','body-architecture',['UCSI']],
+['A Room to ___','2023',2023,'--L--','a-room-to',['UCSI']],
+['Invisible City','2022',2022,'--L--','invisible-city',['UCSI']],
+['Tan Kah Kee Memorial','2023',2023,'-sLs-','tan-kah-kee',['Grassspace']],
+['Hainan Museum','2023',2023,'-sLs-','hainan',['Grassspace']],
+['New Vernacular Ground','2022',2022,'--sL-','new-vernacular-ground',['UCSI','Grassspace']],
+["Paw's Eden",'2022',2022,'L--sL','paws-eden',['Colllab']],
+['Bamboo Joinery','2022',2022,'---L-','bamboo-joinery',['UCSI']],
+['Project Cosimo','2022–23',2021,'--L--','project-cosimo',['UCSI']],
+['Paper Reciprocal','2020–21',2021,'---L-','paper-reciprocal',['UCSI']],
+['Lukis Siang Malam','2020',2021,'-L---','lukis-siang-malam',['UCSI']],
+['Temu Tamu Timun','2020–21',2021,'-L---','temu-tamu-timun',['Independent']],
+['Keramat Garden Library','2020–21',2021,'L--LL','keramat',['Colllab']],
+['Public Plays · Belemang Playscape','2020',2020,'L--LL','public-plays',['Colllab']],
+['Pasal Pasar','2019–20',2020,'-LL--','pasal-pasar',['Independent']],
+['Form Play Precedence','2020',2020,'---L-','form-play',['UCSI']],
+['Wooden Joinery','2018–20',2019,'---L-','wooden-joinery',['UCSI']],
+['Carpark Intervention','2019',2019,'----L','carpark-intervention',['Independent']],
+['PJ6 Micro Park','2018–19',2019,'s--sL','pj6-micro-park',['Independent']],
+['Activating KongsiKL','2018–19',2019,'s---L','kongsikl',['Independent']],
+['Parking Day @ Jalan Sultan','2018',2018,'----L','parking-day',['Independent']],
+['Cosmicomic Playscape','2017',2017,'s-Ls-','cosmicomic',['Independent']],
+['Urban Linear Park','2017',2017,'----L','urban-linear-park',['UCSI']],
+['Latrine Project','2016–17',2017,'L----','latrine',['UCSI']],
+['Tracing Calvino','2016',2016,'--L--','tracing-calvino',['Independent']],
+['Miniature Town','2016',2016,'--L--','miniature-town',['UCSI']],
+['Sasaran Installation Park','2012',2012,'Ls-LL','sasaran',['Independent']]
+].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
+
+const TEACH=new Set(['living-museum-studio','invisible-city','body-architecture','a-room-to','bamboo-joinery','project-cosimo','paper-reciprocal','lukis-siang-malam','temu-tamu-timun','form-play','wooden-joinery','urban-linear-park','latrine','miniature-town','unfolding-daylight','cycu-eco-materiality','hands-together','symphony-pavilion','barely-grounded','creative-archival','new-vernacular-ground','new-villages']);
+
+const F=[
+ {k:'part',name:'Participatory',def:'Building with communities.',
+  methods:['Co-design','Live-build','Community workshop','Participatory game'],
+  para:'These are projects that would not exist without the community’s hands and decisions: latrines co-designed with a Temuan village, a mobile playscape for Kampung Belemang, a children’s library that residents assembled in eight days, school rooms in Cambodia, micro-hydro power for Semai villages. Students build alongside villagers, and the methods, from conversation drawings to participatory games, are taught as part of the studio.',
+  key:['public-plays','keramat','hands-together','light-up-sinderut']},
+ {k:'archive',name:'Creative Archival',def:'Recording what a place knows: people, places, livelihoods.',
+  methods:['Oral history','Measured drawing & vernacular documentation','Film & photography','Mapping'],
+  para:'Most projects begin by recording what a place knows before it changes: the daily routine of a wet market, the last boatbuilding on Pangkor, the memory of a tin mine that now lies underground. Students and residents work side by side on oral histories, measured drawings in the VERNADOC method, documentary film and layered maps. The records then go back to the people they came from, as community archives, exhibitions and living museums inside working sites.',
+  key:['unreel','sungai-lembing','pasal-pasar','lukis-siang-malam']},
+ {k:'reimagine',name:'Curatorial Design',def:'Giving recorded knowledge new form.',
+  methods:['Curation','Exhibition design','Literary adaptation','Digital transformation','Artwork'],
+  para:'Recorded knowledge is given a new form so that it can be read again: curated museums and exhibitions, studios that adapt the writing of Italo Calvino into toys and tree houses, wearable apparatuses for sensing a city, and digital reconstructions such as 窿工撐架 Tunnel Timbering, a 3D simulation of underground mining work at Sungai Lembing. Interpretation is treated as design: deciding what a visitor sees, holds or walks through.',
+  key:['hainan','cosmicomic','body-architecture','tan-kah-kee']},
+ {k:'make',name:'Material & Tectonic',def:'Materials, structure and technique.',
+  methods:['Material experimentation','Joinery, modular, tensile','Fabrication & prototyping','Digital fabrication'],
+  para:'Material and structure are researched by making. Studios move from a single joint to a whole system: plywood joinery, bamboo modules, paper reciprocal frames, bentwood and tensile pavilions, sun-printed lamps on altered umbrellas. Each is tested at 1:5 and then at full size. The same habit drives Re:imagining Charcoal, where 12 bio-brick and 12 bio-render samples were made from mangrove charcoal, local soil and crushed shells.',
+  key:['wooden-joinery','bamboo-joinery','symphony-pavilion','unfolding-daylight']},
+ {k:'place',name:'Space Activation',def:'Testing what a public space could become.',
+  methods:['Public-space intervention','Temporary installation','Play & programming','Tactical urbanism'],
+  para:'Small and often temporary interventions test what a public space could become before anything permanent is built: a parking bay on Jalan Sultan for a day, a micro park in Petaling Jaya, a carpark, the empty stalls and idle hours of a market. It began at Sasaran in 2012, where a row of burnt houses became an outdoor gallery, and it remains a way of handing a site back to the people who use it.',
+  key:['sasaran','pj6-micro-park','kongsikl','gap-space']}
+];
+
+const Y0=2016,Y1=2026;
+/* the chart opens with 2012 (Sasaran, where it began), a break, then 2016 to 2026 */
+const YRS=[2012,...Array.from({length:Y1-Y0+1},(_,i)=>Y0+i)],COLS='.4fr 150px repeat('+(Y1-Y0+1)+',minmax(0,1fr))';/* a column after 2012 holds the focus names */
+/* research paths through the teaching, oldest first (edit names and members here) */
+const PATHS=[ /* [name, projects, focus row the line runs along] */
+ ['Joinery',['wooden-joinery','paper-reciprocal','bamboo-joinery'],3],
+ ['Tensile',['barely-grounded','symphony-pavilion','unfolding-daylight','xiao-en'],3],
+ ['Italo Calvino',['tracing-calvino','cosmicomic','project-cosimo','body-architecture'],2],
+ ['Museums & heritage exhibitions',['tan-kah-kee','hainan','chung-hwa','new-villages','sungai-lembing'],2],
+ ['Pasar Old Klang Road',['pasal-pasar','lukis-siang-malam','temu-tamu-timun','creative-archival','gap-space'],1],
+ ['Coastal trades',['unreel','reimagining-charcoal'],1],
+ ['Live-build',['latrine','public-plays','keramat','paws-eden','hands-together','light-up-sinderut'],0],
+ ['Space activation',['sasaran','urban-linear-park','parking-day','pj6-micro-park','kongsikl','carpark-intervention','public-plays','living-museum-studio','gap-space'],4]]
+/* one chart builder for both diagrams: teaching (UCSI) and practice (Colllab, Grassspace) */
+function drawChart(c,T,PATHS,o){o=o||{};
+ /* each project is one band at the same position in every focus row it carries, so a project with two neighbouring
+    focuses reads as one long rectangle running through both rows */
+ let h='';
+ F.forEach((f,k)=>{h+=`<a class="frow" href="research.html#${f.k}" data-k="${k}"><span class="fn">${f.name}</span><span class="cell"></span><span class="fgap"></span>${'<span class="cell"></span>'.repeat(YRS.length-1)}</a>`});
+ h+=`<div class="yrs" aria-hidden="true">${YRS.map((y,i)=>(i===1?'<span class="fgap"></span>':'')+`<span${i===1?' class="brk"':''}>’${String(y).slice(2)}</span>`).join('')}</div><div class="ov"></div>`;
+ c.insertAdjacentHTML('beforeend',h);c.querySelectorAll('.frow,.yrs').forEach(r=>r.style.gridTemplateColumns=COLS);
+ T=T.filter(p=>YRS.includes(p.g));const first=p=>[...p.f].findIndex(x=>x!=='-');
+ const slots={};T.sort((a,b)=>first(a)-first(b)).forEach(p=>{const y=p.g;slots[y]=slots[y]||0;p['_s'+o.key]=slots[y]++});
+ const ov=c.querySelector('.ov'),SL='_s'+o.key;
+ const lay=()=>{if(o.roles){const R=document.querySelector('.roles');
+  if(R&&matchMedia('(min-width:1100px)').matches){c.style.marginTop='0px';const rr=R.getBoundingClientRect(),u=R.querySelector('.ucsi b').getBoundingClientRect(),top=u.top,bot=rr.bottom;
+   c.style.setProperty('--rh','26px');/* shorter rows: a compact band, no longer stretched to the height of the role list */c.style.marginTop=(top-c.getBoundingClientRect().top)+'px'}else{c.style.marginTop='';c.style.removeProperty('--rh')}}
+  else if(o.rhFrom){const v=o.rhFrom.style.getPropertyValue('--rh');if(v)c.style.setProperty('--rh',v);else c.style.removeProperty('--rh')}
+  const rows=[...c.querySelectorAll('.frow')],small=!matchMedia('(min-width:1100px)').matches,w=small?3:(o.w||8),g=small?1:(o.g||3),pad=small?2:6,cells=[...rows[0].querySelectorAll('.cell')],cx=g0=>cells[YRS.indexOf(g0)].offsetLeft;
+  ov.style.left=rows[0].offsetLeft+'px';ov.style.width=rows[0].offsetWidth+'px';
+  let out='';T.forEach(p=>{const ks=[...p.f].map((x,k)=>x!=='-'?k:-1).filter(k=>k>=0);
+   /* contiguous runs of rows become one piece */
+   const runs=[];ks.forEach(k=>{const r=runs[runs.length-1];if(r&&r[1]===k-1)r[1]=k;else runs.push([k,k])});
+   const x=cx(p.g)+pad+p[SL]*(w+g);
+   runs.forEach(([a,b])=>{const ra=rows[a],rb=rows[b],t=ra.offsetTop+4,bt=rb.offsetTop+rb.offsetHeight-1-4;
+    out+=`<span class="b${o.cls?' '+o.cls(p):''}" style="left:${x}px;top:${t}px;height:${bt-t}px;width:${w}px${o.col?';--bc:'+o.col(p,a,b,rows[2]?rows[2].offsetTop-t:0):''}" data-n="${esc(p.n)} · ${esc(p.y)}" data-id="${p.id}" data-ks="${ks.join(',')}"></span>`})});
+  /* long-term paths: brackets joining projects that carried one line of enquiry forward */
+  const pos={};T.forEach(p=>{const ks=[...p.f].map((x,i)=>x!=='-'?i:-1).filter(i=>i>=0);
+   const lk=ks[ks.length-1];pos[p.id]=[cx(p.g)+pad+p[SL]*(w+g)+w/2,0,p.f,rows[lk].offsetTop+rows[lk].offsetHeight-4,rows[ks[0]].offsetTop+4]});
+  const yb=c.querySelector('.yrs'),y0=yb.offsetTop+yb.offsetHeight+12,lane=18;
+  let svg=`<svg class="paths" width="${rows[0].offsetWidth}" height="${y0+PATHS.length*lane}" aria-hidden="true">`;
+  const ends=[],endsA=[],topY=rows[0].offsetTop-14;/* paths that don't overlap share a lane; paths along the upper focuses sit above the map, the rest below */
+  PATHS.map(([name,ids,k])=>{const m=ids.filter(i=>pos[i]).sort((a,b)=>pos[a][0]-pos[b][0]);return [name,m.map(i=>pos[i][0]),m,k]}).filter(q=>q[1].length>1).sort((a,b)=>a[1][0]-b[1][0]).forEach(([name,xs,m,k])=>{
+   const up=k<=1,E=up?endsA:ends,lw=name.length*5.6+16;let li=E.findIndex(e=>e<xs[0]-lw);if(li<0){li=E.length;E.push(0)}E[li]=xs[xs.length-1];
+   const y=up?topY-li*lane:y0+li*lane,t=up?7:-7,guides=m.map(i=>`M${pos[i][0]},${y+t} V${up?pos[i][4]:pos[i][3]}`).join(' ');
+   svg+=`<g class="pth" data-ids="${m.join(' ')}"><path class="gd" d="${guides}"/><path d="M${xs[0]},${y} H${xs[xs.length-1]} ${xs.map(x=>`M${x},${y} V${y+t}`).join(' ')}"/><path class="hit" d="M${xs[0]},${y} H${xs[xs.length-1]}"/>${xs[0]-lw<-60?`<text x="${xs[xs.length-1]+8}" y="${y+3}">${name}</text>`:`<text x="${xs[0]-8}" y="${y+3}" text-anchor="end">${name}</text>`}</g>`});
+  c.style.paddingBottom=(12+ends.length*lane)+'px';
+  if(o.topRoom)c.style.paddingTop=(endsA.length?endsA.length*lane+10:0)+'px';
+  ov.innerHTML=out+svg+'</svg>';
+  ov.querySelectorAll('.pth').forEach(gp=>{const ids=gp.dataset.ids.split(' ');
+   gp.addEventListener('mouseenter',()=>{gp.classList.add('on');ids.forEach(i=>allPieces(i).forEach(x=>x.classList.add('hl2')))});
+   gp.addEventListener('mouseleave',()=>{gp.classList.remove('on');document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'))})})};
+ lay();addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);c._lay=lay;
+ /* hovering a band lights the same project in both diagrams, so the links between teaching and practice show */
+ const tip=c.querySelector('.tip');
+ c.addEventListener('mouseover',e=>{document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'));const b=e.target.closest('.b');if(!b){tip.classList.remove('on');return}
+  allPieces(b.dataset.id).forEach(x=>x.classList.add('hl2'));document.querySelectorAll('.ov .pth').forEach(gp=>gp.classList.toggle('on',gp.dataset.ids.split(' ').includes(b.dataset.id)));
+  const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect();tip.textContent=b.dataset.n;tip.style.left=(r.left+r.width/2-cr.left)+'px';tip.style.top=(r.top-cr.top)+'px';tip.classList.add('on')});
+ c.addEventListener('mouseleave',()=>{tip.classList.remove('on');document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'));document.querySelectorAll('.ov .pth.on').forEach(x=>x.classList.remove('on'))});
+ c.addEventListener('click',e=>{const b=e.target.closest('.b');if(b){e.preventDefault();location.href='project.html?p='+b.dataset.id}});
+ c.querySelectorAll('.frow').forEach(r=>{r.addEventListener('mouseenter',()=>mark(+r.dataset.k));r.addEventListener('mouseleave',()=>mark(-1))});
+}
+const allPieces=id=>document.querySelectorAll(`.ov .b[data-id="${id}"]`);
+function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));document.querySelectorAll('.ov .b').forEach(b=>b.classList.toggle('hl',k>=0&&b.dataset.ks.split(',').includes(String(k))));document.querySelectorAll('.focus').forEach((s,i)=>s.classList.toggle('on',i===k))}
+/* one diagram: UCSI teaching in red, Colllab in blue, Grassspace in green (half and half when both); a project that
+   began as a UCSI studio and was carried on by Colllab or Grassspace takes their colour with a red UCSI tip */
+{const pr=p=>p.plat.filter(x=>x==='Colllab'||x==='Grassspace');
+ drawChart($('chart'),P.map(p=>({...p})),PATHS,{key:'t',w:5,g:2,
+  /* shared projects show who did which part: Colllab blue on Participatory and Creative Archival, Grassspace green on the rest */
+  col:(p,a,b,cut)=>{const q=pr(p);if(!q.length)return TEACH.has(p.id)||p.plat.includes('UCSI')?'#ff3426':'#121212';if(q.length<2)return PC[q[0]];if(a>=2)return PC.Grassspace;if(b<=1)return PC.Colllab;return `linear-gradient(to bottom,${PC.Colllab} ${cut}px,${PC.Grassspace} ${cut}px)`},
+  cls:p=>pr(p).length&&(TEACH.has(p.id)||p.plat.includes('UCSI'))?'tc':''})}
+}
+</script>
+<script>
+/* ALIGNMENT and SHARED FOCUS: the focus names to the right of the diagram start where "All" starts in the platform key;
+   the Outcome list starts where "About Doris" starts in the menu; a focus picked or hovered in either the diagram or the
+   list's focus headings lights its projects in both */
+{const c=document.getElementById('chart');
+ const align=()=>{if(!c)return;const wide=matchMedia('(min-width:1100px)').matches;
+  const all=document.querySelector('.key .pk-all'),ab=document.querySelector('nav.g a:last-child'),oc=document.querySelector('.ctl-o'),th=document.querySelector('.th');
+  if(!wide){c.style.paddingRight='';c.style.removeProperty('--fnx');const l0=document.getElementById('sf-lab');if(l0){l0.style.marginTop='';l0.parentNode.style.paddingTop=''}if(oc)oc.style.marginTop='';return}
+  /* the diagram runs from the end of "Archive" in the menu to just before "Conversations" */
+  /* the diagram starts just after the Platform key, which stands at the left of the band level with "Study focus" */
+  {const ar=document.querySelector('nav.g a:nth-child(2)'),tc=document.querySelector('.tchart');if(ar&&tc)c.style.marginLeft=Math.max(0,ar.getBoundingClientRect().right-tc.getBoundingClientRect().left)+'px'}
+  if(ab){const cr=c.getBoundingClientRect(),abl=ab.getBoundingClientRect().left,gap=24;c.style.paddingRight=Math.max(0,cr.right-(abl-gap))+'px';
+   const tc=document.querySelector('.tchart'),tl=tc.getBoundingClientRect().left;c.style.setProperty('--fnl',(cr.left-tl)+'px')}
+  if(c._lay)c._lay();
+  /* the focus names (and "Study focus" over them) start where Conversations starts in the menu */
+  const lab=document.getElementById('sf-lab'),r0=c.querySelector('.frow');if(lab&&r0&&ab){const tcl=lab.parentNode,tc=tcl.parentNode.getBoundingClientRect(),al=ab.getBoundingClientRect().left;
+   c.style.setProperty('--fnx',(al-r0.getBoundingClientRect().left)+'px');tcl.style.left=(al-tc.left)+'px';tcl.style.top=Math.max(0,r0.getBoundingClientRect().top-tc.top-lab.offsetHeight-6)+'px'}
+  /* the diagram ends at the Space Activation column of the list below; PLATFORM sits two box-widths past that column,
+     its foot level with the row of triangles; PROJECT / STUDY FOCUS heads the project names */
+  {const f4=document.querySelectorAll('#fhs .fh')[4],th=document.querySelector('.th');if(f4&&th){const fr=f4.getBoundingClientRect(),cr=c.getBoundingClientRect(),tr=th.getBoundingClientRect();
+   c.style.paddingRight=Math.max(0,cr.right-fr.right)+'px';if(c._lay)c._lay();
+   const bp=document.querySelector('.bplat'),fb=f4.querySelector('.fbx');if(bp){bp.style.left=(fr.right-tr.left+56)+'px';if(fb)bp.style.top=(fb.getBoundingClientRect().bottom-tr.top-bp.offsetHeight)+'px'}
+   /* STUDY FOCUS in the diagram lines up with PLATFORM below; the row colour band stops halfway between the last focus
+      column and PLATFORM */
+   if(bp){const bl=bp.getBoundingClientRect().left,lab2=document.getElementById('sf-lab'),r02=c.querySelector('.frow');
+    if(lab2&&r02){const tcl2=lab2.parentNode,tc2=tcl2.parentNode.getBoundingClientRect();tcl2.style.left=(bl-tc2.left)+'px';c.style.setProperty('--fnx',(bl-r02.getBoundingClientRect().left)+'px')}
+    const R3=document.getElementById('rows');if(R3){const rr=R3.getBoundingClientRect(),cvr=document.querySelector('nav.g a:last-child').getBoundingClientRect().right;R3.style.setProperty('--pe',Math.max(0,rr.right-(fr.right+bl)/2)+'px');{const tx=R3.querySelector('.row .tx');R3.style.setProperty('--awl',(bl-(tx?tx.getBoundingClientRect().left:rr.left))+'px')}R3.style.setProperty('--aww',Math.max(80,cvr-bl)+'px')}}
+   const ps=document.querySelector('.pslab'),nm=document.querySelector('#rows .row .nm');if(ps&&nm){ps.style.left=(nm.getBoundingClientRect().left-tr.left)+'px';if(fb)ps.style.top=(fb.getBoundingClientRect().bottom-tr.top-ps.offsetHeight)+'px'}}}
+  /* Dec 3 (e): the diagram is centred, running to the middle of "Conversations" with the same margin on the left; the
+     focus names sit in the gap after 2012, on their rows; no "Study focus" title */
+  {const tc=document.querySelector('.tchart'),cv=document.querySelector('nav.g a:last-child');if(tc&&cv){const tr=tc.getBoundingClientRect(),cr2=cv.getBoundingClientRect(),m=Math.max(0,tr.right-(cr2.left+cr2.width/2));
+   c.style.marginLeft=m+'px';c.style.paddingRight=m+'px';if(c._lay)c._lay();
+   const r0=c.querySelector('.frow'),gp=r0&&r0.querySelector('.fgap');if(gp)c.style.setProperty('--fnx',(gp.offsetLeft+10)+'px')}}};
+ new MutationObserver(()=>requestAnimationFrame(align)).observe(document.getElementById('rows'),{childList:true});
+ align();addEventListener('resize',()=>requestAnimationFrame(align));addEventListener('load',align);if(document.fonts)document.fonts.ready.then(()=>setTimeout(align,50));setTimeout(align,400);
+ const fbs=()=>[...document.querySelectorAll('#fhs button[data-f]')],sel=()=>{const b=fbs().find(x=>x.getAttribute('aria-pressed')==='true');return b?+b.dataset.f:-1};
+ const markOnly=k=>{document.querySelectorAll('#chart .frow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));document.querySelectorAll('#chart .ov .b').forEach(b=>b.classList.toggle('hl',k>=0&&b.dataset.ks.split(',').includes(String(k))))};
+ const rest=()=>markOnly(sel());
+ fbs().forEach(b=>{b.addEventListener('mouseenter',()=>markOnly(+b.dataset.f));b.addEventListener('mouseleave',rest);b.addEventListener('click',()=>setTimeout(rest,0))});
+ if(c){c.querySelectorAll('.frow').forEach(r=>{const k=+r.dataset.k,fb=()=>fbs()[k];
+   r.addEventListener('mouseenter',()=>{fb()?.dispatchEvent(new Event('mouseenter'));markOnly(k)});
+   r.addEventListener('mouseleave',()=>{fb()?.dispatchEvent(new Event('mouseleave'));setTimeout(rest,0)});
+   r.addEventListener('click',e=>{e.preventDefault();fb()?.click();setTimeout(rest,0)})});
+  c.addEventListener('mouseleave',()=>setTimeout(rest,0))}}
+</script>
+<script>
+/* the coloured menu tabs filter the Archive by platform (a second click returns to All); ?plat=… does the same on arrival;
+   the focus band runs as one continuous strip down the list */
+{const keyBtn=pk=>document.querySelector(`.key .pk[data-pk="${pk}"]`),allBtn=()=>document.querySelector('.key .pk-all');
+ const sync=()=>document.querySelectorAll('nav.g a.pt').forEach(a=>{const b=keyBtn(a.dataset.pk);a.classList.toggle('on',!!b&&b.getAttribute('aria-pressed')==='true')});
+ /* a click on a tab simply opens its page (UCSI, Colllab, Grassspace, or the personal view); hovering lights it in the diagram */
+ const q=new URLSearchParams(location.search).get('plat');if(q&&keyBtn(q)){keyBtn(q).click()}setTimeout(sync,0);
+ const R=document.getElementById('rows'),band=document.createElement('i');band.className='colband';band.setAttribute('aria-hidden','true');
+ const put=()=>{if(!R.contains(band))R.appendChild(band);const k=R.dataset.col;if(k===undefined||k===''||k==='-1'){band.classList.remove('on');return}
+  const fh=document.querySelectorAll('#fhs .fh')[+k];if(!fh){band.classList.remove('on');return}
+  band.style.left=(fh.getBoundingClientRect().left-R.getBoundingClientRect().left)+'px';band.classList.add('on')};
+ new MutationObserver(put).observe(R,{attributes:true,attributeFilter:['data-col'],childList:true});addEventListener('resize',put);put()
+ const PCOL={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'},hex=v=>{v=(v||'').trim().toLowerCase();const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
+ const fade=pk=>{const bs=[...document.querySelectorAll('#chart .ov .b')];const RR=document.getElementById('rows');if(RR){RR.style.setProperty('--phl',PCOL[pk]||'transparent');RR.querySelectorAll('.row').forEach(r=>r.classList.toggle('pl',!!pk&&(r.dataset.plat||'').split(' ').includes(pk)))}if(!pk){bs.forEach(b=>b.classList.remove('pdim'));return}
+  const want=PCOL[pk],keep=new Set();bs.forEach(b=>{const st=(b.getAttribute('style')||'').toLowerCase();if(st.includes(want)||b.classList.contains('tc')&&pk==='UCSI')keep.add(b.dataset.id)});
+  bs.forEach(b=>b.classList.toggle('pdim',!keep.has(b.dataset.id)))};
+ const picked=()=>{const b=document.querySelector('.key .pk[data-pk][aria-pressed=true]:not(.pk-all)');return b&&b.dataset.pk!=='All'?b.dataset.pk:null};
+ const pfs=[...document.querySelectorAll('.pkey2 .pf')],pfsync=()=>{const k=picked();pfs.forEach(x=>{x.classList.toggle('on',x.dataset.pk===k);x.setAttribute('aria-pressed',x.dataset.pk===k)});const pa=document.querySelector('.pfa');if(pa)pa.setAttribute('aria-pressed',!k)};
+ {const pa=document.querySelector('.pfa');if(pa){pa.addEventListener('mouseenter',()=>fade(null));pa.addEventListener('mouseleave',()=>fade(picked()));pa.addEventListener('click',()=>{allBtn()?.click();setTimeout(()=>{sync();pfsync();fade(null)},10)})}}
+ pfs.forEach(x=>{x.addEventListener('mouseenter',()=>fade(x.dataset.pk));x.addEventListener('mouseleave',()=>fade(picked()));
+  x.addEventListener('click',()=>{const b=keyBtn(x.dataset.pk);if(!b)return;if(b.getAttribute('aria-pressed')==='true')allBtn()?.click();else b.click();setTimeout(()=>{sync();pfsync();fade(picked())},10)})});
+ setTimeout(pfsync,60);
+ document.querySelectorAll('nav.g a.pt').forEach(a=>{a.addEventListener('mouseenter',()=>fade(a.dataset.pk));a.addEventListener('mouseleave',()=>fade(picked()));a.addEventListener('click',()=>setTimeout(()=>fade(picked()),10))});
+ setTimeout(()=>fade(picked()),60)}
+</script>
+<script>
+/* row hover: platform colour sweep across the row; the project's focus columns fill with yellow from the top */
+{const R=document.getElementById('rows'),PC2={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+ const fb=[0,1,2,3,4].map(()=>{const e=document.createElement('i');e.className='fband';e.setAttribute('aria-hidden','true');return e});
+ let cur=null;
+ const prep=r=>{if(r.dataset.pgd)return;r.dataset.pgd=1;const ps=(r.dataset.plat||'').split(' ').filter(x=>PC2[x]);return;/* mixed-platform rows keep the leading platform's colour */
+  const n=ps.length,g=ps.map((p,i)=>`${PC2[p]} ${i*100/n}% ${(i+1)*100/n}%`).join(',');r.style.setProperty('--pg',`linear-gradient(to bottom,${g})`)};
+ const prepAll=()=>R.querySelectorAll('.row').forEach(prep);prepAll();
+ const show=r=>{if(r===cur)return;cur=r;const rr=R.getBoundingClientRect(),fhs=document.querySelectorAll('#fhs .fh');
+  fb.forEach((e,k)=>{if(!R.contains(e))R.appendChild(e);const on=!!r&&r.dataset.f&&r.dataset.f[k]&&r.dataset.f[k]!=='-'&&fhs[k];
+   if(on)e.style.left=(fhs[k].getBoundingClientRect().left+fhs[k].getBoundingClientRect().width/2-rr.left)+'px';e.classList.toggle('on',!!on)});
+  if(r)prep(r)};
+ R.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(r)show(r)});
+ R.addEventListener('mouseleave',()=>show(null));
+ R.addEventListener('focusin',e=>{const r=e.target.closest('.row');if(r)show(r)});
+ new MutationObserver(ms=>{if(!ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.classList&&n.classList.contains('row'))))return;cur=null;prepAll();fb.forEach(e=>{if(!R.contains(e))R.appendChild(e);e.classList.remove('on')})}).observe(R,{childList:true})}
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grassspace · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same as every page
+   IDEA the commissioned practice: four services that grew out of the research, then the built interiors
+   COLOUR white ground, near-black ink, warm grey; Grassspace green as the one highlight
+   LAYOUT 12 modules between 72px margins: label 1–3, content 4–12; stacks below 1100px */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--gs:#52ff3d;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0}
+.u:hover,a.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tbc{color:#1d47a8;background:#e3ecff;padding:0 3px}
+.head{padding:32px 0 40px;align-items:start}
+h1{margin:0;font-size:19px;line-height:22px;font-weight:700}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.intro{grid-column:4/span 6;margin:0;font-size:15px;line-height:1.5;padding-right:24px}
+.toc{grid-column:10/span 3;font-size:11px}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) 32px;padding:4px 0;border-top:1px solid var(--rule)}
+.toc a:last-child{border-bottom:1px solid var(--rule)}
+.toc a span{color:var(--mute);text-align:right}
+.toc a:hover b{background:var(--gs)}
+.toc b{font-weight:400;padding:0 4px;margin-left:-4px;justify-self:start}
+section.s{border-top:1px solid var(--ink);padding:24px 0 64px;align-items:start}
+.s>.sl{grid-column:1/span 3;padding-right:24px}
+.s>.sl h2{margin:0;font-size:19px;line-height:22px;font-weight:700}
+.s>.sl p{margin:8px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.c{grid-column:4/span 9}
+.svs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sv{border-top:6px solid var(--gs);padding-top:12px}
+.sv h3{margin:0 0 4px;font-size:13px;font-weight:700}
+.sv p{margin:0 0 10px;font-size:11px;color:#3a3a38;line-height:1.5}
+.sv ul{margin:0;padding:0;list-style:none;font-size:11px}
+.sv li{border-top:1px solid var(--rule)}.sv li:last-child{border-bottom:1px solid var(--rule)}
+.sv li a{display:block;padding:4px 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.card{display:block;width:100%}
+.card .im{display:block;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover img{transform:scale(1.03)}
+.card .t{display:block;font-size:13px;margin-top:10px}
+.card .m{display:block;font-size:10px;color:var(--mute);margin-top:2px}
+.card:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+dialog{border:0;padding:0;width:min(1180px,94vw);max-height:92vh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(255,255,255,.94)}
+.dh{position:sticky;top:0;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding:16px 20px;align-items:baseline;border-bottom:1px solid var(--ink)}
+.dh b{font-size:19px;font-weight:700}.dh small{display:block;color:var(--mute);font-size:10px;font-style:italic;margin-top:4px}
+.dh button{font-size:11px}
+.dt{padding:16px 20px;max-width:70ch;font-size:15px;line-height:1.55}
+.dt q{display:block;font-weight:500;margin-bottom:8px}
+.dt p{margin:0}
+.dimgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 20px}
+.dimgs img{width:100%;display:block}
+.dimgs img:first-child{grid-column:1/-1}
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ .intro{padding:0;margin:16px 0 20px}
+ .s>.sl{padding:0;margin-bottom:16px}
+ .svs{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:24px 14px}
+ .dimgs{grid-template-columns:1fr}
+}
+@media (max-width:560px){.svs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card img{transition:none}}
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before,.s>.sl h2::before{counter-increment:sec;content:none}
+.s>h2 small,.s>.sl h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+
+
+
+.quote,.quote.q{font-family:"IBM Plex Mono","Noto Sans TC",monospace!important;font-weight:400!important;font-size:clamp(14px,1.15vw,17px)!important;line-height:1.5!important;letter-spacing:0!important}
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+/* old film stock, as on Home: warm black and white, soft contrast; hover a card to see it in colour */
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1.2%,.8%)}50%{transform:translate(.9%,-1%)}75%{transform:translate(-.6%,-.9%)}100%{transform:translate(0,0)}}
+.card img,.dimgs img{filter:grayscale(1) contrast(1.13);transition:filter .4s,transform .5s ease}.card:hover img{filter:none}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* Dec 3: each service opens with a picture or film from one of its projects; Interiors & architecture runs the full
+   width in taller cards with the name and year on the picture over a dark gradient, as on Home */
+.sv{display:flex;flex-direction:column}
+.sv .svm{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#2a2a28;margin:0 0 12px}
+.sv .svm img,.sv .svm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.sv .svm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.4) 40%,rgba(0,0,0,.85));pointer-events:none}
+.sv .svc{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sv .svc b{display:block;font:500 12px/1.25 "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.02em}
+.sv .svc small{display:block;font:500 10px/14px "IBM Plex Mono",monospace;letter-spacing:.06em;opacity:.85;margin-top:3px}
+.sv .svm:hover .svc b{text-decoration:underline;text-underline-offset:3px}
+section.s.full>.sl{grid-column:1/-1;margin-bottom:20px;padding:0}
+section.s.full>.c{grid-column:1/-1}
+#interiors .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#interiors .card{position:relative}
+#interiors .card .im{aspect-ratio:4/5;background:#2a2a28;position:relative}
+#interiors .card .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.4) 40%,rgba(0,0,0,.85));pointer-events:none}
+#interiors .card img,#interiors .card:hover img{filter:grayscale(1) contrast(1.1)!important}
+#interiors .card .t,#interiors .card .m{position:absolute;left:12px;right:12px;z-index:2;color:#fff;margin:0;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#interiors .card .t{bottom:28px;font:500 13px/1.25 "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.02em}
+#interiors .card .m{bottom:12px;font:500 10px/14px "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgba(255,255,255,.85)}
+@media (max-width:1099px){#interiors .cards{grid-template-columns:1fr 1fr;gap:12px}}
+
+/* Services run the full width too; each opens with its title in typewriter capitals and its description, then the
+   picture or film, then the projects */
+.sv h3{font:500 13px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.sv>p{min-height:3em}
+.sv .svm{margin:4px 0 12px}
+.svs{gap:16px}
+
+/* Interiors & architecture as squares; on this page every picture and film shows its original colour on hover */
+#interiors .card .im{aspect-ratio:1/1!important}
+.sv .svm img,.sv .svm video,#interiors .card img{transition:filter .35s ease!important}
+.sv .svm:hover img,.sv .svm:hover video,#interiors .card:hover img{filter:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d" aria-current="page"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+ <header class="g head">
+  <div style="grid-column:1/span 3"><h1>Grassspace Design 草草</h1><p class="sub">Commissioned practice of<br>Doris Quek, Founder &amp; Principal · since 2022</p></div>
+  <p class="intro">Grassspace Design is the commissioned side of the practice: museums and heritage exhibitions, public creative workshops, invited installations and interactive digital media, alongside interiors and architecture for clients.</p>
+  <div class="toc"><a href="#services"><b>Services</b><span>4</span></a><a href="#interiors"><b>Interiors &amp; architecture</b><span id="n-in"></span></a></div>
+ </header>
+ <section class="g s full" id="services" aria-labelledby="h-sv"><div class="sl"><h2 id="h-sv">Services</h2><p>Each grew out of the research and teaching. Projects open their Archive pages.</p></div>
+  <div class="c"><div class="svs">
+   <div class="sv"><h3>Curatorial work</h3><p>Museums, heritage exhibitions and research-led curation.</p><a class="svm" href="project.html?p=new-villages"><img src="media/new-villages/h00.jpg" alt="" loading="lazy"><span class="svc"><b>Reflections of New Villages</b><small>2025–26</small></span></a><ul><li><a class="u" href="project.html?p=sungai-lembing">Revisit Sungai Lembing</a></li><li><a class="u" href="project.html?p=new-villages">Reflections of New Villages</a></li><li><a class="u" href="project.html?p=chung-hwa">Chung Hwa Centenary Museum</a></li><li><a class="u" href="project.html?p=tan-kah-kee">Tan Kah Kee Memorial</a></li><li><a class="u" href="project.html?p=hainan">Hainan Museum</a></li></ul></div>
+   <div class="sv"><h3>Public creative workshops</h3><p>Creative archiving and digital fabrication with the public and schools.</p><a class="svm" href="project.html?p=creative-archival"><img src="media/creative-archival/p00.jpg" alt="" loading="lazy"><span class="svc"><b>Creative Archival Workshop</b><small>2025–26</small></span></a><ul><li><a class="u" href="project.html?p=creative-archival">Creative Archival Workshop</a></li><li><a class="u" href="project.html?p=origami">Origami Architecture Workshop</a></li></ul></div>
+   <div class="sv"><h3>Invited spatial installations</h3><p>Tensile and modular installations for festivals and events.</p><a class="svm" href="project.html?p=barely-grounded"><img src="media/barely-grounded/p00.jpg" alt="" loading="lazy"><span class="svc"><b>Barely Grounded</b><small>2024</small></span></a><ul><li><a class="u" href="project.html?p=xiao-en">之索椅親</a></li><li><a class="u" href="project.html?p=barely-grounded">Barely Grounded</a></li><li><a class="u" href="project.html?p=symphony-pavilion">Horizons of Intersection: Symphony Pavilion</a></li><li><a class="u" href="project.html?p=new-vernacular-ground">New Vernacular Ground</a></li></ul></div>
+   <div class="sv"><h3>Interactive digital media</h3><p>3D reconstruction, games and websites for heritage.</p><a class="svm" href="project.html?p=sungai-lembing"><img src="media/sungai-lembing/v11.jpg" alt="" loading="lazy"><span class="svc"><b>窿工撐架 Tunnel Timbering</b><small>2026</small></span></a><ul><li><a class="u" href="project.html?p=sungai-lembing">窿工撐架 Tunnel Timbering · Sungai Lembing</a></li></ul></div>
+  </div></div>
+ </section>
+ <section class="g s full" id="interiors" aria-labelledby="h-in"><div class="sl"><h2 id="h-in">Interiors &amp; architecture</h2><p>Client work, 2016–2023. Click a project for its photos.</p></div><div class="c"><div class="cards" id="cards"></div></div></section>
+ <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dh"><span><b id="dlg-t"></b><small id="dlg-m"></small></span><form method="dialog"><button class="u" autofocus>Close ×</button></form></div><div class="dt" id="dlg-x"></div><div class="dimgs" id="dlg-i"></div></dialog>
+<script>
+{
+const I=[{"id":"rustic-korean-bar","n":"Rustic Korean Bar","y":"2016","place":"Old Klang Road, Kuala Lumpur","quote":"Recharging from day to night.","text":"Working with the branding team, the bar captures the moment a power plant has declined and been slowly abandoned, and greenery unexpectedly comes alive and takes over the machinery and space: life infused within the rusticity of a steel framework.","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"curvi-coffee-bar","n":"Curvi Coffee Bar","y":"2017","place":"Shamelin, Kuala Lumpur","quote":"A blend of drips, inspiration and comfort.","text":"A café and store for a coffee-bean supplier, designed around the interaction between customers and baristas. A counter for teaching drip coffee and continuous open shelves of instruments and beans form the backdrop, in three quiet wood tones.","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"rice-lightbox-noodle","n":"Rice Lightbox Noodle","y":"2022","place":"klia2, Kuala Lumpur","quote":"","text":"A kiosk that brings out the raw material of mixian: rice. Its columns are glass light boxes filled with and emptied of rice, with partly intimate seating arranged between the rice columns.","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"tubular-noodle-house","n":"Acrylic Tube Noodle","y":"2022","place":"Bukit Jalil, Kuala Lumpur","quote":"","text":"100 mm acrylic tubes zone the shopfront into ordering, inner and outer dining areas, with rice as backdrop and landscape. Some tubes are frosted to wash light from floor and ceiling; thin white metal tubes light the interior.","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"modular-blocks-tittar","n":"Modular Block Tittar","y":"2018","place":"Desa ParkCity, Kuala Lumpur","quote":"Exploration of materiality.","text":"A massage and bone-treatment practice built from 200 × 200 concrete vent blocks and dark wood. The modular blocks set the dimensions for treatment spaces and extend into the reception counter, shelving and partitions.","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"casa-taynton","n":"Casa Taynton","y":"2023","place":"Bukit Jalil, Kuala Lumpur","quote":"","text":"","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]},{"id":"forest-school","n":"Forest School","y":"2023","place":"Design, Feb 2023","quote":"","text":"","imgs":["p00","p01","p02","p03","p04","p05","p06"]},{"id":"casa-sering","n":"Casa Sering","y":"2023","place":"Bukit Jalil, Kuala Lumpur","quote":"","text":"","imgs":["p00","p01","p02","p03","p04","p05","p06","p07"]}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=(p,f)=>`media/${p.id}/${f}.jpg`;
+const L=[...I].sort((a,b)=>b.y-a.y);
+document.getElementById('n-in').textContent=L.length;
+document.getElementById('cards').innerHTML=L.map((p,k)=>`<button type="button" class="card" data-k="${k}" aria-haspopup="dialog"><span class="im"><img src="${src(p,p.imgs[0])}" alt="" loading="lazy"></span><span class="t">${esc(p.n)}</span><span class="m">${esc(p.y)}</span></button>`).join('');
+const d=document.getElementById('dlg');
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=L[+b.dataset.k];
+ document.getElementById('dlg-t').textContent=p.n;document.getElementById('dlg-m').textContent=p.y+' · '+p.place;
+ document.getElementById('dlg-x').innerHTML=(p.quote?`<q>${esc(p.quote)}</q>`:'')+(p.text?`<p>${esc(p.text)}</p>`:'<p><span class="tbc">Description to add</span></p>');
+ document.getElementById('dlg-i').innerHTML=p.imgs.map((f,i)=>`<img src="${src(p,f)}" alt="${i?'':esc(p.n)}" loading="lazy">`).join('');
+ d.showModal();d.scrollTop=0});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}
+</script>
+</body>
+</html>

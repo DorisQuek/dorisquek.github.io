@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same as the other pages
+   IDEA a person read as an index: the bio, then the three hats as coloured tags, then the record
+   COLOUR white ground, near-black ink, warm grey; the three platform colours carry the page
+   LAYOUT 12 modules between 72px margins: label 1–3, text 4–9, side 10–12; stacks below 1100px */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0}
+nav.g{min-height:44px;padding-top:6px;font-size:10px;white-space:nowrap;align-items:center}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tbc{color:#1d47a8;background:#e3ecff;padding:0 3px}
+.head{padding:32px 0 56px;align-items:start}
+h1{margin:0;font-size:19px;font-weight:700;line-height:22px}
+h1 span{display:block;font-weight:500}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.lang{margin-top:18px;font-size:11px;display:flex;gap:14px}
+.lang button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lang button[aria-pressed=false]{color:var(--mute)}
+.bio{grid-column:4/span 6;padding-right:24px}
+.bio p{margin:0 0 18px;font-size:15px;line-height:1.55;max-width:62ch}
+.bio p:first-child{font-size:19px;line-height:1.4;font-weight:500}
+.side{grid-column:10/span 3;font-size:11px}
+.portrait{aspect-ratio:4/5;background:#fff;display:flex;align-items:flex-end;padding:12px;color:var(--mute);font-size:10px;margin-bottom:18px;border:1px solid var(--rule)}
+.kv div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--rule)}
+.kv div:last-child{border-bottom:1px solid var(--rule)}
+.kv span{color:var(--mute)}
+section.s{border-top:1px solid var(--ink);padding:24px 0 64px;align-items:start}
+.s>h2{grid-column:1/span 3;margin:0;font-size:19px;line-height:22px;font-weight:700;padding-right:24px}
+.s>h2 small{display:block;font-size:10px;font-weight:400;font-style:italic;color:var(--mute);margin-top:6px;line-height:15px}
+.hats{grid-column:4/span 9;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hat{border-top:6px solid var(--hl);padding-top:12px}
+.hat b{display:block;font-size:13px;font-weight:700}
+.hat .y{display:block;font-size:10px;color:var(--mute);margin:2px 0 10px}
+.hat p{margin:0 0 10px;font-size:11px;color:#3a3a38;line-height:1.5}
+.hat ul{margin:0 0 10px;padding:0;list-style:none;font-size:11px}
+.hat li{padding:4px 0;border-top:1px solid var(--rule)}
+.hat li:last-child{border-bottom:1px solid var(--rule)}
+.hat li span{color:var(--mute)}
+.hat a.go{font-size:11px}
+.rows{grid-column:4/span 9;font-size:11px}
+.rw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:baseline;padding:7px 0;border-top:1px solid var(--rule)}
+.rw:last-child{border-bottom:1px solid var(--rule)}
+.rw .a{grid-column:1/span 2;color:var(--mute)}
+.rw .b{grid-column:3/span 4;font-size:13px;padding-right:16px}
+.rw .c{grid-column:7/span 3;color:#3a3a38}
+.pill{display:inline-block;font-size:9px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);padding:0 4px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+footer.g{min-height:64px;font-size:10px;align-items:center}
+.cta{grid-column:4/span 6}
+.cta .lead{margin:0 0 14px;font-size:15px;line-height:1.55;max-width:56ch}
+.cta .mail{margin:0 0 14px;font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:26px;line-height:1.2}
+.cta .note{margin:0;font-size:11px;color:var(--mute)}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;padding:24px 0 16px;font-size:13px}
+ .bio{padding:0;margin-top:16px}
+ .bio p:first-child{font-size:17px}
+ .side{margin-top:8px}.portrait{max-width:260px}
+ .s>h2{margin-bottom:16px}
+ .hats{grid-template-columns:1fr;gap:28px}
+ .rw{grid-template-columns:88px minmax(0,1fr);column-gap:12px}
+ .rw .a{grid-column:1;grid-row:1/span 2}.rw .b,.rw .c{grid-column:2}.rw .c{margin-top:2px}
+ footer.g{display:flex;justify-content:space-between}
+}
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span,h1 .zh{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before{counter-increment:sec;content:none}
+.s>h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+
+
+
+
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab" aria-current="page">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+
+  <header class="g head">
+    <div style="grid-column:1/span 3"><h1>Doris Quek Shu Han<span>郭舒涵</span></h1><p class="sub">Architect, educator<br>and curator · Malaysia</p>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div></div>
+    <div class="bio" id="bio-en" lang="en">
+      <p>Doris Quek Shu Han (b. 1987, Kota Kinabalu) is an architect, educator and curator who works with places in Malaysia that are still being lived and worked, even as they quietly fade: markets, fishing islands, charcoal towns, New Villages and mining towns.</p>
+      <p>Trained in architecture at UCSI University and the University of East London, she starts by listening: recording a place’s trades, livelihoods and memories through oral history, drawing, film and mapping. From there the work takes whatever form the place needs: an exhibition or museum, a structure tested in local materials, an activation of a public space, or something designed and built together with the people who live there.</p>
+      <p>Her projects rarely end as single projects. A study of an Old Klang Road market grew into years of exhibitions held inside the market itself; documenting Pangkor’s anchovy fishery led to a living museum in the working sites, and then to the charcoal kilns of Kuala Sepetang. Running through all of it is one question: should things only be preserved in museums once they no longer exist?</p>
+    </div>
+    <div class="bio" id="bio-zh" lang="zh" hidden>
+      <p><span class="tbc">中文简介 — 请提供（约 250 字）。</span></p>
+      <p>郭舒涵（1987年生于亚庇）是一名建筑师、教育者与策展人。<span class="tbc">以下待补。</span></p>
+    </div>
+    <aside class="side">
+      <div class="portrait" role="img" aria-label="Portrait to come">Portrait to supply</div>
+      <div class="kv">
+        <div><span>Email</span><span class="tbc">add email</span></div>
+        <div><span>Instagram</span><a class="u" href="https://www.instagram.com/doris_____q/" target="_blank" rel="noopener noreferrer">@doris_____q</a></div>
+        <div><span>Colllab</span><a class="u" href="https://www.instagram.com/colllab.my/" target="_blank" rel="noopener noreferrer">@colllab.my</a></div>
+        <div><span>Grassspace</span><a class="u" href="https://www.instagram.com/grassspace_design/" target="_blank" rel="noopener noreferrer">@grassspace_design</a></div>
+        <div><span>Archive</span><a class="u" href="https://www.reellifearchival.com" target="_blank" rel="noopener noreferrer">reellifearchival.com</a></div>
+      </div>
+    </aside>
+  </header>
+
+  <section class="g s" aria-labelledby="h-hats">
+    <h2 id="h-hats">Work together<small>Three ways to collaborate</small></h2>
+    <div class="hats">
+      <div class="hat" style="--hl:#29c5ff"><b>Community projects</b><span class="y">through Colllab 社計手</span>
+        <p>For communities, NGOs, local councils and funders who want to document a place or build something with the people in it.</p>
+        <ul><li>Participatory design and live-builds</li><li>Community archives and oral histories</li><li>Public-space activation and workshops</li></ul>
+        <a class="go u" href="colllab.html">See Colllab’s work →</a></div>
+      <div class="hat" style="--hl:#52ff3d"><b>Commissions</b><span class="y">through Grassspace Design 草草</span>
+        <p>For museums, heritage bodies, schools and organisations with a story to tell in space.</p>
+        <ul><li>Museum and exhibition design</li><li>Curation and content</li><li>Spatial installations and hands-on workshops</li></ul>
+        <a class="go u" href="grassspace.html">See Grassspace’s work →</a></div>
+      <div class="hat" style="--hl:#ff3426"><b>Teaching and research</b><span class="y">at UCSI University</span>
+        <p>For universities, researchers and sites that want to work with architecture students in the field.</p>
+        <ul><li>Studio partnerships and site visits</li><li>Joint research and workshops</li><li>Talks, crits and juries</li></ul>
+        <a class="go u" href="research.html">See the teaching studios →</a></div>
+    </div>
+  </section>
+
+  <section class="g s" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Get in touch</h2>
+    <div class="cta">
+      <p class="lead">Email is the best way to reach Doris. Tell her a little about the place, the people involved and when you hope to start.</p>
+      <p class="mail"><span class="tbc">add email</span></p>
+      <p class="note">CV: <span class="tbc">PDF to come</span><br>Talks, interviews, writing, awards and grants are on <a class="u" href="conversations.html">Conversations</a>.</p>
+    </div>
+  </section>
+
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<script>
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{const zh=b.dataset.l==='zh';document.getElementById('bio-zh').hidden=!zh;document.getElementById('bio-en').hidden=zh;document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCSI Architecture · Doris Quek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same voice as Archive and Conversations
+   IDEA the five study focuses opened up, each with its method, key works and the studios that feed it
+   PICTURE a 15-year band: one row per focus, one bar per project, the same marks as the Archive spine
+   COLOUR white ground, near-black ink, warm grey; the Archive's yellow for the active focus; platform colours as small chips
+   TYPE Inter with Noto Sans TC
+   LAYOUT 12 modules between 72px margins, text flush to lines; below 1100px everything stacks */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--hi:#f3ff00;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+html{scroll-padding-top:24px}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0;column-gap:0}
+nav.g{min-height:44px;padding-top:6px;font-size:10px;white-space:nowrap;align-items:center}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+a.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tbc{color:#1d47a8;background:#e3ecff;padding:0 3px}
+
+/* header */
+.head{padding:32px 0 64px;align-items:start}
+h1{margin:0;font-size:19px;font-weight:700;line-height:22px}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+
+.toc{grid-column:10/span 3;font-size:11px}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) 32px;padding:4px 0;border-top:1px solid var(--rule)}
+.toc a:last-child{border-bottom:1px solid var(--rule)}
+.toc a span{color:var(--mute);text-align:right}
+.toc a:hover b{background:var(--hi)}
+.toc b{font-weight:400;padding:0 4px;margin-left:-4px;justify-self:start}
+/* her roles sit under the page title, one per line */
+.roles{display:flex;flex-direction:column;gap:10px;margin-top:24px;font-size:10px;line-height:15px}
+.roles b{display:block;font-size:11px;font-weight:500}
+.roles span{color:var(--mute)}
+.roles .ucsi b{background:#ff3426;display:inline;padding:2px 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* overview band */
+.band{padding:8px 0 64px}
+.lab{grid-column:1/span 2;font-size:11px;font-weight:700;margin:0;padding-right:16px}
+
+/* full width: focus names at the left edge, one black band per studio, course or workshop */
+/* the map sits beside her roles: its five rows run from the top of the UCSI tag to the bottom of Design Stream Coordinator */
+.chart{grid-column:4/span 9;position:relative;padding-right:150px;align-self:start}
+.yrs,.frow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.frow{min-height:var(--rh,34px);align-items:end;border-bottom:1px solid var(--rule);position:relative;cursor:pointer}
+.frow .fn{position:absolute;right:-150px;bottom:7px;font-size:11px;font-weight:700;white-space:nowrap;padding:1px 4px;margin-right:-4px}
+.frow:hover .fn,.frow.on .fn{background:var(--hi)}
+.frow{align-items:stretch}
+.cell{display:flex;flex-wrap:nowrap;align-items:stretch;gap:3px;padding:5px 0 5px 6px}
+/* teaching happens at UCSI, so each band takes the UCSI red */
+.ov{position:absolute;top:0;pointer-events:none}
+.ov .paths{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ov .paths path{fill:none;stroke:var(--ink);stroke-width:1}
+.ov .paths .gd{stroke:#b9b9b3;stroke-dasharray:1 3}
+.ov .paths .hit{stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:default}
+.ov .paths text{pointer-events:auto}
+.ov .paths .pth.on path{stroke:var(--ink)}.ov .paths .pth.on .gd{stroke:var(--ink);stroke-dasharray:2 2}.ov .paths .pth.on text{font-weight:700}
+.ov .paths .pth.on .hit{stroke:transparent}
+.ov .paths text{font:italic 10px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ov .b{position:absolute;display:block;background:var(--bc,#ff3426);pointer-events:auto;cursor:pointer}
+.ov .b.tc{box-shadow:inset 0 4px 0 #ff3426}
+.lgd{display:flex;flex-direction:column;gap:6px;margin-top:18px;font-size:10px;line-height:14px;color:var(--mute)}
+.lgd span{display:flex;align-items:center;gap:8px}.lgd i{display:inline-block;width:6px;height:14px;flex:none}
+.roles .cl b{background:#29c5ff}.roles .gr b{background:#52ff3d}.roles .cl b,.roles .gr b{display:inline;padding:2px 4px;margin:0 -4px}
+.lgd{margin-top:22px}
+.ov .b.hl,.ov .b.hl2{background:var(--hi)}
+.yrs{font-size:10px;color:var(--mute);padding-top:6px}
+.yrs span{padding-left:6px;border-left:1px solid var(--rule)}
+.yrs span:nth-child(odd){color:var(--ink)}
+/* the break between 2012 and 2016 */
+.yrs span.brk{border-left:3px double var(--rule)}
+/* hovering a band: the project name rises vertically out of the top of the band, like the focus titles on the Archive */
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);font-size:11px;font-weight:400;line-height:14px;padding:6px 3px;white-space:nowrap;writing-mode:vertical-rl;transform:translate(-50%,-100%) rotate(180deg);margin-top:-4px;opacity:0;z-index:5}
+.tip.on{opacity:1}
+
+
+
+/* focus sections */
+.focus{padding:28px 0 64px;border-top:1px solid var(--ink);align-items:start;row-gap:20px}
+.fl{grid-column:1/span 3;padding-right:24px;grid-row:1/span 2}
+.focus{grid-template-rows:auto 1fr}.focus .cards{align-self:start;margin-top:32px}
+.fl .no{font-size:10px;color:var(--mute)}
+.fl h2{margin:4px 0 0;font-size:19px;line-height:22px;font-weight:700}
+.fl h2 span{padding:2px 4px;margin:0 -4px;transition:background .2s}
+.focus:target .fl h2 span,.focus.on .fl h2 span{background:var(--hi)}
+.fl .def{margin:8px 0 18px;font-size:11px;font-style:italic;color:var(--mute)}
+.fl ul{margin:0;padding:0;list-style:none;font-size:11px}
+.fl li{padding:4px 0;border-top:1px solid var(--rule)}
+.fl li:last-child{border-bottom:1px solid var(--rule)}
+
+.para{grid-column:4/span 5;margin:0;font-size:13px;line-height:1.55;padding-right:24px}
+/* the description runs in two columns over the four photos: each column is exactly two photos wide */
+@media (min-width:1100px){.para{grid-column:4/span 9;column-count:2;column-gap:24px;padding-right:0}}
+/* the description starts on the line of the italic definition beside it ("Recording what a place knows …") */
+@media (min-width:1100px){.para{margin-top:var(--pt,45px)}}
+/* the studio list sits in the left column, under the methods and the project count */
+.studio{margin-top:22px;font-size:11px}
+.studio h3{margin:0 0 6px;font-size:11px;font-weight:700}
+.studio h3 small{font-weight:400;color:var(--mute);font-style:italic}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--rule)}
+.st:last-child{border-bottom:1px solid var(--rule)}
+.st .y{color:var(--mute)}
+.st .ld{font-weight:500}
+.st .lead{font-size:9px;color:var(--mute);margin-left:4px}
+.cards{grid-column:4/span 9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{display:block}
+.card .im{display:block;aspect-ratio:4/3;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .4s,transform .5s ease}
+.card:hover img{filter:none;transform:scale(1.03)}
+.card .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font-size:11px;color:var(--mute);border:1px solid var(--rule);background:#fff}
+.card .t{display:block;font-size:13px;margin-top:10px}
+.card .m{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--mute);margin-top:2px}
+.card .m i{display:inline-block;width:12px;height:7px}
+.card:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* lists */
+section.idx{padding:28px 0 64px;border-top:1px solid var(--ink)}
+.sh{align-items:end;padding-bottom:14px}
+.sh h2{grid-column:1/span 3;margin:0;font-size:19px;font-weight:700;line-height:22px}
+.sh p{grid-column:4/span 6;margin:0;font-size:11px;color:var(--mute)}
+.sh .more{grid-column:11/span 2;font-size:11px;text-align:right}
+.r{min-height:30px;align-items:center;font-size:11px;border-top:1px solid var(--rule);padding:6px 0}
+.r:last-child{border-bottom:1px solid var(--rule)}
+.r .y{grid-column:1/span 2}
+
+
+
+
+
+.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;grid-column:4/span 9}
+.nw h3{margin:6px 0 6px;font-size:13px;font-weight:500;line-height:1.35}
+.nw .k{font-size:10px;color:var(--mute)}
+.nw p{margin:0 0 8px;font-size:11px;color:var(--mute)}
+.nw .ln{font-size:11px;display:block;margin-top:4px}
+.nw{border-top:1px solid var(--ink);padding-top:8px}
+footer.g{min-height:64px;font-size:10px;align-items:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ .toc{margin-top:20px}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;padding:24px 0 16px;font-size:13px}
+ 
+ .roles{grid-template-columns:1fr 1fr;gap:16px 24px}
+ .lab{display:block;margin-bottom:14px}
+ .chart{padding-right:112px;margin-top:28px}
+ .frow .fn{font-size:10px;right:-112px}
+ .cell{padding-left:2px;gap:1px;overflow:hidden}.frow{grid-template-columns:repeat(11,minmax(0,1fr))}
+ .yrs span{padding-left:2px;font-size:8px}.yrs span:nth-child(even){visibility:hidden}
+ 
+ .fl{padding:0;margin-bottom:18px}
+ .para{padding:0;margin-bottom:22px}
+ .studio{margin-bottom:22px}
+ .cards{grid-template-columns:1fr 1fr;gap:20px 14px}
+ .sh h2{margin-bottom:6px}.sh .more{text-align:left;display:block;margin-top:6px}
+ .r{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
+ .r .y{grid-column:1;grid-row:1/span 3}
+ 
+ .now{grid-template-columns:1fr 1fr}
+ footer.g{display:flex;justify-content:space-between}
+}
+@media (max-width:560px){.now,.roles{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.b,.card img{transition:none}}
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+
+/* Doris Quek (personal practice) is black: anything highlighted in it carries white text */
+[style*="#121212"] b,b[style*="#121212"],.pl[style*="#121212"]{color:#fff}
+/* one tag at the bottom centre, as on the homepage: 'Scroll' at the top, 'Click for Conversations' near the end */
+:root{--hi:#f3ff00}
+@keyframes hlloop{0%{clip-path:inset(0 100% 0 0)}22%{clip-path:inset(0 0 0 0)}82%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+.peek{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:10px;padding:4px 8px;background:#fff;color:var(--ink);font-size:15px;line-height:22px;font-weight:700;white-space:nowrap;isolation:isolate;transition:opacity .4s,transform .4s}
+.peek::before{content:"";position:absolute;inset:0;background:var(--hi);z-index:-1;animation:hlloop 2.4s cubic-bezier(.6,0,.3,1) infinite both}
+.peek:hover::before{animation:none;background:var(--ink)}
+.peek i{font-style:normal;display:inline-block;font-size:18px;animation:bob 1.2s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes bob{0%{transform:translateY(-5px);opacity:0}30%{opacity:1}70%{transform:translateY(5px);opacity:1}100%{transform:translateY(9px);opacity:0}}
+.peek:hover{color:var(--hi)}
+@media (prefers-reduced-motion:reduce){.peek i,.peek::before{animation:none}}
+.peek.gone{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.pbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:10px;transition:opacity .4s,transform .4s}
+.pbar .peek{position:relative;left:auto;bottom:auto;transform:none}
+.pbar.gone{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+/* at the end: Conversations below, or across to Grassspace (in its green) or back to the Archive */
+.pbar .alt{display:none;align-items:center;gap:8px;padding:4px 8px;background:#fff;border:1px solid var(--ink);font-size:15px;line-height:20px;font-weight:700;white-space:nowrap}
+.pbar .alt i{font-style:normal;display:inline-block;transition:transform .25s}
+.pbar .alt:hover i{transform:translateX(5px)}
+.pbar .alt.back:hover i{transform:translateX(-5px)}
+.pbar .alt.gs{background:#52ff3d;border-color:#52ff3d}
+.pbar .alt:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pbar.open .alt{display:inline-flex}
+@media (max-width:640px){.pbar{flex-wrap:wrap;justify-content:center;width:calc(100% - 32px)}.pbar .alt,.pbar .peek{font-size:13px}}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2,.sh h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before,.sh h2::before{counter-increment:sec;content:none}
+.s>h2 small,.sh h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+.fl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:13px;line-height:20px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.lab{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.lab>span{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+.peek{font-family:"IBM Plex Mono","Noto Sans TC",monospace}
+
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+/* old film stock, as on Home: warm black and white, soft contrast; hover a card to see it in colour */
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1.2%,.8%)}50%{transform:translate(.9%,-1%)}75%{transform:translate(-.6%,-.9%)}100%{transform:translate(0,0)}}
+.card img{filter:grayscale(1) contrast(1.13)}.card:hover img{filter:none}
+
+/* study focus symbols */
+.fsym{display:inline-block;width:12px;height:12px;vertical-align:-1.5px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.3;overflow:visible}.fsym .f{fill:currentColor;stroke:none}
+
+/* UCSI Architecture: the full set of studios as a grid of cards, under the chart */
+section.studios{border-top:1px solid var(--ink);padding:28px 0 64px;align-items:start}
+section.studios .fl{grid-column:1/span 3;padding-right:24px}
+section.studios .fl h2{margin:0;font:500 12px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em}
+section.studios .fl .def{margin:8px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+section.studios .cards{row-gap:32px}
+.card .m.fs{font-size:9.5px;letter-spacing:.02em}
+@media (max-width:1099px){section.studios .fl{padding:0;margin-bottom:16px}}
+
+/* UCSI Architecture: title and roles on one line; the chart laid out as on the Archive page (focus names in the left
+   quarter under a STUDY FOCUS label, the chart from the quarter line to just before About Doris) */
+header.uh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:32px 0 8px}
+header.uh h1{margin:0}
+.uh .rl{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:11px;line-height:16px;color:var(--mute)}
+.uh .rl b{font-weight:500;color:var(--ink)}.uh .rl .ucsi-t{background:#ff3426;color:var(--ink);padding:1px 4px}
+.tchart{display:grid;grid-template-columns:25% 1fr;align-items:start;padding:0 0 40px}
+.tchart .chart{grid-column:auto;margin-top:64px;padding-right:0}
+.tchart .tcl .flab{display:block;margin:0;font:500 11px/16px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.03em}
+.tchart .frow .fn{font-family:"IBM Plex Mono","Noto Sans TC",monospace!important;font-weight:500!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.03em;right:auto!important;left:calc(-1 * var(--fnl,300px));text-align:left;margin:0 0 0 -4px}
+section.studios .tdesc{grid-column:4/span 6;margin:0 0 28px;font-size:15px;line-height:1.5;padding-right:24px}
+section.studios .cards{grid-column:4/span 9}
+@media (max-width:1099px){.tchart{display:block}.tchart .tcl{display:none}.tchart .chart{margin-top:40px;padding-right:112px}.tchart .frow .fn{left:auto!important;right:-112px!important;font-size:10px!important}section.studios .tdesc{padding:0}}
+
+/* the three kinds of teaching side by side, from the left edge to the right edge, each with a two-column grid */
+#tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--ink);padding-top:24px}
+#tracks section.studios{display:block;border-top:0;padding:0 0 64px}
+#tracks section.studios .fl{padding:0;margin:0 0 10px}
+#tracks section.studios .tdesc{margin:0 0 20px;font-size:13px;line-height:1.5;padding:0;min-height:5.5em}
+#tracks section.studios .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+/* the next-page arrows at the foot of this page are not used */
+.pbar{display:none!important}
+@media (max-width:1099px){#tracks{grid-template-columns:1fr}#tracks section.studios .tdesc{min-height:0}}
+
+/* chart rows at the Archive's size */
+.tchart .chart{--rh:26px}
+/* the three columns: a fine vertical rule between them; the block (top rule to bottom rule) fits one screen, the column
+   headings stay put and each column's pictures scroll inside it */
+@media (min-width:1100px){
+ #tracks{height:calc(100vh - 24px);min-height:520px;gap:0!important;border-bottom:1px solid var(--ink);padding-top:0!important}
+ #tracks section.studios{display:flex!important;flex-direction:column;align-items:stretch!important;min-height:0;padding:24px 22px 0!important;border-left:1px solid var(--rule)}
+ #tracks section.studios:first-child{border-left:0;padding-left:0!important}#tracks section.studios:last-child{padding-right:0!important}
+ #tracks section.studios .cards{flex:1;min-height:0;overflow-y:auto;align-content:start;padding-bottom:24px;scrollbar-width:thin}
+ #tracks section.studios .tdesc{min-height:4.5em}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* Dec 3: no diagram here (it lives on the Archive); the three tracks open with their titles highlighted; the columns
+   run their full length with no scroll bars; each card is a little taller, with the project name and details on the
+   picture over a dark gradient, as on Home */
+section.tchart{display:none!important}
+@media (min-width:1100px){
+ #tracks{height:auto!important;min-height:0!important;margin-top:8px}
+ #tracks section.studios .cards{overflow:visible!important;flex:none!important;padding-bottom:40px}}
+#tracks section.studios .fl h2 span{position:relative;isolation:isolate;padding:2px 5px;margin-left:-5px}
+#tracks section.studios .fl h2 span::before{content:"";position:absolute;inset:0;background:var(--hi,#f3ff00);z-index:-1;transform:scaleX(0);transform-origin:left center;animation:trkHl .7s cubic-bezier(.3,.7,.2,1) forwards}
+#tracks section.studios:nth-child(2) .fl h2 span::before{animation-delay:.35s}#tracks section.studios:nth-child(3) .fl h2 span::before{animation-delay:.7s}
+#tracks section.studios:first-child .fl h2 span::before{animation-delay:.1s}
+@keyframes trkHl{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#tracks section.studios .fl h2 span::before{animation:none;transform:none}}
+@media (min-width:1100px){#tracks{column-gap:44px!important}
+ #tracks section.studios{position:relative;border-left:0!important;padding:24px 0 0!important}
+ #tracks section.studios+section.studios::before{content:"";position:absolute;left:-22px;top:0;bottom:0;border-left:1px solid var(--rule)}}
+#tracks .card{position:relative}
+#tracks .card .im{aspect-ratio:4/5!important;background:#2a2a28}
+#tracks .card .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 35%,rgba(0,0,0,.72) 70%,rgba(0,0,0,.86) 100%);pointer-events:none;z-index:1}
+#tracks .card .noimg{background:#3a3a37!important;border:0!important;color:rgba(255,255,255,.45)!important;align-items:flex-start!important}
+#tracks .card .t,#tracks .card .m{position:absolute;left:12px;right:12px;z-index:2;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#tracks .card .t{bottom:28px;margin:0!important;font:500 13px/1.25 "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.02em}
+#tracks .card .m{bottom:12px;margin:0!important;font:500 10px/14px "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgba(255,255,255,.85)}
+#tracks .card:hover .t{text-decoration:underline;text-underline-offset:3px}
+
+/* every picture lines up across the three columns: the same heading and description height above, every frame the
+   same proportion with its picture filling it; name and years in the page's small typewriter sizes */
+@media (min-width:1100px){#tracks section.studios .fl{min-height:46px}#tracks section.studios .tdesc{height:6em!important;min-height:0!important;overflow:hidden}}
+#tracks .card .im{display:block!important;position:relative!important;aspect-ratio:4/5!important;height:auto!important}
+#tracks .card .im img,#tracks .card .im video{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+#tracks .card .t{bottom:24px!important;font:500 11px/1.3 "IBM Plex Mono","Noto Sans TC",monospace!important;letter-spacing:.03em!important}
+#tracks .card .m{bottom:10px!important;font:500 10px/14px "IBM Plex Mono",monospace!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426" aria-current="page"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+
+  <header class="uh">
+    <h1>UCSI Architecture</h1>
+    <p class="rl"><b class="ucsi-t">UCSI University</b><span>School of Architecture and Built Environment</span><span><b>Lecturer</b> 2019–present</span><span><b>Head of Community Engagement</b> 2023–present</span><span><b>Design Stream Coordinator</b> 2026–present</span></p>
+  </header>
+
+  <section class="tchart" aria-label="Teaching studios by focus, 2016 to 2026">
+    <div class="tcl"><span class="flab" id="sf-lab">Study focus</span></div>
+    <div class="chart" id="chart" role="group" aria-label="Teaching studios by focus, 2016 to 2026"><div class="tip" id="tip"></div></div>
+  </section>
+
+  <div id="tracks"></div>
+
+
+
+  <nav class="pbar" id="pbar" aria-label="Next"><a class="alt back" href="archive.html"><i aria-hidden="true">←</i> Archive</a><a class="peek" id="peek" href="conversations.html"><span>Scroll</span><i aria-hidden="true">↓</i></a><a class="alt gs" href="grassspace.html">Grassspace <i aria-hidden="true">→</i></a></nav>
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="more.js"></script>
+<script>
+/* one symbol per study focus, used beside the focus names (and alone where the names stand upright) */
+window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 5.5h11M5.5 8.2h3"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11"/><rect class="f" x="5" y="5" width="4" height="4"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.6 12.2H1.4Z M7 1.8V12.2"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=s=>`<span class="tbc">${s}</span>`;
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const MORE=Object.fromEntries((window.MORE||[]).map(m=>[m.id,m]));
+
+/* Projects: name, year label, year, focus string (Archive Reimagine Make Place Participatory), page id, platforms */
+const P=[
+['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLLss','sungai-lembing',['Colllab','Grassspace']],
+['Reflections of New Villages','2025–26',2026,'-LLs-','new-villages',['UCSI','Colllab','Grassspace']],
+['Rezeki 隨遇而生','2026',2026,'-LLs-','rezeki',['Colllab']],
+['Chung Hwa Centenary Museum','2026',2026,'-sL--','chung-hwa',['Grassspace']],
+['Unfolding Daylight','2026',2026,'---L-','unfolding-daylight',['UCSI']],
+['之索椅親','2026',2026,'--sL-','xiao-en',['Grassspace']],
+['CYCU × UCSI Eco-Materiality','2026',2026,'s--L-','cycu-eco-materiality',['UCSI']],
+['Origami Architecture Workshop','2026',2026,'---L-','origami',['Grassspace']],
+['Creative Archival Workshop','2025–26',2026,'LL---','creative-archival',['Grassspace']],
+['Re:imagining Charcoal','2024–25',2025,'-LsLs','reimagining-charcoal',['Colllab']],
+['Gap_Space.Pasar','2025',2025,'sL-sL','gap-space',['Colllab']],
+['Hands Together','2024–25',2025,'L--LL','hands-together',['UCSI']],
+['Light-Up Sinderut','2024–25',2025,'L----','light-up-sinderut',['Colllab']],
+['Barely Grounded','2024',2024,'s--LL','barely-grounded',['Grassspace']],
+['Horizons of Intersection: Symphony Pavilion','2024',2024,'s--LL','symphony-pavilion',['UCSI','Grassspace']],
+["Sho'ka Participatory Game",'2024',2024,'L----','shoka',['Colllab']],
+['Unreel Pangkor Living Museum','2023',2023,'LLssL','unreel',['Colllab']],
+['Living Museum Studio','2023',2023,'s--LL','living-museum-studio',['UCSI']],
+['Body Architecture','2022–23',2023,'--Ls-','body-architecture',['UCSI']],
+['A Room to ___','2023',2023,'--L--','a-room-to',['UCSI']],
+['Invisible City','2022',2022,'--L--','invisible-city',['UCSI']],
+['Tan Kah Kee Memorial','2023',2023,'-sLs-','tan-kah-kee',['Grassspace']],
+['Hainan Museum','2023',2023,'-sLs-','hainan',['Grassspace']],
+['New Vernacular Ground','2022',2022,'--sL-','new-vernacular-ground',['UCSI','Grassspace']],
+["Paw's Eden",'2022',2022,'L--sL','paws-eden',['Colllab']],
+['Bamboo Joinery','2022',2022,'---L-','bamboo-joinery',['UCSI']],
+['Project Cosimo','2022–23',2021,'--L--','project-cosimo',['UCSI']],
+['Paper Reciprocal','2020–21',2021,'---L-','paper-reciprocal',['UCSI']],
+['Lukis Siang Malam','2020',2021,'-L---','lukis-siang-malam',['UCSI']],
+['Temu Tamu Timun','2020–21',2021,'-L---','temu-tamu-timun',['Independent']],
+['Keramat Garden Library','2020–21',2021,'L--LL','keramat',['Colllab']],
+['Public Plays · Belemang Playscape','2020',2020,'L--LL','public-plays',['Colllab']],
+['Pasal Pasar','2019–20',2020,'-LL--','pasal-pasar',['Independent']],
+['Form Play Precedence','2020',2020,'---L-','form-play',['UCSI']],
+['Wooden Joinery','2018–20',2019,'---L-','wooden-joinery',['UCSI']],
+['Carpark Intervention','2019',2019,'----L','carpark-intervention',['Independent']],
+['PJ6 Micro Park','2018–19',2019,'s--sL','pj6-micro-park',['Independent']],
+['Activating KongsiKL','2018–19',2019,'s---L','kongsikl',['Independent']],
+['Parking Day @ Jalan Sultan','2018',2018,'----L','parking-day',['Independent']],
+['Cosmicomic Playscape','2017',2017,'s-Ls-','cosmicomic',['Independent']],
+['Urban Linear Park','2017',2017,'----L','urban-linear-park',['UCSI']],
+['Latrine Project','2016–17',2017,'L----','latrine',['UCSI']],
+['Tracing Calvino','2016',2016,'--L--','tracing-calvino',['Independent']],
+['Miniature Town','2016',2016,'--L--','miniature-town',['UCSI']],
+['Sasaran Installation Park','2012',2012,'Ls-LL','sasaran',['Independent']]
+].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
+const BY=Object.fromEntries(P.map(p=>[p.id,p]));
+/* this page is about teaching: UCSI studios, courses and student workshops */
+const PED=p=>TEACH.has(p.id);/* UCSI teaching, including the studios run with Colllab or Grassspace */
+/* Studio-based teaching: UCSI studios and courses, plus workshops run with students */
+const TEACH=new Set(['living-museum-studio','invisible-city','body-architecture','a-room-to','bamboo-joinery','project-cosimo','paper-reciprocal','lukis-siang-malam','temu-tamu-timun','form-play','wooden-joinery','urban-linear-park','latrine','miniature-town','unfolding-daylight','cycu-eco-materiality','hands-together','symphony-pavilion','barely-grounded','creative-archival','new-vernacular-ground','new-villages']);
+
+const F=[
+ {k:'part',name:'Participatory',def:'Building with communities.',
+  methods:['Co-design','Live-build','Community workshop','Participatory game'],
+  para:'These are projects that would not exist without the community’s hands and decisions: latrines co-designed with a Temuan village, a mobile playscape for Kampung Belemang, a children’s library that residents assembled in eight days, school rooms in Cambodia, micro-hydro power for Semai villages. Students build alongside villagers, and the methods, from conversation drawings to participatory games, are taught as part of the studio.',
+  key:['public-plays','keramat','hands-together','light-up-sinderut']},
+ {k:'archive',name:'Creative Archival',def:'Recording what a place knows: people, places, livelihoods.',
+  methods:['Oral history','Measured drawing & vernacular documentation','Film & photography','Mapping'],
+  para:'Most projects begin by recording what a place knows before it changes: the daily routine of a wet market, the last boatbuilding on Pangkor, the memory of a tin mine that now lies underground. Students and residents work side by side on oral histories, measured drawings in the VERNADOC method, documentary film and layered maps. The records then go back to the people they came from, as community archives, exhibitions and living museums inside working sites.',
+  key:['unreel','sungai-lembing','pasal-pasar','lukis-siang-malam']},
+ {k:'reimagine',name:'Curatorial Design',def:'Giving recorded knowledge new form.',
+  methods:['Curation','Exhibition design','Literary adaptation','Digital transformation','Artwork'],
+  para:'Recorded knowledge is given a new form so that it can be read again: curated museums and exhibitions, studios that adapt the writing of Italo Calvino into toys and tree houses, wearable apparatuses for sensing a city, and digital reconstructions such as 窿工撐架 Tunnel Timbering, a 3D simulation of underground mining work at Sungai Lembing. Interpretation is treated as design: deciding what a visitor sees, holds or walks through.',
+  key:['hainan','cosmicomic','body-architecture','tan-kah-kee']},
+ {k:'make',name:'Material & Tectonic',def:'Materials, structure and technique.',
+  methods:['Material experimentation','Joinery, modular, tensile','Fabrication & prototyping','Digital fabrication'],
+  para:'Material and structure are researched by making. Studios move from a single joint to a whole system: plywood joinery, bamboo modules, paper reciprocal frames, bentwood and tensile pavilions, sun-printed lamps on altered umbrellas. Each is tested at 1:5 and then at full size. The same habit drives Re:imagining Charcoal, where 12 bio-brick and 12 bio-render samples were made from mangrove charcoal, local soil and crushed shells.',
+  key:['wooden-joinery','bamboo-joinery','symphony-pavilion','unfolding-daylight']},
+ {k:'place',name:'Space Activation',def:'Testing what a public space could become.',
+  methods:['Public-space intervention','Temporary installation','Play & programming','Tactical urbanism'],
+  para:'Small and often temporary interventions test what a public space could become before anything permanent is built: a parking bay on Jalan Sultan for a day, a micro park in Petaling Jaya, a carpark, the empty stalls and idle hours of a market. It began at Sasaran in 2012, where a row of burnt houses became an outdoor gallery, and it remains a way of handing a site back to the people who use it.',
+  key:['sasaran','pj6-micro-park','kongsikl','gap-space']}
+];
+
+/* overview chart: teaching only (studios, courses and student workshops), since the research sits with Colllab */
+const Y0=2016,Y1=2026;
+/* the chart opens with 2012 (Sasaran, where it began), a break, then 2016 to 2026 */
+const YRS=[2012,...Array.from({length:Y1-Y0+1},(_,i)=>Y0+i)],COLS='.4fr repeat('+(Y1-Y0+1)+',minmax(0,1fr))';/* the same columns as the Archive chart */
+/* research paths through the teaching, oldest first (edit names and members here) */
+const PATHS=[ /* [name, projects, focus row the line runs along] */
+ ['Joinery',['wooden-joinery','paper-reciprocal','bamboo-joinery'],3],
+ ['Tensile',['barely-grounded','symphony-pavilion','unfolding-daylight','xiao-en'],3],
+ ['Italo Calvino',['tracing-calvino','cosmicomic','project-cosimo','body-architecture'],2],
+ ['Museums & heritage exhibitions',['tan-kah-kee','hainan','chung-hwa','new-villages','sungai-lembing'],2],
+ ['Pasar Old Klang Road',['pasal-pasar','lukis-siang-malam','temu-tamu-timun','creative-archival','gap-space'],1],
+ ['Coastal trades',['unreel','reimagining-charcoal'],1],
+ ['Live-build',['latrine','public-plays','keramat','paws-eden','hands-together','light-up-sinderut'],0],
+ ['Space activation',['sasaran','urban-linear-park','parking-day','pj6-micro-park','kongsikl','carpark-intervention','public-plays','living-museum-studio','gap-space'],4]]
+/* one chart builder for both diagrams: teaching (UCSI) and practice (Colllab, Grassspace) */
+function drawChart(c,T,PATHS,o){o=o||{};
+ /* each project is one band at the same position in every focus row it carries, so a project with two neighbouring
+    focuses reads as one long rectangle running through both rows */
+ let h='';
+ F.forEach((f,k)=>{h+=`<a class="frow" href="#${f.k}" data-k="${k}"><span class="fn">${f.name}</span>${'<span class="cell"></span>'.repeat(YRS.length)}</a>`});
+ h+=`<div class="yrs" aria-hidden="true">${YRS.map((y,i)=>`<span${i===1?' class="brk"':''}>’${String(y).slice(2)}</span>`).join('')}</div><div class="ov"></div>`;
+ c.insertAdjacentHTML('beforeend',h);c.querySelectorAll('.frow,.yrs').forEach(r=>r.style.gridTemplateColumns=COLS);
+ T=T.filter(p=>YRS.includes(p.g));const first=p=>[...p.f].findIndex(x=>x!=='-');
+ const slots={};T.sort((a,b)=>first(a)-first(b)).forEach(p=>{const y=p.g;slots[y]=slots[y]||0;p['_s'+o.key]=slots[y]++});
+ const ov=c.querySelector('.ov'),SL='_s'+o.key;
+ const lay=()=>{if(o.roles){const R=document.querySelector('.roles');
+  if(R&&matchMedia('(min-width:1100px)').matches){c.style.marginTop='0px';const rr=R.getBoundingClientRect(),u=R.querySelector('.ucsi b').getBoundingClientRect(),top=u.top,bot=rr.bottom;
+   c.style.setProperty('--rh','26px');/* shorter rows: a compact band, no longer stretched to the height of the role list */c.style.marginTop=(top-c.getBoundingClientRect().top)+'px'}else{c.style.marginTop='';c.style.removeProperty('--rh')}}
+  else if(o.rhFrom){const v=o.rhFrom.style.getPropertyValue('--rh');if(v)c.style.setProperty('--rh',v);else c.style.removeProperty('--rh')}
+  const rows=[...c.querySelectorAll('.frow')],small=!matchMedia('(min-width:1100px)').matches,w=small?3:(o.w||8),g=small?1:(o.g||3),pad=small?2:6,cells=[...rows[0].querySelectorAll('.cell')],cx=g0=>cells[YRS.indexOf(g0)].offsetLeft;
+  ov.style.left=rows[0].offsetLeft+'px';ov.style.width=rows[0].offsetWidth+'px';
+  let out='';T.forEach(p=>{const ks=[...p.f].map((x,k)=>x!=='-'?k:-1).filter(k=>k>=0);
+   /* contiguous runs of rows become one piece */
+   const runs=[];ks.forEach(k=>{const r=runs[runs.length-1];if(r&&r[1]===k-1)r[1]=k;else runs.push([k,k])});
+   const x=cx(p.g)+pad+p[SL]*(w+g);
+   runs.forEach(([a,b])=>{const ra=rows[a],rb=rows[b],t=ra.offsetTop+4,bt=rb.offsetTop+rb.offsetHeight-1-4;
+    out+=`<span class="b${o.cls?' '+o.cls(p):''}" style="left:${x}px;top:${t}px;height:${bt-t}px;width:${w}px${o.col?';--bc:'+o.col(p,a,b,rows[2]?rows[2].offsetTop-t:0):''}" data-n="${esc(p.n)} · ${esc(p.y)}" data-id="${p.id}" data-ks="${ks.join(',')}"></span>`})});
+  /* long-term paths: brackets joining projects that carried one line of enquiry forward */
+  const pos={};T.forEach(p=>{const ks=[...p.f].map((x,i)=>x!=='-'?i:-1).filter(i=>i>=0);
+   const lk=ks[ks.length-1];pos[p.id]=[cx(p.g)+pad+p[SL]*(w+g)+w/2,0,p.f,rows[lk].offsetTop+rows[lk].offsetHeight-4,rows[ks[0]].offsetTop+4]});
+  const yb=c.querySelector('.yrs'),y0=yb.offsetTop+yb.offsetHeight+12,lane=18;
+  let svg=`<svg class="paths" width="${rows[0].offsetWidth}" height="${y0+PATHS.length*lane}" aria-hidden="true">`;
+  const ends=[],endsA=[],topY=rows[0].offsetTop-14;/* paths that don't overlap share a lane; paths along the upper focuses sit above the map, the rest below */
+  PATHS.map(([name,ids,k])=>{const m=ids.filter(i=>pos[i]).sort((a,b)=>pos[a][0]-pos[b][0]);return [name,m.map(i=>pos[i][0]),m,k]}).filter(q=>q[1].length>1).sort((a,b)=>a[1][0]-b[1][0]).forEach(([name,xs,m,k])=>{
+   const up=k<=1,E=up?endsA:ends,lw=name.length*5.6+16;let li=E.findIndex(e=>e<xs[0]-lw);if(li<0){li=E.length;E.push(0)}E[li]=xs[xs.length-1];
+   const y=up?topY-li*lane:y0+li*lane,t=up?7:-7,guides=m.map(i=>`M${pos[i][0]},${y+t} V${up?pos[i][4]:pos[i][3]}`).join(' ');
+   svg+=`<g class="pth" data-ids="${m.join(' ')}"><path class="gd" d="${guides}"/><path d="M${xs[0]},${y} H${xs[xs.length-1]} ${xs.map(x=>`M${x},${y} V${y+t}`).join(' ')}"/><path class="hit" d="M${xs[0]},${y} H${xs[xs.length-1]}"/>${xs[0]-lw<-60?`<text x="${xs[xs.length-1]+8}" y="${y+3}">${name}</text>`:`<text x="${xs[0]-8}" y="${y+3}" text-anchor="end">${name}</text>`}</g>`});
+  c.style.paddingBottom=(12+ends.length*lane)+'px';
+  if(o.topRoom)c.style.paddingTop=(endsA.length?endsA.length*lane+10:0)+'px';
+  ov.innerHTML=out+svg+'</svg>';
+  ov.querySelectorAll('.pth').forEach(gp=>{const ids=gp.dataset.ids.split(' ');
+   gp.addEventListener('mouseenter',()=>{gp.classList.add('on');ids.forEach(i=>allPieces(i).forEach(x=>x.classList.add('hl2')))});
+   gp.addEventListener('mouseleave',()=>{gp.classList.remove('on');document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'))})})};
+ lay();addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);c._lay=lay;
+ /* hovering a band lights the same project in both diagrams, so the links between teaching and practice show */
+ const tip=c.querySelector('.tip');
+ c.addEventListener('mouseover',e=>{document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'));const b=e.target.closest('.b');if(!b){tip.classList.remove('on');return}
+  allPieces(b.dataset.id).forEach(x=>x.classList.add('hl2'));document.querySelectorAll('.ov .pth').forEach(gp=>gp.classList.toggle('on',gp.dataset.ids.split(' ').includes(b.dataset.id)));
+  const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect();tip.textContent=b.dataset.n;tip.style.left=(r.left+r.width/2-cr.left)+'px';tip.style.top=(r.top-cr.top)+'px';tip.classList.add('on')});
+ c.addEventListener('mouseleave',()=>{tip.classList.remove('on');document.querySelectorAll('.ov .b.hl2').forEach(x=>x.classList.remove('hl2'));document.querySelectorAll('.ov .pth.on').forEach(x=>x.classList.remove('on'))});
+ c.addEventListener('click',e=>{const b=e.target.closest('.b');if(b){e.preventDefault();location.href='project.html?p='+b.dataset.id}});
+ c.querySelectorAll('.frow').forEach(r=>{r.addEventListener('mouseenter',()=>mark(+r.dataset.k));r.addEventListener('mouseleave',()=>mark(-1))});
+}
+const allPieces=id=>document.querySelectorAll(`.ov .b[data-id="${id}"]`);
+function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));document.querySelectorAll('.ov .b').forEach(b=>b.classList.toggle('hl',k>=0&&b.dataset.ks.split(',').includes(String(k))));document.querySelectorAll('.focus').forEach((s,i)=>s.classList.toggle('on',i===k))}
+
+/* focus sections */
+function cover(id){const m=MORE[id];const g=m&&m.gal&&m.gal.length?m.gal[0]:'p00';return `media/${id}/${g}.jpg`}
+function chips(p){return p.plat.map(x=>`<i style="background:${PC[x]}" title="${x}"></i>`).join('')}
+function drawFocus(){
+ $('focuses').innerHTML=F.map((f,k)=>{
+  const lead=P.filter(p=>p.f[k]==='L').length,all=P.filter(p=>p.f[k]!=='-').length;
+  /* every teaching project (studios, courses, student workshops) with this focus, newest first, year on the left */
+  const st=P.filter(p=>TEACH.has(p.id)&&p.f[k]!=='-').sort((a,b)=>b.g-a.g);
+  /* cards: teaching only — up to four studios where this is the main focus, newest first */
+  const tk=P.filter(p=>TEACH.has(p.id)&&p.f[k]!=='-').sort((a,b)=>(a.f[k]==='L'?0:1)-(b.f[k]==='L'?0:1)||b.g-a.g).slice(0,4).map(p=>p.id);
+  const cards=tk.map(id=>{const p=BY[id];if(!p)return'';const m=MORE[id];
+   return `<a class="card" href="project.html?p=${id}"><span class="im"><span class="noimg">Photo to come</span><img src="${cover(id)}" alt="" loading="lazy" onerror="this.remove()"></span><span class="t">${esc(p.n)}</span><span class="m">${chips(p)}${esc(p.y)}${m&&m.fmt?' · '+esc(m.fmt.split(' · ')[0]):''}</span></a>`}).join('');
+  return `<section class="g focus" id="${f.k}" aria-labelledby="h-${f.k}">
+   <div class="fl"><span class="no">0${k+1}</span><h2 id="h-${f.k}"><span>${f.name}</span></h2><p class="def">${f.def}</p><ul>${f.methods.map(x=>`<li>${x}</li>`).join('')}</ul><div class="studio">${st.map(p=>`<a class="st" href="project.html?p=${p.id}"><span class="y">${esc(p.y)}</span><span class="u${p.f[k]==='L'?' ld':''}">${esc(p.n)}</span></a>`).join('')||'<p class="st">—</p>'}</div></div>
+   <p class="para">${f.para}</p>
+   <div class="cards">${cards}</div>
+  </section>`}).join('');
+}
+
+/* current research */
+const NOW=[
+ {y:'2026 – Jun 2027',n:'重见林明 Revisit Sungai Lembing',k:'Grassspace × Colllab · with 新新村',p:'Reconstructs the buried underground tin mine through collective memory: archival maps, oral histories in stages with surveyors, miners, maintenance crews and women workers, and layered maps, models and a 3D game as co-design tools. Phase 1 is a heritage exhibition in the library shophouse.',ln:[['Project page','project.html?p=sungai-lembing',0],['窿工撐架 Tunnel Timbering ↗','https://claude.ai/artifact/EHzq6PSUZDDX4t3G1YqsEi',1]]},
+ {y:'2022 – present',n:'Reel Life Archival',k:'Colllab · with UCSI students',p:'Creative archival research on Malaysia’s coastal trades. The Pangkor phase documented anchovy processing and boatbuilding and led to the Unreel Pangkor Living Museum; the work has since moved on to Kuala Sepetang.',ln:[['reellifearchival.com ↗','https://www.reellifearchival.com',1],['Unreel Pangkor','project.html?p=unreel',0]]},
+ {y:'2024 – 2026',n:'Re:imagining Charcoal → Kuala Sepetang',k:'Colllab × UEL Unit H · British Council',p:'UK–Malaysia research on charcoal production, mangrove ecology and material reuse, from fieldwork and engineering tests to bio-brick and bio-render samples, followed by the 2026 Kuala Sepetang International Conference on a living model for sustainable development.',ln:[['Project page','project.html?p=reimagining-charcoal',0]]},
+ {y:'Dec 2024 – Aug 2025',n:'SULAM in Malaysian higher education',k:'Research team member · TRGS-SF, Ministry of Higher Education',p:'National study on the implementation and future direction of Service Learning Malaysia – University for Society (SULAM), led by Dr Mohd Hafiz bin Abu Hassan, USIM.',ln:[]}
+];
+if($('now-cards'))$('now-cards').innerHTML=NOW.map(x=>`<article class="nw"><span class="k">${x.y}</span><h3>${esc(x.n)}</h3><p>${esc(x.k)}</p><p>${esc(x.p)}</p>${x.ln.map(([t,u,ext])=>`<a class="ln u" href="${u}"${ext?' target="_blank" rel="noopener noreferrer"':''}>${esc(t)}</a>`).join('')}</article>`).join('');
+
+/* UCSI Architecture: the teaching studios only, every band in UCSI red */
+drawChart($('chart'),P.filter(p=>PED(p)).map(p=>({...p})),PATHS,{key:'t',w:5,g:2});
+/* (the five focus sections are not repeated on this page) */
+/* three tracks of teaching, each with a short note on the teaching and its interest, then its studios as cards */
+{const TR=[
+ ['design','Design Studio','Semester-long design studios. Students read a place, or a text such as Italo Calvino, and turn it into space: a room, a body, a city, a living museum.',
+  ['living-museum-studio','a-room-to','body-architecture','invisible-city','project-cosimo','miniature-town']],
+ ['make','Material & Fabrication','Learning structure by making, by hand and by machine. From a single joint to a whole system in bamboo, timber, paper and fabric, modelled digitally, then cut and built at full size.',
+  ['unfolding-daylight','symphony-pavilion','barely-grounded','new-vernacular-ground','bamboo-joinery','paper-reciprocal','form-play','wooden-joinery']],
+ ['workshop','Workshop & Collaboration','Short, intensive workshops and live builds outside the studio, and projects run with Colllab and Grassspace, with communities, markets and partner schools.',
+  ['new-villages','creative-archival','hands-together','cycu-eco-materiality','lukis-siang-malam','temu-tamu-timun','latrine','urban-linear-park']]];
+ $('tracks').innerHTML=TR.map(([k,t,d,ids])=>{const ps=ids.map(id=>BY[id]).filter(p=>p&&PED(p)).sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n));
+  return `<section class="g studios" id="${k}" aria-labelledby="h-${k}"><div class="fl"><h2 id="h-${k}"><span>${t}</span></h2><p class="def">${ps.length} ${ps.length===1?'project':'projects'}</p></div>
+   <p class="tdesc">${d}</p>
+   <div class="cards">${ps.map(p=>{const m=MORE[p.id];return `<a class="card" href="project.html?p=${p.id}"><span class="im"><span class="noimg">Photo to come</span><img src="${cover(p.id)}" alt="" loading="lazy" onerror="this.remove()"></span><span class="t">${esc(p.n)}</span><span class="m">${esc(p.y)}${m&&m.fmt?' · '+esc(m.fmt.split(' · ')[0]):''}</span></a>`}).join('')}</div></section>`}).join('')}
+if($('toc'))$('toc').innerHTML=F.map((f,k)=>`<a href="#${f.k}"><b>${f.name}</b><span>0${k+1}</span></a>`).join('')+'<a href="#now"><b>Current research</b><span>→</span></a>';
+
+let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('toast');t.textContent=a.textContent+' is a page still to design.';t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1800)}));
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}
+
+{const pk=document.getElementById('peek'),pb=document.getElementById('pbar'),lab=pk.querySelector('span'),RMq=matchMedia('(prefers-reduced-motion: reduce)');let mode='';
+ const set=m=>{if(m===mode)return;mode=m;pb.classList.toggle('gone',m==='gone');pb.classList.toggle('open',m==='open');lab.textContent=m==='open'?'Conversations':'Scroll';pk.href=m==='open'?'conversations.html':'#'};
+ const upd=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-Math.max(300,innerHeight*.4);set(end?'open':'gone')};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ pk.addEventListener('click',e=>{if(mode==='open')return;e.preventDefault();scrollBy({top:innerHeight*.8,behavior:RMq.matches?'auto':'smooth'})})}
+{const al=()=>{document.querySelectorAll('.focus').forEach(f=>{const d=f.querySelector('.fl .def'),p=f.querySelector('.para');if(!d||!p)return;
+ if(!matchMedia('(min-width:1100px)').matches){p.style.removeProperty('--pt');return}
+ p.style.setProperty('--pt','0px');const dt=d.getBoundingClientRect().top,pt=p.getBoundingClientRect().top,
+ dl=parseFloat(getComputedStyle(d).lineHeight)||16,pl=parseFloat(getComputedStyle(p).lineHeight)||20,df=parseFloat(getComputedStyle(d).fontSize),pf=parseFloat(getComputedStyle(p).fontSize);
+ /* match the tops of the letters: allow for the different line heights and font sizes */
+ const off=(dt+(dl-df)/2)-(pt+(pl-pf)/2);p.style.setProperty('--pt',Math.max(0,Math.round(off))+'px')})};
+ al();addEventListener('resize',()=>requestAnimationFrame(al));if(document.fonts)document.fonts.ready.then(al)}
+</script>
+<script>
+/* chart alignment, as on the Archive page */
+{const c=document.getElementById('chart');
+ const align=()=>{if(!c)return;if(!matchMedia('(min-width:1100px)').matches){c.style.paddingRight='';return}
+  const ab=document.querySelector('nav.g a:last-child'),tc=document.querySelector('.tchart');
+  if(ab&&tc){const cr=c.getBoundingClientRect(),gap=24;c.style.paddingRight=Math.max(0,cr.right-(ab.getBoundingClientRect().left-gap))+'px';c.style.setProperty('--fnl',(cr.left-tc.getBoundingClientRect().left)+'px')}
+  if(c._lay)c._lay();
+  const lab=document.getElementById('sf-lab'),r0=c.querySelector('.frow');if(lab&&r0){const tcl=lab.parentNode;tcl.style.paddingTop='0px';tcl.style.paddingTop=Math.max(0,r0.getBoundingClientRect().top-tcl.getBoundingClientRect().top-lab.offsetHeight-8)+'px'}};
+ align();addEventListener('resize',()=>requestAnimationFrame(align));addEventListener('load',align);if(document.fonts)document.fonts.ready.then(()=>setTimeout(align,50));setTimeout(align,400)}
+</script>
+</body>
+</html>

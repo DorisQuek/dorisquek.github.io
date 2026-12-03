@@ -1,0 +1,1360 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doris Quek · Architect, educator and curator</title>
+<meta name="description" content="Doris Quek works with places in Malaysia that are still being lived and worked: markets, fishing islands, charcoal towns, New Villages and mining towns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same as every page — the front door of the site, on one page
+   IDEA who she is in one sentence; the five focuses as five tall picture columns, each opening on its strongest project;
+        then the whole Archive as a map that lights up the project you are looking at
+   GRID left quarter for labels; five equal columns (25 · 40 · 55 · 70 · 85 %) shared with the nav
+   MARKS one black dot per project and focus, as on every other page; yellow = the highlighter */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--rule:#e8e8e3;--hi:#f3ff00;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.u:hover,a.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* nav (shared); on the homepage the first item is the name, at the site's title size */
+nav.g{display:block;position:relative;height:44px;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translateY(-50%)}
+nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.who h1.nm1{margin:0 0 8px;font-size:19px;line-height:22px;font-weight:700}
+
+
+
+/* 1 · welcome: role and About on the left, one large sentence across the focus columns */
+.who{padding:14px 0 22px;align-items:end}
+.who .role{margin:0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.who .more{display:inline-block;margin-top:10px;font-size:11px}
+/* one line, typed like a conversation: a few lines from her bio type in, pause, erase, and the next one types */
+.stmt{grid-column:2/span 5;margin:0;font-size:clamp(16px,1.75vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;min-height:1.25em;text-align:right}
+.stmt .caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 2 · five focuses over one wide picture: the picture runs the full page width and moves from focus to focus,
+      Creative Archival first; the focus on show is highlighted above it, with a thin bar for its time on screen */
+/* the five study focuses run down the left of the picture; the one on show is highlighted */
+/* the picture runs from the top of the first focus name to the finishing line of the last one */
+.strip{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'h' 'tabs' 'stage' 'cap';align-items:stretch}
+.tabs{grid-area:tabs;padding-right:24px}.stage{grid-area:stage}.scap{grid-area:cap}
+
+.tabs{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+/* selected projects: three from each study focus, listed under its name */
+
+
+.fc{display:block;position:relative;padding:0 0 9px}
+.fc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.fc .ft{display:block}
+/* the three projects sit on one or two lines under the focus name */
+/* each selected project sits in its own rectangular frame; the one on show fills with yellow */
+.fc .pl{list-style:none;margin:5px 0 0;padding:0;font-size:10.5px;line-height:14px;display:flex;flex-wrap:wrap;gap:3px}
+.fc .pl li{padding:0}
+.fc .pl button{position:relative;isolation:isolate;padding:1px 5px;border:1px solid var(--ink);transition:transform .25s cubic-bezier(.3,.7,.3,1.4),color .2s}
+.fc .pl button::before{content:"";position:absolute;inset:0;background:var(--hi);z-index:-1;transform:scaleX(0);transform-origin:left center;transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.fc .pl button.on::before{transform:scaleX(1)}
+/* yellow = on show; hovering a frame turns it black and lifts it, because a click opens that project */
+.fc .pl li{position:relative}
+.fc .pl button:hover,.fc .pl button:focus-visible{color:#fff;transform:scale(1.12);z-index:2}
+.fc .pl button:hover::before,.fc .pl button:focus-visible::before{transform:scaleX(1);background:var(--ink);transition:none}
+.fc .pl button.on{font-weight:700}
+.fc b{position:relative;display:inline;font-size:13px;font-weight:700;padding:2px 4px;margin-left:-4px;line-height:20px;isolation:isolate}
+.fc b::before{content:"";position:absolute;inset:0;background:var(--hi);z-index:-1;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.fc span{display:block;font-size:10px;line-height:14px;color:var(--mute);margin-top:6px}
+.fc .ft:hover b::before,.fc.act b::before{transform:scaleX(1)}
+.fc .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule);overflow:hidden}
+.fc .bar::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left center}
+.fc.act .bar::after{animation:fill var(--T,4200ms) linear forwards}
+
+@keyframes fill{to{transform:scaleX(1)}}
+/* the focuses sit in one row above the picture and slide sideways: about two and a half show at once,
+   and the focus on show glides to the left edge, its projects framed under its name */
+.tabs{flex-direction:row!important;justify-content:flex-start!important;gap:0 32px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0!important;margin-bottom:18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .fc{flex:0 0 calc((100% - 64px) / 2.5);scroll-snap-align:start;padding-bottom:14px}
+.tabs::after{content:"";flex:0 0 calc(100% - (100% - 64px) / 2.5 - 32px)}
+.tabs .fc b{font-size:13px;line-height:19px;padding:2px 4px;margin-left:-4px}
+.tabs .fc .pl{font-size:11px;line-height:16px;gap:4px;margin-top:8px}
+.tabs .fc .pl button{padding:2px 6px}
+.tabs .fc .bar{height:2px}
+.tabs .fc:not(.act){opacity:.55;transition:opacity .4s}.tabs .fc:hover{opacity:1}
+@media (max-width:1099px){.tabs::after{display:none}}
+/* the picture at normal video proportions, 16:9, across the full page width */
+/* 16:9, but never taller than the first screen allows, so the project title below it is visible without scrolling */
+.stage{position:relative;display:block;aspect-ratio:16/9;max-height:max(300px,calc(100vh - 240px));width:100%;overflow:hidden;background:var(--rule)}
+.slide{position:absolute;inset:0;display:block;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto;z-index:1}
+.slide img,.slide video{display:block;width:100%;height:100%;object-fit:cover}
+.slide img{transform:scale(1.06);transition:transform 6s ease-out}
+.slide.on img{transform:scale(1)}
+/* a project whose photographs are not in yet: its name stands in for the picture */
+.slide.tx{background:var(--ink);color:#fff;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}
+.slide.tx .tn{font-size:clamp(28px,4vw,56px);line-height:1.05;font-weight:700;max-width:16ch}
+.slide.tx .tn span{display:block;font-weight:500;margin-top:8px}
+.slide.tx small{font-size:11px;color:#bdbdb6}
+/* caption aligned to the right edge of the picture: title and place, then Read more below */
+.scap{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;margin-top:10px;font-size:11px;line-height:16px}
+
+.scap b{font-weight:700;font-size:19px;line-height:22px}
+.scap .py{font-size:13px}
+.scap .go{font-size:13px;font-weight:500}
+.scap .py{color:var(--mute);margin-left:8px}
+.scap .r{display:flex;gap:18px;align-items:baseline;white-space:nowrap}
+.scap .ct{color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* 3 · Archive: the map of every project runs the full width, black bands as on the Archive page; the way in sits below it */
+.arc{border-top:1px solid var(--ink);margin-top:56px;padding:24px 0 0}
+.mapw{display:block;position:relative;padding-left:128px}
+.yrs,.frow{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+.frow{min-height:26px;align-items:stretch;border-bottom:1px solid var(--rule);position:relative}
+.frow .fn{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;white-space:nowrap;padding:1px 4px}
+.cell{display:flex;flex-wrap:nowrap;gap:2px;align-items:stretch;padding:3px 0 3px 4px;min-height:25px}
+/* each project is a short black band, with a small gap between projects */
+.cell i{display:block;flex:0 1 6px;width:6px;background:var(--ink);transform-origin:center bottom;transition:background .25s,box-shadow .25s,transform .25s}
+/* the picture you are on is marked in the map: its bands turn yellow in every focus it carries */
+.cell i.cur{background:var(--hi)}
+/* one yellow stroke joins its bands top to bottom, so the project reads as one line through the focuses */
+#mapcur{position:absolute;top:0;left:0;width:6px;height:0;background:var(--hi);pointer-events:none;opacity:0;transition:opacity .3s,left .35s cubic-bezier(.3,.7,.3,1),top .35s,height .35s}
+#mapcur.on{opacity:1}.mapw.pre #mapcur{opacity:0}
+/* hover a band: that project's bands take its platform colour, and its name appears under the years */
+/* every project keeps one slot in its year, the same in each focus row, so a project reads as one vertical line;
+   focuses next to each other join into one band through the row line, as on the Teaching chart */
+.cell i.e{visibility:hidden}
+.cell i.up{margin-top:-3px}.cell i.dn{margin-bottom:-4px}
+#maphv{position:absolute;top:0;left:0;width:6px;height:0;background:var(--pc,#121212);pointer-events:none;opacity:0;z-index:1}
+#maphv.on{opacity:1}#maphv.ind{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (max-width:1099px){#maphv{width:3px}}
+#map .cell i.hv{background:var(--pc)!important;transform:none}
+#map .cell i.hv.ind{background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mapw:has(i.hv) #mapcur{opacity:0}
+.mapw:has(i.hv) .cell i.cur:not(.hv){background:var(--ink)}.mapw:has(i.hv) .frow.cur .fn{background:none}
+#mlab{position:absolute;top:0;left:0;font-size:11px;line-height:15px;font-weight:500;white-space:nowrap;padding:2px 0 0 6px;border-left:1px solid var(--ink);pointer-events:none;opacity:0;transform:translateX(-.5px)}
+#mlab.on{opacity:1}#mlab small{display:block;font-size:10px;color:var(--mute);font-weight:400}
+@media (max-width:1099px){#mapcur{width:3px}}
+.frow.cur .fn{background:var(--hi)}
+.frow::before{content:"";position:absolute;inset:3px 0;background:var(--hi);mix-blend-mode:multiply;transform:scaleX(0);transform-origin:left center;opacity:0;pointer-events:none}
+.mapw.go .frow::before{animation:rowhl 1.6s cubic-bezier(.3,.7,.3,1) calc(var(--r) * 180ms) both}
+@keyframes rowhl{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.mapw.pre .cell i{opacity:0;transform:scaleY(0)}
+.mapw.go .cell i{animation:dotin .3s cubic-bezier(.2,.9,.3,1.3) calc(var(--r) * 180ms + var(--c) * 60ms) both}
+@keyframes dotin{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.yrs{font-size:10px;color:var(--mute);padding-top:6px}
+.yrs span{padding-left:4px;border-left:1px solid var(--rule)}
+/* the way in: one line of text, then the highlighted link */
+/* one line under the map: the way into the Archive from the '12 column, the other pages on the right */
+/* centred under the map: the way into the Archive, then the other pages on the line below */
+.arcfoot{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:32px;text-align:center}
+.arcfoot .opener{justify-content:center}
+.arcfoot .paths{justify-content:center}
+.opener{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:15px;line-height:22px}
+
+.opener .t b{font-weight:700;font-variant-numeric:tabular-nums}
+
+
+/* the highlighter keeps going: it strokes in left to right, holds, lifts off to the right, and strokes in again */
+
+@keyframes hlloop{0%{clip-path:inset(0 100% 0 0)}22%{clip-path:inset(0 0 0 0)}82%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+
+.paths i{font-style:normal;display:inline-block;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+/* the arrow points down into the Archive and keeps dropping; a click opens it */
+
+
+
+
+
+/* 4 · ways onward: same size of text as the Archive line, plain links that still read as a way to go */
+.paths{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;line-height:22px}
+.arc{padding-bottom:56px!important}
+.paths a{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.paths a:hover span,.paths a:focus-visible span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.paths a:hover i,.paths a:focus-visible i{transform:translateX(6px)}
+
+/* a cue at the bottom of the first screen: the Work Archive is below; it fades once you scroll */
+.peek{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:10px;padding:4px 8px;background:#fff;color:var(--ink);font-size:15px;line-height:22px;font-weight:700;white-space:nowrap;isolation:isolate;transition:opacity .4s,transform .4s}
+/* the highlighter keeps stroking across it, and the arrow drops down, so it reads as 'go down' */
+.peek::before{content:"";position:absolute;inset:0;background:var(--hi);z-index:-1;animation:hlloop 2.4s cubic-bezier(.6,0,.3,1) infinite both}
+.peek:hover::before{animation:none;background:var(--ink)}
+.peek i{font-style:normal;display:inline-block;font-size:18px;animation:bob 1.2s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes bob{0%{transform:translateY(-5px);opacity:0}30%{opacity:1}70%{transform:translateY(5px);opacity:1}100%{transform:translateY(9px);opacity:0}}
+.peek:hover{color:var(--hi)}
+
+@media (prefers-reduced-motion:reduce){.peek i,.peek::before{animation:none}}
+.peek.gone{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+/* below the Archive section the Archive page itself follows on: scroll into it, and once its top reaches
+   the top of the screen the real Archive page opens in its place */
+footer.g{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}
+ nav.g a{position:static;transform:none}nav.g a:nth-child(1){flex-basis:100%}
+ 
+ .who{padding:8px 0 28px}.stmt{margin:16px 0 0;white-space:normal;min-height:2.5em;font-size:19px}
+ .strip{display:block}.tabs{padding-right:0;display:grid;grid-template-columns:repeat(5,46vw);column-gap:16px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+ .fc{min-height:0}
+
+ .scap b{display:block;margin:6px 0 0}.scap .py{margin-left:0}
+ .arc{margin-top:40px}
+ .mapw{margin:14px 0 0;padding-left:108px}
+ .frow .fn{right:calc(100% + 8px)}
+ .cell{padding-left:1px;gap:1px}.cell i{flex-basis:3px;width:3px}
+ .yrs span{font-size:8px;padding-left:1px}.yrs span:nth-child(even){visibility:hidden}
+ .arcfoot{display:block;text-align:left}.arcfoot .opener{justify-content:flex-start}.paths{flex-direction:column;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){.mapw.go .frow::before,.mapw.go .cell i,.strip.go .fc b::before{animation:none}.mapw.pre .cell i{opacity:1;transform:none}}
+/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1,.who h1.nm1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+h1 span,h1 .zh{font-weight:500}
+@media (max-width:1099px){h1,.who h1.nm1{font-size:28px;line-height:31px}}
+/* desktop: three focuses on screen at a time; the row slides so the focus on show sits at the left edge */
+@media (min-width:1100px){.tabs{gap:0 24px!important}
+ .tabs .fc{flex:0 0 calc((100% - 48px) / 3)!important}.tabs::after{flex:0 0 calc(100% - (100% - 48px) / 3 - 24px)!important}}
+/* the name sits exactly where every page title sits (Archive, Teaching …) */
+.who{padding-top:32px!important}
+/* old film stock on the homepage pictures and videos: warm black and white with lifted blacks, a soft lens and a
+   dark vignette; the grain is fine and drifts gently rather than jumping, so movement in the video stays smooth */
+.slide img{filter:grayscale(1) contrast(1.13)}.slide video{filter:grayscale(1) contrast(1.13)}.slide video[data-graded]{filter:none} /* the video file itself is graded: black and white with levels (black 6 %, white 94 %) */
+.slide:not(.tx)::after{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-.6'/><feFuncG type='linear' slope='2.2' intercept='-.6'/><feFuncB type='linear' slope='2.2' intercept='-.6'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ animation:grain 2.4s linear infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1.2%,.8%)}50%{transform:translate(.9%,-1%)}75%{transform:translate(-.6%,-.9%)}100%{transform:translate(0,0)}}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.16) 100%)}
+.stage:has(.slide.tx.on)::after{opacity:0}
+@media (prefers-reduced-motion:reduce){.slide:not(.tx)::after{animation:none}}
+/* videos carry their grain inside the file, so nothing is blended over them while they play (smooth playback) */
+.slide:has(video)::after{display:none}
+/* the picture is a true 16 : 9 frame on every screen, so videos show uncropped */
+@media (min-width:1100px){.stage{aspect-ratio:16/9!important;max-height:none!important}}
+/* the question is typed onto the picture, bottom left, in white over a soft dark fade so it stays readable on
+   bright or busy footage */
+.stage .stmt{position:absolute;left:clamp(16px,2.6vw,36px);right:clamp(16px,2.6vw,36px);bottom:clamp(16px,2.6vw,34px);z-index:4;margin:0;
+ font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:500;font-size:clamp(15px,1.5vw,22px);line-height:1.45;color:#fff;text-align:left;
+ white-space:normal;max-width:34em;min-height:0;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.35);pointer-events:none}
+.stage .stmt .caret{background:#fff}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.5))}
+.stage .slide.tx small{display:none}
+@media (max-width:1099px){.stage .stmt{font-size:13px}}
+/* the study focuses sit on the picture itself, along the top, all five at once (no sliding): white type over a
+   soft dark fade; the focus and project on show are yellow, the others dimmed until their turn or a hover */
+.stage .tabs{position:absolute!important;top:0;left:0;right:0;z-index:5;display:flex!important;gap:0 clamp(12px,1.6vw,24px)!important;
+ overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:clamp(14px,1.8vw,26px) clamp(16px,2.6vw,36px) 40px!important;
+ background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0));color:#fff}
+.stage .tabs::after{display:none!important}
+.stage .tabs .fc{flex:1 1 0!important;min-width:0;padding-bottom:10px}
+.stage .tabs .fc b{color:#fff}.stage .tabs .fc.act b,.stage .tabs .fc .ft:hover b{color:var(--ink)}
+.stage .tabs .fc.act .ft::before{color:#fff}
+.stage .tabs .fc .pl button{border-color:rgba(255,255,255,.85);color:#fff;font-size:10.5px}
+.stage .tabs .fc .pl button.on{color:var(--ink)}
+.stage .tabs .fc .pl button:hover,.stage .tabs .fc .pl button:focus-visible{color:var(--ink)}
+.stage .tabs .fc .pl button:hover::before,.stage .tabs .fc .pl button:focus-visible::before{background:#fff}
+.stage .tabs .fc .bar{background:rgba(255,255,255,.28)}.stage .tabs .fc .bar::after{background:#fff}
+.stage .tabs .fc:not(.act){opacity:.6}
+.stage .slide.tx{justify-content:center}
+.stage .tabs .pch>span[style*="#121212"]{background:#fff!important}
+/* only the focus names on the picture; the project on show is named in the caption below */
+.stage .tabs .fc .pl{display:none!important}
+.stage .tabs{padding-bottom:30px!important;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.stage .tabs .fc{padding-bottom:8px}
+@media (max-width:1099px){
+ .stage .tabs{overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none;padding:12px 16px 26px!important;gap:0 14px!important}
+ .stage .tabs .fc{flex:0 0 62%!important;scroll-snap-align:start}
+ .stage .tabs .fc b{font-size:10.5px}.stage .tabs .fc .pl{font-size:9.5px}.stage .tabs .fc .pl li:nth-child(n+2){display:none}}
+/* the name sits just above the picture, the role beside it on the same line, so the picture follows at once */
+.mast2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:26px 0 14px}
+.mast2 h1.nm1{margin:0;font-family:Fraunces,"Noto Serif TC",Georgia,serif!important;font-weight:600;font-size:32px!important;line-height:35px!important}
+.mast2 .role{margin:0;font-size:11px;line-height:15px;font-style:italic;color:var(--mute)}
+.stage .tabs{padding-top:clamp(14px,1.8vw,26px)!important}
+@media (max-width:1099px){.mast2{padding:18px 0 12px}.mast2 h1.nm1{font-size:28px!important;line-height:31px!important}.stage .tabs{padding-top:12px!important}}
+/* MAGAZINE SPREAD (homepage): the five focuses in one row above; under them the focus's three projects together
+   in a grid (one large, two small, mirrored every other focus) with white gutters, like a picture page in a
+   magazine; small pictures stay sharp even from modest footage. The question and the caption sit below. */
+.strip{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:'tabs tabs' 'stage stage' 'q cap'!important;column-gap:40px}
+.tabs{grid-area:tabs;overflow:visible!important;scroll-snap-type:none!important;gap:0 24px!important;margin:4px 0 14px!important;padding:0!important}
+.tabs::after{display:none!important}
+.tabs .fc{flex:1 1 0!important;min-width:0;padding-bottom:10px}
+.tabs .fc .pl{display:none!important}
+.stage{background:#fff!important;aspect-ratio:2/1!important;max-height:none!important;overflow:hidden}
+.stage::before,.stage::after{display:none!important}
+.slide::after{display:none!important}
+.grid{position:absolute;inset:0;display:grid;gap:12px;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.grid .t0{grid-row:1/3;grid-column:1}.grid .t1{grid-column:2;grid-row:1}.grid .t2{grid-column:2;grid-row:2}
+
+.tile{position:relative;display:block;overflow:hidden;background:var(--rule)}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none!important}
+.tile:not(.vd):not(.tx)::after{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:inherit}
+.tile.tx{background:var(--ink);color:#fff;display:flex;align-items:center;padding:clamp(16px,2vw,32px)}
+.tile.tx .tn{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-weight:600;font-size:clamp(20px,2.4vw,40px);line-height:1.08}
+.tile.tx .tn span{display:block;font-weight:500;margin-top:6px}
+.tile .tno{position:absolute;left:0;bottom:0;z-index:2;font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace;letter-spacing:.04em;padding:3px 7px;background:#fff;color:var(--ink);text-transform:uppercase}
+.tile .tno em{font-style:normal;display:none;margin-left:8px}
+.tile.on .tno{background:var(--hi)}.tile.on .tno em{display:inline}
+.tile:not(.on){filter:saturate(.9)}.tile:not(.on) img,.tile:not(.on) video{opacity:.78;transition:opacity .4s}.tile.on img,.tile.on video{opacity:1}
+.tile:hover .tno em{display:inline}
+/* question and caption under the spread */
+.stmt.q{grid-area:q;margin:12px 0 0;font:400 14px/1.5 "IBM Plex Mono","Noto Sans TC",monospace;color:var(--ink);text-align:left;white-space:normal;min-height:1.5em;max-width:44em}
+.stmt.q .caret{background:var(--ink)}
+.scap{grid-area:cap}
+@media (max-width:1099px){
+ .strip{display:block!important}
+ .tabs{display:flex!important;overflow-x:auto!important;scrollbar-width:none;gap:0 14px!important}
+ .tabs .fc{flex:0 0 46%!important}
+ .stage{aspect-ratio:auto!important;height:auto}
+ .slide{position:relative;display:none}.slide.on{display:block}
+ .grid{position:relative;inset:auto;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto;gap:8px}
+ .grid .t0{grid-column:1/3!important;grid-row:1;aspect-ratio:16/9}.grid .t1,.grid .t2{grid-row:2;aspect-ratio:4/3}.grid .t1{grid-column:1!important}.grid .t2{grid-column:2!important}
+ .stmt.q{margin:10px 0 6px}}
+/* SPREAD (homepage): pictures scattered at different sizes over faint isometric linework, each labelled with a
+   leader line, running heads in the margins and one photo printed in its platform colour (screen duotone) */
+@media (min-width:1100px){
+ .stage{aspect-ratio:2.05/1!important;background:#fff!important;overflow:visible!important}
+ .slide .tile{position:absolute;margin:0}
+ 
+ 
+ 
+ .lab{position:absolute;z-index:3;font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.03em;padding:1px 4px;margin-left:calc(1.2% + 30px);transform:translateY(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s}
+ .lab b{font-weight:500;color:var(--mute);margin-right:4px}.lab small{color:var(--mute);margin-left:4px;font-size:9.5px}
+ .lab.on{background:var(--hi)}.lab.on b,.lab.on small{color:var(--ink)}
+ .rh{position:absolute;z-index:3;font:400 9.5px/12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+ 
+ 
+}
+.tile .tno{display:none!important}
+.tile:not(.vd):not(.tx)::after{display:none}
+.tile.tint img{filter:grayscale(1) contrast(1.1)!important}
+/* duotone matched to the reference print: darks (people, shadows) deep navy #10265a, mid-tones sage #90b0a1,
+   lights (structure, walls) pale green #e2eecc. Photos use an exact colour map (SVG filter #duo); videos use two flat
+   blend layers tuned to the same colours, so they keep playing smoothly */
+.tile.tint.duo-C img{filter:url(#duo-C)!important}.tile.tint.duo-U img{filter:url(#duo-U)!important}.tile.tint.duo-G img{filter:url(#duo-G)!important}.tile.tint.duo-I img{filter:url(#duo-I)!important}
+/* each platform prints in its own pair of inks: Colllab navy on pale green, UCSI oxblood on cream, Grassspace forest green on pale cream, Doris Quek black on paper */
+.tile.tint.vd video{filter:grayscale(1) contrast(1.18) brightness(1.1)!important}
+.tile.tint.vd::after{content:"";display:block!important;position:absolute;inset:0;z-index:1;background:#e2eecc;mix-blend-mode:multiply;pointer-events:none}
+.tile.tint.vd::before{content:"";position:absolute;inset:0;z-index:2;background:#10265a;mix-blend-mode:screen;pointer-events:none}
+.tile.tint:not(.vd)::after,.tile.tint:not(.vd)::before{display:none!important}
+.tile.tint video{filter:grayscale(1) contrast(1.1)}
+.tile img,.tile video{opacity:1!important}
+.tile{outline:0 solid var(--hi);transition:outline-width .2s}
+@media (max-width:1099px){
+ .slide .tile{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
+ .rh{display:none}
+ .slide{position:relative}.slide.on{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .slide .t0{grid-column:1/3;aspect-ratio:16/9}.slide .t1,.slide .t2{aspect-ratio:4/3}
+ .lab{grid-row:auto;font:500 10px/14px "IBM Plex Mono",monospace;text-transform:uppercase;position:static!important;max-width:none!important}
+ .lab.on{background:var(--hi)}.lab small{color:var(--mute)}
+ .slide .lab{display:none}.slide .lab.on{display:block;grid-column:1/3}}
+/* frames bigger and laid out at random on the grid; each frame carries its number, title and year inside it */
+@media (min-width:1100px){.stage{aspect-ratio:2/1!important;margin:0 -6px}}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 12px 10px;font:500 10.5px/14px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.tile .cap b{font-weight:500;opacity:.75;margin-right:4px}.tile .cap small{font-size:9.5px;opacity:.75;margin-left:4px}
+.tile.on .cap{background:none;padding:0;left:12px;right:auto;bottom:10px;max-width:calc(100% - 24px)}
+.tile.on .cap{color:var(--ink);background:var(--hi);padding:2px 6px}.tile.on .cap b,.tile.on .cap small{opacity:1}
+.tile.tx .cap{background:none}
+@media (max-width:1099px){.slide .tile .cap{font-size:9.5px}}
+/* SCROLLING SPREADS: no slideshow; the five spreads follow one another down the page */
+.strip{display:block!important}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;padding-top:10px!important;margin-bottom:0!important}
+.tabs .fc .bar{display:none}
+.stage{aspect-ratio:auto!important;height:auto!important;overflow:visible!important;margin:0!important}
+.slide{position:relative!important;inset:auto!important;opacity:1!important;display:block!important;pointer-events:auto!important;margin:0 -6px 56px;scroll-margin-top:70px}
+.slide .sh{margin:28px 6px 10px;display:flex;align-items:baseline;gap:12px;font:500 12px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em}
+.slide .sh b{font-weight:400;color:var(--mute)}.slide .sh span{font:italic 11px/15px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
+.slide .sp{position:relative;aspect-ratio:2/1}
+#stmt,.scap{display:none!important}
+.tile .cap{background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.5))}
+.tile:hover .cap{color:var(--ink);background:var(--hi);padding:2px 6px;left:12px;right:auto;bottom:10px;max-width:calc(100% - 24px)}
+@media (max-width:1099px){.slide .sp{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .slide .sp .tile{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
+ .slide .sp .t0{grid-column:1/3;aspect-ratio:16/9}.slide .sp .t1,.slide .sp .t2{aspect-ratio:4/3}.slide{margin:0 0 36px}}
+/* platform colours on the homepage, as on the Archive: small chips before each project, tags in the caption */
+.fc .pl button .pch{display:inline;margin-right:5px;white-space:nowrap}.fc .pl button .pch>span{display:inline-block;width:9px;height:6px;margin-right:2px;vertical-align:1px}
+.ptags{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ARCHIVE DRAWER (homepage): the name is a Fraunces page title as on every page; the question is typed in a
+   typewriter face, like a label on a file card; section labels in the same mono; small captions stay in Inter */
+.who .stmt{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-weight:400;font-size:clamp(14px,1.15vw,17px);line-height:1.5;letter-spacing:0;white-space:normal;text-align:right;min-height:1.5em}
+.tabs .fc b,.opener,.paths,.peek{font-family:"IBM Plex Mono","Noto Sans TC",monospace}
+
+.tabs .fc b{font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:12px}
+.tabs .fc.act .ft::before{content:"→";margin-right:6px;font-family:"IBM Plex Mono",monospace;font-weight:500}
+/* caption under the picture: project name and place in the typewriter face, like a label on a file card */
+.scap #s-n,.scap #s-y{font-family:"IBM Plex Mono","Noto Sans TC",monospace}
+.scap #s-n{font-weight:500;font-size:15px;line-height:22px;text-transform:uppercase;letter-spacing:.02em}.scap #s-y{font-size:12px}
+.opener,.paths{font-size:13px}.peek{font-size:13px;font-weight:500}
+@media (max-width:1099px){.who .stmt{font-size:14px;text-align:left;min-height:3em}}
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+
+/* ONE LONG SPREAD: the 15 pictures run on without gaps, one spread after another; the study focuses run down the
+   far left as a black bar, one segment per spread, the focus in view highlighted */
+.slide{margin:0!important}.slide .sh{display:none!important}
+.slide .sp .tile{border:0!important;outline:0!important}
+@media (min-width:1100px){
+ .strip{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;grid-template-areas:none!important;column-gap:0!important;align-items:stretch}
+ .strip>.tabs{grid-column:1;grid-row:1;position:relative!important;top:auto;display:grid!important;grid-auto-rows:1fr;align-self:stretch;
+  background:none!important;padding:0!important;margin:0!important;gap:0!important;overflow:visible!important}
+ .strip>.stage{grid-column:2;grid-row:1;margin:0!important}
+ /* the focuses as a thin line down the left edge, the name written vertically beside it */
+ .tabs .fc{display:block;position:relative;padding:0!important;opacity:1!important;border-left:1px solid var(--ink);margin-bottom:6px}
+ .tabs .fc:last-child{margin-bottom:0}
+ .tabs .fc .ft{position:sticky;top:12px;display:block;padding:0 0 0 8px;writing-mode:vertical-rl;transform:rotate(180deg);height:auto}
+ .tabs .fc .ft::before{display:none!important}
+ .tabs .fc b{color:var(--mute);font-size:11px;line-height:16px;background:none!important;padding:3px 1px;white-space:nowrap;transition:color .3s,background .3s}
+ .tabs .fc:hover b{color:var(--ink)}
+ .tabs .fc.act{border-left:3px solid var(--ink)}
+ .tabs .fc.act .ft{padding-left:6px}
+ .tabs .fc.act b{color:var(--ink);background:var(--hi)!important}}
+@media (max-width:1099px){.slide .sp{gap:0!important}.slide{margin:0!important}}
+@media (min-width:1100px){.slide .sp{aspect-ratio:8/3!important}}
+/* the focus names as file-divider tabs: each hangs off the line at the bottom of its spread, a small card with slanted
+   ends, the name reading up it in the typewriter face; the focus in view is the yellow tab */
+@media (min-width:1100px){
+ .tabs .fc{position:relative}
+ .tabs .fc .ft{position:absolute!important;top:auto!important;bottom:0;left:0;padding:14px 5px!important;transform:rotate(180deg)!important;
+  background:#fff;border:1px solid var(--ink);border-right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  border-radius:4px 0 0 4px;box-shadow:none}
+ .tabs .fc .ft{clip-path:polygon(0 6px,100% 0,100% 100%,0 calc(100% - 6px))}
+ .tabs .fc b{color:var(--ink)!important;background:none!important;padding:0!important;font-size:10.5px!important;letter-spacing:.06em}
+ .tabs .fc.act .ft{background:var(--hi)}
+ .tabs .fc:not(.act):hover .ft{background:#f4f3ef}
+ /* not a tab after all: a strip of typewriter ribbon. Each focus name is typed on a flat ink band laid along the line;
+    the focus in view is struck through with yellow highlighter, slightly uneven at the ends like a real marker */
+ .tabs .fc .ft{border:0!important;border-radius:0!important;background:var(--ink)!important;padding:10px 4px!important;
+  clip-path:none!important}
+ .tabs .fc b{color:#fff!important;font-weight:500!important}
+ .tabs .fc.act .ft{background:var(--hi)!important;clip-path:polygon(8% 0,100% 2px,92% 100%,0 calc(100% - 3px))!important}
+ .tabs .fc.act b{color:var(--ink)!important}
+ .tabs .fc:not(.act):hover .ft{background:#3a3a38!important}
+ /* as on the Archive: the focus name typed upward in ink, with the small yellow box at its foot; the focus in view
+    gets the yellow highlighter behind its name and the black triangle in its box */
+ .tabs .fc .ft,.tabs .fc.act .ft,.tabs .fc:not(.act):hover .ft{background:none!important;clip-path:none!important;padding:0!important;bottom:22px!important;left:6px!important}
+ .tabs .fc b{color:var(--ink)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.03em!important;padding:4px 2px!important;line-height:15px}
+ .tabs .fc.act b,.tabs .fc:hover b{background:var(--hi)!important;color:var(--ink)!important}
+ .tabs .fc::after{content:"";position:absolute;left:8px;bottom:4px;width:12px;height:12px;background:var(--hi)}
+ .tabs .fc.act::before{content:"";position:absolute;left:12px;bottom:6.5px;z-index:1;border-left:6px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+ /* moved to the top left of each spread: [down arrow] / yellow box with triangle / the name reading upward */
+ .tabs .fc{cursor:pointer}
+ .tabs .fc .ft,.tabs .fc.act .ft,.tabs .fc:not(.act):hover .ft{bottom:auto!important;top:46px!important;transform:none!important;writing-mode:vertical-rl}
+ .tabs .fc .ft b{display:inline-block;transform:rotate(180deg)}
+ .tabs .fc::after{bottom:auto;top:28px}
+ .tabs .fc.act::before{bottom:auto;top:30.5px}
+ .tabs .fc:first-child .ft{top:22px!important}.tabs .fc:first-child::after{top:4px}.tabs .fc:first-child.act::before{top:6.5px}
+ .tabs .fc .nx{position:absolute;top:2px;left:7px;font:500 14px/18px "IBM Plex Mono",monospace;color:var(--ink);animation:nxb 1.6s ease-in-out infinite}
+ .tabs .fc:hover .nx{color:var(--ink);background:var(--hi)}
+ @keyframes nxb{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+ @media (prefers-reduced-motion:reduce){.tabs .fc .nx{animation:none}}}
+/* COLOUR, recalibrated: one print for every picture instead of four platform duotones (navy, oxblood, green, grey)
+   side by side. All photos and videos share the same warm black and white, like one film stock on paper, so the
+   spread reads as a single run; ink black and the yellow highlighter are the only colours around them, and the
+   platform colours stay in their small chips. Hover a picture to see it in its own colour. */
+#stage .tile img,#stage .tile video{filter:contrast(var(--nc,1)) brightness(var(--nb,1)) grayscale(1) sepia(.14) contrast(1.06)!important;transition:filter .45s ease}
+#stage .tile.tint::before,#stage .tile.tint::after{display:none!important}
+#stage .tile:hover img,#stage .tile:hover video{filter:none!important}
+/* the Sungai Lembing clip was exported with a green duotone baked in and no colour original exists on the site:
+   on hover its green cast is balanced out to neutral, until a colour clip replaces it */
+
+/* on hover nothing sits over the picture: the dark shade behind the title lifts too, so the video shows as it is */
+.tile .tl2::before{transition:opacity .45s}.tile:hover .tl2::before{opacity:0}
+#stage .tile{background:#e9e6de}#stage .tile.tx{background:var(--ink)}
+.tile .tl2::before{background:linear-gradient(to bottom,rgba(18,18,18,0),rgba(18,18,18,.45) 45%,rgba(18,18,18,.78))}
+.tile .tl2 .ct{text-shadow:0 1px 6px rgba(0,0,0,.35)}
+/* the short description sits at the top end of the line, the title at its foot: the line is a spine joining the two,
+   with the picture open between them. Small, set in a narrow column like a caption on a contact sheet; on the small
+   pictures it appears only on hover, so they stay clean */
+.tile .tl2 em{position:absolute;top:18px;left:32px;max-width:min(62%,19em);margin:0!important;font:400 11px/1.5 Inter,"Noto Sans TC",sans-serif!important;font-style:normal;letter-spacing:.01em;opacity:.95;
+ padding:6px 8px;background:rgba(18,18,18,.55);text-shadow:none;transition:opacity .3s}
+.tile.R .tl2 em{left:auto;right:32px;text-align:right}
+/* the description stays put: always shown, no change on hover */
+/* only the vertical line, no underline: it runs the full height of the picture along the edge that faces the vertical
+   gap between the large and small pictures, so a picture on the left carries its line on the right and one on the
+   right carries it on the left; the text sits beside it */
+.tile .tl2 .ct{border-bottom:0!important;padding-bottom:0!important}
+.tile .tl2 .ln{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:2px!important}
+.tile.R .tl2 .ln{left:auto!important;right:0!important}
+.tile .tl2 .ln{background:transparent!important} /* the line shows only on hover, in the platform colour */
+/* titles in capitals, a size smaller */
+.tile .tl2 b{text-transform:uppercase;font-size:clamp(14px,1.35vw,20px)!important;letter-spacing:.02em!important;line-height:1.2!important}
+.tile.sm .tl2 b{font-size:clamp(12px,1vw,15px)!important}
+/* one title size on every picture, large or small: the small pictures' size */
+#stage .tile .tl2 b,#stage .tile.sm .tl2 b{font-size:clamp(12px,1vw,15px)!important;line-height:1.25!important;letter-spacing:.02em!important}
+/* the description back just below the title, plain text, always shown */
+.tile .tl2 .ct em,.tile.R .tl2 .ct em,.tile:hover .tl2 .ct em{position:static!important;display:block!important;max-width:24em;margin-top:6px!important;padding:0!important;background:none!important;
+ font:400 11px/1.45 Inter,"Noto Sans TC",sans-serif!important;color:#fff!important;opacity:.92!important}
+.tile.R .tl2 .ct em{margin-left:auto!important}
+.tile:hover .tl2 .ln{width:4px!important;background:var(--hi)!important}
+.tile .tl2 .ct{left:22px!important;right:auto!important}.tile.R .tl2 .ct{left:auto!important;right:22px!important}
+.tile .tl2 em{left:22px!important;right:auto!important}.tile.R .tl2 em{left:auto!important;right:22px!important}
+.tile .tl2 em,.tile:hover .tl2 em{opacity:.95!important;background:rgba(18,18,18,.55)!important;color:#fff!important;transition:none!important}
+@media (max-width:1099px){.tile .tl2 em{display:none!important}}
+@media (prefers-reduced-motion:reduce){#stage .tile img,#stage .tile video{transition:none}}
+/* picture titles in the typewriter face (as the labels and focus names); the Chinese name beside it in Inter / Noto Sans TC */
+.tile .tl2 b{font-family:"IBM Plex Mono",monospace!important;font-weight:500!important;font-size:clamp(17px,1.7vw,26px)!important;line-height:1.15!important;letter-spacing:-.02em!important}
+.tile.sm .tl2 b{font-size:clamp(14px,1.2vw,18px)!important}
+.tile .tl2 b span{font-family:Inter,"Noto Sans TC",sans-serif!important;font-weight:500!important;letter-spacing:0!important}
+
+/* each picture's title hangs off a vertical line: the line runs down one edge of the picture and the title, larger,
+   with a one-line intro, comes out from its foot, to the right (line on the left) or to the left (line on the right) */
+.tile .cap{display:none!important}
+.tile .tl2{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff}
+.tile .tl2::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55))}
+.tile .tl2 .ln{position:absolute;top:18px;bottom:18px;left:18px;width:1px;background:#fff}
+.tile .tl2 .ct{position:absolute;bottom:18px;left:18px;max-width:min(78%,30em);padding-left:14px;border-bottom:1px solid #fff;padding-bottom:8px}
+.tile.R .tl2 .ln{left:auto;right:18px}
+.tile.R .tl2 .ct{left:auto;right:18px;padding-left:0;padding-right:14px;text-align:right}
+.tile .tl2 small{display:block;font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.tile .tl2 b{display:block;font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-weight:600;font-size:clamp(20px,2.2vw,32px);line-height:1.08;letter-spacing:-.01em}
+.tile .tl2 b span{font-weight:500;white-space:nowrap}
+.tile .tl2 em{display:block;font:400 12px/1.45 Inter,"Noto Sans TC",sans-serif;font-style:normal;margin-top:6px;opacity:.92}
+.tile.sm .tl2 b{font-size:clamp(17px,1.5vw,22px)}.tile.sm .tl2 em{font-size:11px}
+.tile:hover .tl2 .ln,.tile:hover .tl2 .ct{border-color:var(--hi)}.tile:hover .tl2 .ln{background:var(--hi);width:3px}
+.tile:hover .tl2 b{color:var(--hi)}
+.tile.tx .tl2::before{display:none}.tile.tx .tn{display:none}
+@media (max-width:1099px){.tile .tl2 .ln{top:10px;bottom:10px;left:10px}.tile.R .tl2 .ln{right:10px}.tile .tl2 .ct{bottom:10px;left:10px;max-width:88%}.tile.R .tl2 .ct{right:10px}.tile .tl2 em{display:none}}
+
+/* FOCUS HEADERS, horizontal: the left column goes; each spread opens with a white band carrying its focus name, typed
+   like the Archive labels (yellow box with the triangle, name on the yellow highlighter), with a down arrow before
+   every focus after the first */
+@media (min-width:1100px){.strip{grid-template-columns:minmax(0,1fr)!important}.strip>.tabs{display:none!important}.strip>.stage{grid-column:1!important}}
+@media (max-width:1099px){.strip>.tabs{display:none!important}}
+.slide .sh{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:14px 2px 12px;background:#fff;cursor:pointer;
+ font:500 11px/15px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+.slide:first-child .sh{padding-top:4px}
+.slide .sh .bx{position:relative;display:inline-block;width:12px;height:12px;background:var(--hi);flex:none}
+.slide .sh .bx::after{content:"";position:absolute;left:4px;top:2.5px;border-left:6px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.slide .sh b{font-weight:500;color:var(--ink);background:var(--hi);padding:2px 4px}
+.slide .sh .nx{font-style:normal;font-size:14px;animation:nxb 1.6s ease-in-out infinite}
+@keyframes nxb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.slide .sh:hover b{background:var(--ink);color:var(--hi)}
+@media (prefers-reduced-motion:reduce){.slide .sh .nx{animation:none}}
+
+/* only the large picture of each spread carries the description; the small ones show year, place and title only */
+#stage .tile.t1 .tl2 em,#stage .tile.t2 .tl2 em{display:none!important}
+/* the focus label cuts into the spread: a white notch at the top-left corner of its first picture, so the pictures run on
+   without a band between focuses */
+#stage .slide{position:relative!important}
+/* DRAG FOR MORE: the spread slides left to reveal the rest of the focus's projects */
+@media (min-width:1100px){
+ #stage .slide{overflow-x:clip;touch-action:pan-y}
+ #stage .slide>.sp,#stage .slide>.sh,#stage .slide>.mx{will-change:transform}
+ #stage .slide>.sp.sp2{position:absolute!important;top:0;left:0;width:100%;height:100%;margin:0!important}
+ /* the row's pages: each the size of a spread, pictures placed like the spread's own */
+ #stage .slide .mx{gap:0!important;left:100%!important}
+ #stage .slide .mx .mxp{position:relative;flex:0 0 auto;width:var(--sw,100vw);height:100%}
+ #stage .slide .mx .mxt{position:absolute}
+ /* a project without a photograph: a black frame carrying its name in white */
+ #stage .slide .mx .mxt.nop{background:var(--ink)!important}#stage .slide .mx .mxt.nop .tl2::before{display:none}
+ #stage .slide,#stage .slide .sh{cursor:grab!important}#stage .slide.drag,#stage .slide.drag .sh{cursor:grabbing!important}
+ /* more room between the focuses */
+ #stage .slide+.slide{margin-top:56px!important}
+ #stage .slide.drag{cursor:grabbing;user-select:none}#stage .slide.drag a{pointer-events:none}
+ #stage .slide .mx{position:absolute;top:0;bottom:0;left:calc(100% + 12px);display:flex;gap:12px}
+ #stage .mxc{flex:0 0 auto;width:clamp(170px,14vw,230px);display:flex;flex-direction:column}
+ #stage .mxc .mi{flex:1;min-height:0;position:relative;overflow:hidden;background:#e9e6de}
+ #stage .mxc .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.08) brightness(1.02);transition:filter .45s}
+ #stage .mxc:hover .mi img{filter:none}
+ #stage .mxc .mi.no::after{content:"Photo to come";position:absolute;left:10px;bottom:8px;font:400 10px/14px Inter,sans-serif;color:var(--mute)}
+ #stage .mxc .mt{padding:8px 0 0;font:500 11px/14px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.02em}
+ #stage .mxc small{display:block;font-size:10px;color:var(--mute);letter-spacing:.06em;margin-bottom:2px}
+ #stage .mxc b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stage .mxc:hover b{text-decoration:underline;text-underline-offset:3px}
+ /* the MORE tab: a white notch on the right edge, the arrow nudging left */
+ /* the arrow tab: a white notch on the right edge with a left-pointing triangle flashing black and yellow, nudging
+    left; no words */
+ #stage .slide .mxq{position:absolute;right:0;top:50%;z-index:7;transform:translateY(-50%);width:22px;height:46px;padding:0;background:#fff;border:0;cursor:pointer}
+ #stage .slide .mxq i{position:absolute;left:6px;top:50%;margin-top:-7px;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:10px solid var(--ink);
+  animation:mxn 1.3s ease-in-out infinite,mxc 1.2s steps(1) infinite}
+ #stage .slide .mxq:hover i{border-right-color:var(--ink);animation:none;transform:translateX(-3px)}
+ @keyframes mxn{50%{transform:translateX(-4px)}}
+ @keyframes mxc{0%,49%{border-right-color:var(--ink)}50%,100%{border-right-color:var(--hi)}}
+ @media (prefers-reduced-motion:reduce){#stage .slide .mxq i{animation:none}}}
+@media (max-width:1099px){
+ #stage .slide .mx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0 4px}
+ #stage .mxc{flex:0 0 42vw;display:block}#stage .mxc .mi{display:block;aspect-ratio:4/3;position:relative;overflow:hidden;background:#e9e6de}
+ #stage .mxc .mi img{width:100%;height:100%;object-fit:cover}
+ #stage .mxc .mt{display:block;padding-top:6px;font:500 10px/13px "IBM Plex Mono",monospace;text-transform:uppercase}
+ #stage .mxc small{display:block;color:var(--mute)}#stage .mxc b{font-weight:500}
+ #stage .slide .mxq{display:none}
+ #stage .slide .mx .mxp{position:relative;flex:0 0 92vw;aspect-ratio:8/3}#stage .slide .mx .mxt{position:absolute}}
+#stage .slide .sh,#stage .slide:first-child .sh{position:absolute;top:0;left:0;z-index:6;padding:0 14px 0 2px!important;height:34px;display:flex!important;align-items:center;background:#fff}
+#stage .slide .sh .nx{line-height:1;display:none!important}
+/* no yellow highlighter: the name in plain ink, and only the play triangle flashing black and yellow */
+#stage .slide .sh b,#stage .slide .sh:hover b{background:none!important;color:var(--ink)!important;padding:0!important}
+#stage .slide .sh .bx{background:none!important;width:8px}
+#stage .slide .sh .bx::after{left:1px;top:2px;border-left-width:7px;border-top-width:4px;border-bottom-width:4px;animation:shTri 1.2s steps(1) infinite}
+@keyframes shTri{0%,49%{border-left-color:var(--ink)}50%,100%{border-left-color:var(--hi)}}
+#stage .slide .sh:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){#stage .slide .sh .bx::after{animation:none}}
+/* quote cards in the grid */
+#stage .tile.qt{background:#fff!important;display:flex!important;flex-direction:column;justify-content:center;gap:14px;padding:0 clamp(16px,2.4vw,40px);color:var(--ink);box-shadow:none!important;border:0!important;outline:0!important}
+#stage .tile.qt .qq{font:400 clamp(15px,1.45vw,21px)/1.4 "IBM Plex Mono","Noto Sans TC",monospace;letter-spacing:-.01em;max-width:22ch}
+#stage .tile.qt .qs{font:500 10px/14px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#stage .tile.qt:hover .qq{background:linear-gradient(var(--hi),var(--hi)) 0 85%/100% .5em no-repeat}
+/* hover: the title sits on a highlighter in the project's platform colour (black for Doris Quek, with white type),
+   and the line takes the same colour */
+/* no highlight on the title: it stays white on hover; only the line takes the platform colour */
+#stage .tile:hover .tl2 b{color:#fff!important;background:none!important}
+#stage .tile:hover .tl2 .ln{background:var(--pc,var(--hi))!important}
+#stage .tile.pk:hover .tl2 .ln{background:#fff!important}
+/* a white wash over every picture (the picture shows through white at 72 %); it lifts on hover with the colour */
+#stage .tile:not(.tx):not(.qt){background:#fff!important}
+#stage .tile img,#stage .tile video{opacity:.55!important;transition:filter .45s ease,opacity .45s ease}
+#stage .tile:hover img,#stage .tile:hover video{opacity:1!important}
+/* "Selected work, 2012–2026" sits at the far right of the name line */
+.mast2 .role.sw{margin-left:auto;text-align:right}
+/* the pictures' outer edges line up with the page margins (the d of doris on the left, 2026 on the right): the spread
+   reaches 2px past each side so the 2px half-gap around every picture falls outside the margin */
+#stage .slide .sp{margin-left:-2px!important;margin-right:-2px!important}
+#stage .slide .sh{margin-left:0!important}
+/* the caption (year · place, title, description) moves to the top of each picture, on the side of its line;
+   the soft shade behind it follows it to the top */
+#stage .tile:is([data-id="keramat"],[data-id="pasal-pasar"],[data-id="new-villages"],[data-id="symphony-pavilion"]) .tl2 .ct{top:18px!important;bottom:auto!important}
+#stage .tile:is([data-id="keramat"],[data-id="pasal-pasar"],[data-id="new-villages"],[data-id="symphony-pavilion"]) .tl2::before{top:0!important;bottom:auto!important;background:linear-gradient(to top,rgba(18,18,18,0),rgba(18,18,18,.45) 55%,rgba(18,18,18,.7))!important}
+/* Keramat's clip is pale in the file: on hover its colour is lifted (richer, a touch more contrast) */
+#stage .tile:is([data-id="hands-together"],[data-id="unreel"]):hover video{filter:saturate(1.45) contrast(1.1) brightness(1.02)!important}
+/* quote cards: the quote only, no project name or year */
+#stage .tile.qt .qs{display:none!important}
+/* titles on one line too */
+#stage .tile .tl2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* year · place always on one line */
+.tile .tl2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* the flashing triangle points down, toward the spread below it */
+#stage .slide .sh .bx::after{border:0!important;left:0;top:3px;border-top:7px solid var(--ink)!important;border-left:4.5px solid transparent!important;border-right:4.5px solid transparent!important;animation:shTriD 1.2s steps(1) infinite!important}
+@keyframes shTriD{0%,49%{border-top-color:var(--ink)}50%,100%{border-top-color:var(--hi)}}
+#stage .slide .sh .bx{width:9px}
+@media (prefers-reduced-motion:reduce){#stage .slide .sh .bx::after{animation:none!important}}
+
+/* REFINEMENTS, 1 Dec 2026 ------------------------------------------------------------------------------------
+   1. pictures at near full strength: a light veil only (was a 55 % white wash), black and white, colour on hover */
+#stage .tile img,#stage .tile video{opacity:.9!important;filter:contrast(var(--nc,1)) brightness(var(--nb,1)) grayscale(1) sepia(.1) contrast(1.12)!important}
+#stage .tile:hover img,#stage .tile:hover video,#stage .tile.live img,#stage .tile.live video{opacity:1!important;filter:none!important}
+#stage .tile.live .tl2::before{opacity:0}
+#stage .tile.live .tl2 .ln{background:var(--pc,var(--hi))!important;width:4px!important}
+#stage .tile:is([data-id="hands-together"],[data-id="unreel"]).live video{filter:saturate(1.45) contrast(1.1) brightness(1.02)!important}
+/* 2. the Archive map shows no "current" project on its own: yellow appears only on the band you point at */
+#mapcur{display:none!important}
+#map .cell i.cur:not(.hv){background:var(--ink)}
+.mapw .frow.cur .fn{background:none}
+/* 3. one caption rule on every picture: year · place, then the title (wrapping, never cut off);
+   the large picture of each spread adds its one-line description */
+#stage .tile .tl2 b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* 4. legible text: a deeper shade behind the caption on the bright pictures only */
+#stage .tile.lt .tl2::before{height:72%;background:linear-gradient(to bottom,rgba(18,18,18,0),rgba(18,18,18,.62) 42%,rgba(18,18,18,.88))!important}
+#stage .tile.lt.tc .tl2::before{top:0!important;bottom:auto!important;background:linear-gradient(to top,rgba(18,18,18,0),rgba(18,18,18,.62) 45%,rgba(18,18,18,.85))!important}
+@media (max-width:1099px){
+ /* phones: the focus name sits above its spread instead of on the picture */
+ #stage .slide .sh,#stage .slide:first-child .sh{position:relative!important;top:auto!important;left:auto!important;height:auto!important;padding:22px 0 10px!important;background:none!important}
+ #stage .slide:first-child .sh{padding-top:6px!important}
+ #stage .tile .tl2 small{white-space:normal!important}
+ #stage .tile .tl2 .ct{max-width:calc(100% - 24px)!important}
+ #stage .tile.sm .tl2 b{font-size:13px!important}
+ #stage .tile[data-id="unfolding-daylight"] .tl2 .ct{top:auto!important;bottom:10px!important;left:8px!important;right:8px!important;max-width:none!important;padding:0!important;text-align:left!important}
+ /* Material & Tectonic: the portrait clip beside the pavilion, one row of the same height */
+ #stage .sp:has(.tile[data-id="unfolding-daylight"]){grid-template-columns:1fr 2.2fr!important}
+ #stage .sp .tile[data-id="unfolding-daylight"]{grid-column:1!important;grid-row:1;aspect-ratio:9/16!important}
+ #stage .sp .tile[data-id="symphony-pavilion"]{grid-column:2!important;grid-row:1;aspect-ratio:auto!important}
+ #stage .sp .tile[data-id="symphony-pavilion"] .tl2 em{display:none!important}
+}
+/* quote card over a film: the film runs behind a white veil, the quote typed on top; the veil thins on hover */
+#stage .tile.qt.qf{position:absolute;overflow:hidden}
+@media (max-width:1099px){#stage .tile.qt.qf{position:relative}}
+#stage .tile.qt.qf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#stage .tile.qt.qf .qv{position:absolute;inset:0;z-index:1;background:rgba(255,255,255,.62);transition:background .45s}
+#stage .tile.qt.qf:hover .qv,#stage .tile.qt.qf.live .qv{background:rgba(255,255,255,.3)}
+#stage .tile.qt.qf .qq,#stage .tile.qt.qf .qs{position:relative;z-index:2}
+/* COLOUR ACCENTS: one small picture per spread stays in colour (where colour is part of the work), and the quote
+   films keep their own colour; every other picture stays black and white, in colour on hover */
+#stage .tile.ac img,#stage .tile.ac video,#stage .tile.qf video{opacity:1!important;filter:none!important}
+#stage .tile.ac[data-id="unreel"] video{filter:saturate(1.45) contrast(1.1) brightness(1.02)!important}
+#stage .tile.qt.qf .qv{background:rgba(255,255,255,.5)}
+/* SOFT COLOUR (COLOUR = 'soft' in the script at the end): every picture at about 28 % colour under one warm grade, a little darker,
+   so the page reads as one film stock; full colour on hover (on phones, while the picture is mid-screen) */
+body.soft #stage .tile img,body.soft #stage .tile video{opacity:1!important;filter:contrast(var(--nc,1)) brightness(var(--nb,1)) saturate(.62) sepia(.08) brightness(1.02) contrast(1.06)!important} /* less faded, less dark */
+body.soft #stage .tile:hover img,body.soft #stage .tile:hover video,body.soft #stage .tile.live img,body.soft #stage .tile.live video{filter:none!important}
+body.soft #stage .tile:is([data-id="hands-together"],[data-id="unreel"]):is(:hover,.live) video{filter:saturate(1.45) contrast(1.1) brightness(1.02)!important}
+
+/* the quote film (teal) shows clear and sharp: no white veil over it, a little extra crispness */
+#stage .tile.qt.qf .qv,#stage .tile.qt.qf:hover .qv{background:transparent!important}
+#stage .tile.qt.qf video{filter:contrast(1.12) saturate(1.15)!important;opacity:1!important}
+#stage .tile.qt.qf .qq{text-shadow:0 0 12px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
+/* QUOTES: a size smaller; typed out letter by letter when the card comes into view, then the key phrase is swept
+   with the yellow highlighter */
+#stage .tile.qt .qq{font-size:clamp(13px,1.15vw,17px)!important;line-height:1.45!important}
+/* the Creative Archival quote in exactly two lines */
+#stage #f-archive .tile.qt{padding:0 20px!important}
+#stage #f-archive .tile.qt .qq{max-width:none!important;white-space:nowrap;font-size:clamp(10px,.95vw,14px)!important}
+/* the two-line quotes are sized to fill their tile's width: the longest line runs edge to edge inside the padding */
+#stage :is(#f-archive,#f-part) .tile.qt{container-type:inline-size;padding:0 18px!important}
+#stage #f-archive .tile.qt .qq{font-size:calc((100cqw - 36px) / 17.6)!important;line-height:1.4!important}
+/* a small source line under a quote, where one is given */
+#stage .tile.qt .qs.qa{display:block!important;margin-top:12px;font:400 11px/15px "IBM Plex Mono",monospace;text-transform:none;letter-spacing:.01em;color:var(--mute)}
+#stage #f-part .tile.qt .qq{max-width:none!important;white-space:nowrap;font-size:calc((100cqw - 36px) / 20.4)!important;line-height:1.45!important}
+#stage .tile.qt .qs.qa .qb{font-weight:500;color:var(--ink);background:var(--hi);padding:0 3px}
+#stage .tile.qt .qq .ch{visibility:hidden}#stage .tile.qt .qq .ch.on{visibility:visible}
+/* (the white cells are gone: Light-Up Sinderut, Pasal Pasar and Cosmicomic show again in their places) */
+/* the study focus name sits inside its spread's white space: centred in the empty cell; in Material, in the white strip
+   under Symphony, left-aligned with it */
+@media (min-width:1100px){/* Symphony runs the full height again */
+ #stage .slide .sh.inw{justify-content:center;padding:14px 18px!important;background:#fff!important;font-size:clamp(12px,1vw,15px)} /* the same size as the project titles */
+ /* tucked into the corner where the two neighbouring pictures meet */
+ #stage .slide .sh.inw.cl{justify-content:flex-start}#stage .slide .sh.inw.cr{justify-content:flex-end}
+ #stage .slide .sh.inw.ct{align-items:flex-start!important}#stage .slide .sh.inw.cb{align-items:flex-end!important}
+ #stage .slide .sh.inw b{font-size:inherit!important;letter-spacing:.02em}
+ /* no triangle on the focus names in the white space: it read as a button */
+ #stage .slide .sh.inw .bx{display:none!important}
+ /* the triangle points diagonally at the corner where the two pictures meet: up-left, or down-right */
+ #stage .slide .sh.inw .bx::after{transform-origin:50% 40%;border-top-width:10px!important;border-left-width:3.5px!important;border-right-width:3.5px!important;top:0!important}
+ #stage .slide .sh.inw .bx{margin-right:3px}
+ #stage .slide .sh.inw.cl.ct .bx::after{transform:rotate(-45deg)}#stage .slide .sh.inw.cr.ct .bx::after{transform:rotate(45deg)}
+ #stage .slide .sh.inw.cl.cb .bx::after{transform:rotate(-135deg)}#stage .slide .sh.inw.cr.cb .bx::after{transform:rotate(135deg)}}
+/* Material spread: Symphony stops just above the year line of Unfolding Daylight; one quote runs along the strip below it */
+@media (min-width:1100px){
+ #stage #f-make .mq{position:absolute;left:calc(21.0833% + 22px);right:20px;bottom:0;height:57px;display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;color:var(--ink);z-index:2}}
+#stage .mq .qq{font:400 clamp(13px,1.25vw,18px)/1.3 "IBM Plex Mono",monospace;letter-spacing:-.01em}
+#stage .mq small{font:400 11px/15px "IBM Plex Mono",monospace;color:var(--mute)}
+#stage .mq .qq .ch{visibility:hidden}#stage .mq .qq .ch.on{visibility:visible}
+#stage .mq .qq .cur{display:inline-block;width:.55em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:var(--ink);animation:qblink 1s steps(1) infinite}
+@media (max-width:1099px){#stage .mq{grid-column:1/-1;display:block;padding:10px 0;white-space:normal}#stage .mq small{display:block;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#stage .mq .qq .ch{visibility:visible}}
+#stage .tile.qt .qq mark.hl{color:var(--ink);white-space:nowrap;padding:0 3px;margin:0 -1px;background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 0/0% 100%;transition:background-size .7s cubic-bezier(.6,0,.3,1)}
+#stage .tile.qt .qq mark.hl.on{background-size:100% 100%}
+#stage .tile.qt .qq .cur{display:inline-block;width:.55em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:var(--ink);animation:qblink 1s steps(1) infinite}
+@keyframes qblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#stage .tile.qt .qq .ch{visibility:visible}#stage .tile.qt .qq mark.hl{background-size:100% 100%;transition:none}}
+
+/* the Archive map is no longer shown on the homepage; the way into the Archive stays */
+.arc .mapw{display:none!important}.arc .arcfoot{margin-top:0!important}
+
+/* FOCUS PANEL (homepage strips): frozen at the left over the moving pictures */
+@media (min-width:1100px){
+ #stage .slide .fp{position:absolute;left:0;top:0;bottom:0;z-index:8;width:340px;display:flex;flex-direction:column;gap:0;padding:16px 18px 14px;
+  background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:hidden;cursor:default}
+ /* 02 and 04: the panel on the right; the arrow tab moves to the left edge */
+ #stage .slide.fpR .fp{left:auto;right:0}
+ #stage .slide.fpR .mxq{right:auto;left:0}
+ #stage .slide.hasfp>.sh{display:none!important}
+ #stage .fp .fpn{margin:0;display:flex;align-items:baseline;gap:10px;font:500 11px/16px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em}
+ #stage .fp .fpk{color:var(--mute);font-weight:400}
+ #stage .fp .fpn b{font-weight:500;background:var(--hi);padding:1px 4px;margin-left:-4px}
+ #stage .fp .fpd{margin:10px 0 0;font:500 clamp(13px,1.1vw,16px)/1.3 Inter,"Noto Sans TC",sans-serif;letter-spacing:-.005em;max-width:22em}
+ #stage .fp .fpm{margin:6px 0 0;font:italic 10px/14px Inter,sans-serif;color:var(--mute);max-width:30em}
+ #stage .fp .fpl{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--ink);overflow:auto;min-height:0;flex:1;scrollbar-width:none}
+ #stage .fp .fpl::-webkit-scrollbar{display:none}
+ #stage .fp .fpl a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:2px 0;font-size:11px;line-height:15px}
+ #stage .fp .fy{font:400 10px/15px "IBM Plex Mono",monospace;color:var(--mute)}
+ #stage .fp .ft{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stage .fp a.fon .ft{font-weight:600}
+ #stage .fp a:hover .ft{text-decoration:underline;text-underline-offset:3px}}
+@media (max-width:1099px){#stage .slide .fp{display:none}}
+
+/* header: "Selected work, 2012–2026" on its own line under the name */
+.mast2 .role.sw{flex-basis:100%;margin-left:0!important;text-align:left!important;margin-top:-2px}
+/* focus panel: the number and name sit at the foot of the panel; text two points larger; a lighter highlighter */
+@media (min-width:1100px){
+ #stage .fp .fpn{order:9;margin-top:12px!important;font-size:13px!important;line-height:18px!important}
+ #stage .fp .fpn b{background:rgba(243,255,0,.55)!important}
+ #stage .fp .fpd{font-size:clamp(15px,1.25vw,18px)!important}
+ #stage .fp .fpm{font-size:12px!important;line-height:16px!important}
+ #stage .fp .fpl{margin-top:12px!important}
+ #stage .fp .fpl a{font-size:13px!important;line-height:18px!important;grid-template-columns:50px minmax(0,1fr)!important}
+ #stage .fp .fy{font-size:12px!important;line-height:18px!important}
+ #stage .fp .ft{white-space:normal!important;overflow:visible!important}/* long titles wrap in the narrower panel */}
+/* the foot of the homepage: one way on, into the Archive */
+.arcfoot .go2{display:inline-flex;align-items:center;gap:10px;font:500 15px/22px "IBM Plex Mono","Noto Sans TC",monospace}
+.arcfoot .go2 b{font-weight:700}.arcfoot .go2 i{font-style:normal;font-size:18px;transition:transform .3s}
+.arcfoot .go2:hover b{text-decoration:underline;text-underline-offset:4px}.arcfoot .go2:hover i{transform:translateX(5px)}
+
+/* no arrow tab: the strips move by themselves and can be dragged */
+#stage .slide .mxq{display:none!important}
+/* panel: a black triangle before the focus name instead of its number; the project list and the methods line at the
+   size of the captions on the pictures (year 10px, title as the picture titles) */
+@media (min-width:1100px){
+ #stage .fp .fpn{align-items:center}
+ #stage .fp .fpt{display:inline-block;width:0;height:0;border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:-2px}
+ #stage .fp .fpm{font-size:10px!important;line-height:14px!important}
+ #stage .fp .fpl a{font-size:clamp(11px,.9vw,13px)!important;line-height:1.35!important;grid-template-columns:40px minmax(0,1fr)!important;padding:2px 0}
+ #stage .fp .fy{font-size:10px!important;line-height:inherit!important}}
+/* Go to Archive: the yellow highlighter strokes across it again and again, the arrow keeps nudging right; no rule above */
+.arc{border-top:0!important}
+.arcfoot .go2{position:relative;isolation:isolate;padding:4px 10px}
+.arcfoot .go2::before{content:"";position:absolute;inset:0;background:var(--hi);z-index:-1;animation:hlloop 3.2s cubic-bezier(.6,0,.3,1) infinite both}
+.arcfoot .go2 i{animation:goR 1.2s ease-in-out infinite}
+@keyframes goR{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.arcfoot .go2::before,.arcfoot .go2 i{animation:none}}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+/* "Selected works" line set like the focus names in the panels (typewriter capitals on the yellow highlight) */
+.mast2 .role.sw{font-style:normal!important;color:var(--ink)!important;margin-top:4px!important}
+.mast2 .role.sw b{font:500 13px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em;background:rgba(243,255,0,.55);padding:1px 4px;margin-left:-4px}
+@media (max-width:1099px){.mast2 .role.sw b{font-size:11px;line-height:16px}}
+/* strips sit as close as the pictures (4px); the focus panel is a see-through black that fades out toward the photos */
+#stage .slide+.slide{margin-top:4px!important}
+@media (min-width:1100px){
+ #stage .slide .fp{color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible!important;
+  background:linear-gradient(to right,rgba(0,0,0,.72),rgba(0,0,0,.6))!important}
+ #stage .slide .fp::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:140px;pointer-events:none;
+  background:linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,.3) 45%,rgba(0,0,0,0))}
+ #stage .slide.fpR .fp{background:linear-gradient(to left,rgba(0,0,0,.72),rgba(0,0,0,.6))!important}
+ #stage .slide.fpR .fp::after{left:auto;right:100%;background:linear-gradient(to left,rgba(0,0,0,.6),rgba(0,0,0,.3) 45%,rgba(0,0,0,0))}
+ #stage .fp .fpm,#stage .fp .fy,#stage .fp .fpk{color:rgba(255,255,255,.72)!important}
+ #stage .fp .fpl{border-top-color:rgba(255,255,255,.85)!important}
+ #stage .fp .fpl a,#stage .fp .fpd{color:#fff}
+ #stage .fp .fpt{border-left-color:#fff!important}
+ #stage .fp .fpn b{color:var(--ink);background:var(--hi)!important}}
+/* focus panel: an even see-through black (no fade), closed by a thin line on the side of the photos */
+@media (min-width:1100px){
+ #stage .slide .fp,#stage .slide.fpR .fp{background:rgba(0,0,0,.66)!important;border-right:1px solid rgba(255,255,255,.9)}
+ #stage .slide.fpR .fp{border-right:0;border-left:1px solid rgba(255,255,255,.9)}
+ #stage .slide .fp::after{display:none!important}
+ /* the panel sits exactly on the pictures' top and bottom edges (they are inset 2px in the strip) */
+ #stage .slide .fp{top:2px!important;bottom:2px!important}}
+/* focus panel: the focus name heads the panel; the sentence under it is a smaller tag-line */
+@media (min-width:1100px){
+ #stage .fp .fpn{order:0!important;margin:0 0 10px!important}
+ #stage .fp .fpd{margin-top:0!important;font-size:clamp(12px,.95vw,14px)!important;line-height:1.35!important;font-weight:400!important;font-style:italic;opacity:.9}}
+/* front page as a still spread: each focus panel is plain white, with no edge line, over its half-column of the grid */
+@media (min-width:1100px){
+ #stage .slide .fp,#stage .slide.fpR .fp{background:#fff!important;border:0!important;color:var(--ink)!important}
+ #stage .slide .fp::after{display:none!important}
+ #stage .fp .fpm,#stage .fp .fy,#stage .fp .fpk{color:var(--mute)!important}
+ #stage .fp .fpl{border-top-color:var(--ink)!important}
+ #stage .fp .fpl a,#stage .fp .fpd{color:var(--ink)!important}
+ #stage .fp .fpt{border-left-color:var(--ink)!important}
+ #stage .slide,#stage .slide .sh{cursor:default!important}}
+/* panels set into a picture's cell of the grid */
+@media (min-width:1100px){
+ #stage .slide .fp.cell{overflow:hidden;padding:14px 16px 12px!important}
+ #stage .slide .fp.cell .fpl{overflow:auto}
+ #stage .fp .fpt{background:none!important;flex:none}
+ #stage .fp.tup .fpt{transform:rotate(-90deg)}
+ #stage .fp.tlf .fpt{transform:rotate(180deg)}}
+/* white box: colour chips for the platforms involved; the big picture's project marked by a blinking triangle */
+@media (min-width:1100px){
+ #stage .fp .fpc{display:inline-flex;gap:2px;margin-right:2px;flex:none}#stage .fp .fpc i{display:block;width:12px;height:7px}
+ #stage .slide .fp.cell .fpl{overflow:hidden!important;flex:none}
+ #stage .fp .fbt{display:inline-block;width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;margin:0 6px 1px -1px;vertical-align:middle;animation:fbBlink 1s steps(1) infinite}
+ @keyframes fbBlink{50%{border-left-color:#f3ff00}}}
+@media (prefers-reduced-motion:reduce){#stage .fp .fbt{animation:none}}
+/* no yellow highlighter on the front page: focus names, "Selected works", Scroll and Go to Archive stand in plain type */
+#stage .fp .fpn b,.mast2 .role.sw b{background:none!important;padding:0!important;margin-left:0!important}
+.peek::before,.arcfoot .go2::before{display:none!important}
+.peek:hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
+.tile:hover .tl2 b{color:#fff!important}
+/* the large picture's project in the list: a small triangle that blinks between solid black and white (black edge) */
+@media (min-width:1100px){
+ #stage .fp .fbt{position:relative;display:inline-block;width:8px;height:9px;border:0!important;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%);margin:0 6px 1px 0;vertical-align:middle;animation:none!important}
+ #stage .fp .fbt::after{content:"";position:absolute;left:1.3px;top:2.2px;width:4.6px;height:4.6px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);animation:fbBW 1s steps(1) infinite}
+ @keyframes fbBW{0%{opacity:0}50%{opacity:1}}}
+/* the pictures change places with a short fade */
+#stage .tile{transition:opacity .25s ease}#stage .tile.swapping{opacity:0}
+/* header: the name; the roles set like a picture's place line ("2021 · TAMAN KERAMAT"); "Selected works" like a
+   picture's title ("HANDS TOGETHER") */
+.mast2 .role.rl3{font:500 10px/14px "IBM Plex Mono","Noto Sans TC",monospace!important;letter-spacing:.06em!important;text-transform:uppercase;font-style:normal!important;color:var(--ink)!important;opacity:.85}
+.mast2 .role.sw b{font:500 14.4px/18px "IBM Plex Mono",monospace!important;letter-spacing:.02em!important;text-transform:uppercase}
+/* Go to Archive: the yellow highlighter strokes across it from left to right again */
+.arcfoot .go2::before{display:block!important}
+/* Dec 3 (f): "Selected works" at the size of the focus names; pictures no longer brighten or change on hover; every
+   caption at the foot of its picture over a dark gradient rising from the bottom; the project lists scroll */
+.mast2 .role.sw b{font:500 13px/18px "IBM Plex Mono","Noto Sans TC",monospace!important;letter-spacing:.04em!important}
+#stage .tile:hover img,#stage .tile:hover video,#stage .tile.live img,#stage .tile.live video{opacity:.9!important;filter:contrast(var(--nc,1)) brightness(var(--nb,1)) grayscale(1) sepia(.1) contrast(1.12)!important}
+#stage .tile video[data-graded],#stage .tile:hover video[data-graded]{filter:none!important}
+#stage .tile:is([data-id="hands-together"],[data-id="unreel"]):hover video{filter:none!important}
+#stage .tile:hover .tl2::before,.tile:hover .tl2::before{opacity:1!important}
+#stage .tile:hover .tl2 .ln,#stage .tile.pk:hover .tl2 .ln{background:transparent!important;width:2px!important}
+#stage .tile .tl2 .ct,#stage .tile:is([data-id]) .tl2 .ct{top:auto!important;bottom:18px!important}
+#stage .tile .tl2::before,#stage .tile:is([data-id]) .tl2::before{top:auto!important;bottom:0!important;height:72%!important;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 35%,rgba(0,0,0,.72) 70%,rgba(0,0,0,.86) 100%)!important}
+#stage .tile .tl2 .ct{text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.45)!important}
+@media (min-width:1100px){#stage .slide .fp.cell .fpl{overflow-y:auto!important;flex:1 1 auto!important;min-height:0;scrollbar-width:none}
+ #stage .slide .fp.cell .fpl::-webkit-scrollbar{display:none}}
+/* the big picture keeps its soft colour and does not change on hover; the small pictures are desaturated (black and
+   white), also unchanged on hover */
+body.soft #stage .slide .sp .tile.t0 img,body.soft #stage .slide .sp .tile.t0 video,body.soft #stage .slide .sp .tile.t0:is(:hover,.live,.ac) img,body.soft #stage .slide .sp .tile.t0:is(:hover,.live,.ac) video{opacity:1!important;filter:contrast(var(--nc,1)) brightness(var(--nb,1)) saturate(.62) sepia(.08) brightness(1.02) contrast(1.06)!important}
+body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile:not(.t0) video,body.soft #stage .slide .sp .tile:not(.t0):is(:hover,.live,.ac) img,body.soft #stage .slide .sp .tile:not(.t0):is(:hover,.live,.ac) video{opacity:1!important;filter:grayscale(1) contrast(1.08) brightness(1.02)!important}
+#stage .fp .fpd .tcaret{display:inline-block;width:1px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--ink);animation:tcBlink .8s steps(1) infinite}
+@keyframes tcBlink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neutral-sl" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.14 0 0 0 0  0 0.98 0 0 0  0 0 1.18 0 0  0 0 0 1 0"/></filter><filter id="duo-C" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.063 0.565 0.886"/><feFuncG type="table" tableValues="0.149 0.690 0.933"/><feFuncB type="table" tableValues="0.345 0.631 0.800"/></feComponentTransfer></filter><filter id="duo-U" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.361 0.753 0.949"/><feFuncG type="table" tableValues="0.102 0.541 0.902"/><feFuncB type="table" tableValues="0.078 0.494 0.831"/></feComponentTransfer></filter><filter id="duo-G" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.075 0.561 0.933"/><feFuncG type="table" tableValues="0.251 0.710 0.941"/><feFuncB type="table" tableValues="0.165 0.604 0.824"/></feComponentTransfer></filter><filter id="duo-I" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.094 0.549 0.933"/><feFuncG type="table" tableValues="0.094 0.545 0.929"/><feFuncB type="table" tableValues="0.086 0.518 0.898"/></feComponentTransfer></filter></svg>
+
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+
+
+  <header class="mast2"><h1 class="nm1" aria-label="Doris Quek">Doris Quek</h1><p class="role rl3">Architect · Educator · Curator</p><p class="role sw"><b>Selected works, 2012–2026</b></p></header>
+  <section class="strip" aria-label="Selected projects">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Study focuses"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <p class="stmt q" id="stmt" aria-label="Should things only be preserved in museums once they no longer exist?"><span class="tw" aria-hidden="true">Should things only be preserved in museums once they no longer exist?</span><i class="caret" aria-hidden="true"></i></p>
+    <div class="scap"><span><b id="s-n"></b><span class="py" id="s-y"></span></span><span class="r"><span class="ptags" id="s-p"></span><a class="u go" id="s-go" href="#">Read more →</a></span></div>
+  </section>
+
+  <a class="peek" id="peek" href="#arc"><span>Scroll</span><i aria-hidden="true">↓</i></a>
+  <section class="arc" id="arc" aria-label="Archive">
+    <a class="mapw" href="archive.html" aria-label="Open the Archive"><span id="map"></span><span id="mlab" aria-hidden="true"></span></a>
+    <div class="arcfoot">
+      <a class="opener go2" href="archive.html"><b>Go to Archive</b><i aria-hidden="true">›</i><b id="n-all" hidden>43</b></a>
+    </div>
+  </section>
+
+
+  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+
+</div>
+<script>/* the front page stands still like a magazine spread: no gliding, dragging or sideways scrolling for now */var STILL=true;</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+
+const FOC=[
+ ['Participatory','part','Co-design · Live-build · Community workshop · Participatory game'],
+ ['Creative Archival','archive','Oral history · Measured drawing · Film & photography · Mapping'],
+ ['Curatorial Design','reimagine','Curation · Exhibition design · Literary adaptation · Digital transformation'],
+ ['Material & Tectonic','make','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping'],
+ ['Space Activation','place','Public-space intervention · Temporary installation · Play & programming']];
+/* every project's year and focuses (same data as archive.html; - = focus does not apply) */
+const A='2026 LLLss|2026 -LLs-|2026 -LLs-|2026 -sL--|2026 ---L-|2026 --sL-|2026 s--L-|2026 ---L-|2026 LL---|2025 -LsLs|2025 sL-sL|2025 L--LL|2025 L----|2024 s--LL|2024 s--LL|2024 L----|2023 LLssL|2023 --Ls-|2023 --L--|2023 -sLs-|2023 -sLs-|2022 --sL-|2022 L--sL|2022 ---L-|2021 --L--|2021 ---L-|2021 -L---|2021 -L---|2021 L--LL|2020 L--LL|2020 -LL--|2020 ---L-|2019 ---L-|2019 ----L|2019 s--sL|2019 s---L|2018 ----L|2017 s-Ls-|2017 ----L|2017 L----|2016 --L--|2016 --L--|2012 Ls-LL'.split('|').map(s=>s.split(' ')).map(([y,f])=>({y:+y,f}));
+const IDS='sungai-lembing new-villages rezeki chung-hwa unfolding-daylight xiao-en cycu-eco-materiality origami creative-archival reimagining-charcoal gap-space hands-together light-up-sinderut barely-grounded symphony-pavilion shoka unreel body-architecture a-room-to tan-kah-kee hainan new-vernacular-ground paws-eden bamboo-joinery project-cosimo paper-reciprocal lukis-siang-malam temu-tamu-timun keramat public-plays pasal-pasar form-play wooden-joinery carpark-intervention pj6-micro-park kongsikl parking-day cosmicomic urban-linear-park latrine tracing-calvino miniature-town sasaran'.split(' ');A.forEach((p,i)=>p.id=IDS[i]);
+
+/* one column per focus, each opening on its strongest project with photographs, then the rest newest first.
+   (Sungai Lembing, New Villages, Re:imagining Charcoal and Rezeki join their columns once their photos are in.) */
+const PICK=[
+ [['keramat','Keramat Garden Library',2021],['hands-together','Hands Together',2025],['light-up-sinderut','Light-Up Sinderut',2025]],
+ [['sungai-lembing','Revisit Sungai Lembing',2026,'重见林明'],['unreel','Unreel Pangkor Living Museum',2023],['pasal-pasar','Pasal Pasar',2020]],
+ [['new-villages','Reflections of New Villages',2026,'映照新村'],['rezeki','Rezeki',2026,'隨遇而生'],['cosmicomic','Cosmicomic Playscape',2017]],
+ [['symphony-pavilion','Symphony Pavilion',2024],['reimagining-charcoal','Re:imagining Charcoal',2025,'再造炭想'],['unfolding-daylight','Unfolding Daylight',2026]],
+ [['public-plays','Public Plays · Belemang Playscape',2020],['kongsikl','Activating KongsiKL',2019],['carpark-intervention','Carpark Intervention',2019]]];
+/* platforms of each selected project, lead platform first (same as the Archive) */
+const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['Independent'],'new-villages':['UCSI','Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['Independent'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['Independent'],'carpark-intervention':['Independent'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
+const PCOL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'},PLAB={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek'};
+window.PLT=PLT;const chipsOf=id=>`<span class="pch" aria-hidden="true">${(PLT[id]||[]).map(x=>`<span style="background:${PCOL[x]}"></span>`).join('')}</span>`;
+/* spread templates: [left, top, width, height] in % of the spread, one per project, varied by focus */
+/* frame layouts on a 12 x 12 grid: [column, row, columns wide, rows tall] for the large frame and the two smaller
+   ones; one is picked at random for each focus, so the spread changes on every visit but always sits on the grid */
+const TPL=[[[5,2,7,10],[0,0,5,6],[1,6,4,5]],[[0,2,8,10],[8,0,4,5],[8,5,4,5]],[[4,1,8,9],[0,2,4,5],[1,7,3,5]],[[5,0,7,9],[1,1,4,5],[0,6,5,6]]];
+
+
+const TABS=$('tabs'),STG=$('stage');
+const SEL=PICK;
+/* projects with a film clip: the clip plays in place of the photograph (add more ids here as clips come in) */
+const GRADED=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands-together','unreel','cosmicomic','public-plays']);/* videos already graded black and white in the file */
+/* a chosen still for the homepage, when it is not the project's first photo */
+const HIMG={'new-villages':'h00','reimagining-charcoal':'h00'};
+const VID={rezeki:'v00','sungai-lembing':'v11',cosmicomic:'v21','public-plays':'hv0','symphony-pavilion':'v13','hands-together':'v00',keramat:'v12',unreel:'v10','unfolding-daylight':'v10'} /* colour originals where the site has them, so hover shows true colour */;
+
+TABS.innerHTML=FOC.map(([n,,sub],k)=>`<div class="fc" data-k="${k}"><button type="button" class="ft"><b>${n}</b></button><ol class="pl">${SEL[k].map(([pid,pn],i)=>`<li><button type="button" data-i="${i}">${chipsOf(pid)}${esc(pn)}</button></li>`).join('')}</ol><i class="bar" aria-hidden="true"></i></div>`).join('');
+STG.insertAdjacentHTML('afterbegin',FOC.map((_,k)=>`<div class="slide" data-k="${k}"></div>`).join(''));
+
+/* Archive map: one row per focus, one dot per project and year */
+const Y0=2012,Y1=2026;
+$('map').innerHTML=FOC.map(([n],k)=>`<span class="frow" style="--r:${k}"><span class="fn">${n}</span>${Array.from({length:Y1-Y0+1},(_,j)=>`<span class="cell" style="--c:${j}">${A.filter(p=>p.y===Y0+j).map(p=>p.f[k]==='-'?'<i class="e" aria-hidden="true"></i>':`<i data-id="${p.id}" class="${k>0&&p.f[k-1]!=='-'?'up ':''}${k<4&&p.f[k+1]!=='-'?'dn':''}"></i>`).join('')}</span>`).join('')}</span>`).join('')
+ +`<span class="yrs" aria-hidden="true">${Array.from({length:Y1-Y0+1},(_,j)=>`<span>’${String(Y0+j).slice(2)}</span>`).join('')}</span>`;
+
+/* the picture on show lights its bands in the map */
+const markMap=id=>{document.querySelectorAll('#map i.cur').forEach(e=>e.classList.remove('cur'));document.querySelectorAll('#map .frow.cur').forEach(e=>e.classList.remove('cur'));
+ if(id)document.querySelectorAll(`#map i[data-id="${id}"]`).forEach(e=>{e.classList.add('cur');e.closest('.frow').classList.add('cur')});
+ markMap.id=id;joinMap()};
+function joinMap(){const w=document.querySelector('.mapw');if(!w)return;let s=document.getElementById('mapcur');if(!s){s=document.createElement('i');s.id='mapcur';s.setAttribute('aria-hidden','true');w.prepend(s)}
+ const bs=[...document.querySelectorAll('#map i.cur')];if(!bs.length){s.classList.remove('on');return}
+ const wr=w.getBoundingClientRect();let t=Infinity,b=-Infinity;bs.forEach(e=>{const c=e.parentNode.getBoundingClientRect();t=Math.min(t,c.top+3);b=Math.max(b,c.bottom-3)});
+ const br=bs[0].getBoundingClientRect();s.style.left=(br.left-wr.left)+'px';s.style.width=br.width+'px';s.style.top=(t-wr.top)+'px';s.style.height=(b-t)+'px';s.classList.add('on')}
+addEventListener('resize',()=>requestAnimationFrame(joinMap));
+
+/* one-time motion when each part comes into view: highlighter over the focus names, the count runs up, the map fills */
+const once=(el,fn,th)=>{if(!('IntersectionObserver' in window)){fn();return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fn();io.disconnect()}},{threshold:th});io.observe(el)};
+once(document.querySelector('.strip'),()=>document.querySelector('.strip').classList.add('go'),.3);
+{/* the spreads run down the page, one per focus, each with its three projects laid out at random on the grid;
+    videos play only while they are on screen; the focus row stays at the top and marks the spread in view */
+ const tabs=[...TABS.children],slides=[...STG.querySelectorAll('.slide')],u=100/12;
+ slides.forEach((sl,n)=>{const ps=SEL[n],T0=TPL[Math.floor(Math.random()*TPL.length)],flip=Math.random()<.5,T=flip?T0.map(([c,r,cw,rh])=>[c,12-r-rh,cw,rh]):T0;
+  sl.className='slide on';sl.id='f-'+FOC[n][1];
+  sl.innerHTML=`<p class="sh"><b>${String(n+1).padStart(2,'0')}</b> ${esc(FOC[n][0])}<span>${esc(FOC[n][2]||'')}</span></p><div class="sp">`+ps.map(([pid,pn,py,pz],i)=>{const tx=pz&&!VID[pid]&&!HIMG[pid],vd=VID[pid]&&!RM.matches&&!tx,[c,rw,cw,rh]=T[i];
+   const media=tx?`<span class="tn">${esc(pn)}<span>${esc(pz)}</span></span>`:vd?`<video${GRADED.has(pid)?' data-graded':''} src="media/${pid}/${VID[pid]}.mp4" poster="media/${pid}/${VID[pid]}.jpg" muted loop playsinline preload="none"></video>`:`<img src="media/${pid}/${VID[pid]?VID[pid]:(HIMG[pid]||'p00')}.jpg" alt="" loading="lazy">`;
+   const pl0=(PLT[pid]||['Independent'])[0],dk={Colllab:'C',UCSI:'U',Grassspace:'G',Independent:'I'}[pl0]||'C';const tint=!tx&&!(vd&&GRADED.has(pid))?` tint duo-${dk}" style="`:'" style="';
+   return `<a class="tile t${i}${tx?' tx':''}${vd?' vd':''}${tint}left:calc(${c*u}% + 6px);top:calc(${rw*u}% + 6px);width:calc(${cw*u}% - 12px);height:calc(${rh*u}% - 12px)" href="project.html?p=${pid}" data-id="${pid}" aria-label="${esc(pn)}, ${py}">${media}<span class="cap"><b>${String(i+1).padStart(2,'0')}</b> ${esc(pn)} <small>${py}</small></span></a>`}).join('')+'</div>'});
+ /* play videos only while their spread is on screen; mark that focus in the row */
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const n=slides.indexOf(e.target);e.target.querySelectorAll('video').forEach(v=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()});
+   if(e.isIntersecting&&e.intersectionRatio>.5){tabs.forEach((t,j)=>t.classList.toggle('act',j===n));const id=SEL[n][0][0];markMap(id)}}),{threshold:[0,.55]});slides.forEach(sl=>io.observe(sl))}
+ else slides.forEach(sl=>sl.querySelectorAll('video').forEach(v=>v.play().catch(()=>{})));
+ tabs.forEach((t,j)=>t.addEventListener('click',e=>{e.preventDefault();slides[j].scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}));
+ STG.addEventListener('mouseover',e=>{const t=e.target.closest('.tile');if(t)markMap(t.dataset.id)});
+}
+{const n=$('n-all'),N=A.length,arc=document.querySelector('.arc');n.textContent=N;
+ once(arc,()=>{arc.classList.add('seen');if(RM.matches)return;const t0=performance.now(),T=1200;const f=t=>{const k=Math.min(1,(t-t0)/T);n.textContent=Math.round(N*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},.4)}
+{const m=document.querySelector('.mapw');if(!RM.matches&&'IntersectionObserver' in window){m.classList.add('pre');once(m,()=>{m.classList.add('go');m.classList.remove('pre')},.5)}}
+{/* one tag at the bottom centre: "Scroll for the Work Archive" on the first screen, then, once the Archive map is in view,
+    the same tag becomes "Open the Work Archive" and a click opens the Archive page */
+ const pk=$('peek'),arc=$('arc'),lab=pk.querySelector('span');let mode='';
+ const set=m=>{if(m===mode)return;mode=m;pk.classList.toggle('gone',m==='gone');if(m==='open'){lab.textContent='Click for Archive';pk.href='archive.html'}else if(m==='scroll'){lab.textContent='Scroll';pk.href='#arc'}};
+ const upd=()=>{set(scrollY<40?'scroll':'gone')};/* only on the first screen; it fades once you scroll */
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ pk.addEventListener('click',e=>{if(mode==='open')return;e.preventDefault();arc.scrollIntoView({behavior:RM.matches?'auto':'smooth'})})}
+{/* hover a band in the Archive map: its project shows in its platform colour, named under the years */
+ const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["CYCU × UCSI Eco-Materiality", "UCSI"], "origami": ["Origami Architecture Workshop", "Grassspace"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "a-room-to": ["A Room to ___", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "Independent"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "Independent"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "carpark-intervention": ["Carpark Intervention", "Independent"], "pj6-micro-park": ["PJ6 Micro Park", "Independent"], "kongsikl": ["Activating KongsiKL", "Independent"], "parking-day": ["Parking Day @ Jalan Sultan", "Independent"], "cosmicomic": ["Cosmicomic Playscape", "Independent"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "Independent"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "Independent"]};window.NM=NM;
+ /* DRAG FOR MORE, endless: each spread and the row of its focus's other projects form one loop that can be dragged
+    either way without end (drag, trackpad swipe, or the arrow tab on the right edge); lead projects first, newest first.
+    A small nudge the first time a spread comes into view shows that it moves. */
+ {const YR=Object.fromEntries(IDS.map((id,i)=>[id,A[i]&&A[i].y])),FC=Object.fromEntries(IDS.map((id,i)=>[id,A[i]&&A[i].f]));
+  const wide=()=>innerWidth>=1100,GAP=0;
+  /* each project appears once only: in the row of its main focus (its first lead focus, else its first focus), and not at
+     all if it is already one of the pictures in a spread */
+  const picked=new Set(PICK.flat().map(x=>x[0])),MAINF={'creative-archival':1,sasaran:4},/* where the first lead focus is not the main one */
+   main=id=>{if(id in MAINF)return MAINF[id];const f=FC[id]||'';const l=f.indexOf('L');return l>=0?l:[...f].findIndex(x=>x!=='-')};
+  [...document.querySelectorAll('#stage .slide')].forEach((sl,n)=>{
+   const L=IDS.filter(id=>FC[id]&&main(id)===n&&!picked.has(id)&&NM[id]).sort((a,b)=>YR[b]-YR[a]);
+   if(!L.length)return;
+   const mx=document.createElement('div');mx.className='mx';mx.setAttribute('role','group');mx.setAttribute('aria-label','More '+FOC[n][0]+' projects');
+   /* the row is laid out like the spreads themselves: pages the width of a spread, each with one large picture and two
+      small ones (mirrored page to page); a last page of two or one fills its frame the same way */
+   const u=100/12,LAY={3:[[[0,0,8,12],[8,0,4,6],[8,6,4,6]],[[4,0,8,12],[0,0,4,6],[0,6,4,6]]],2:[[[0,0,8,12],[8,0,4,12]],[[4,0,8,12],[0,0,4,12]]],1:[[[0,0,12,12]],[[0,0,12,12]]]};
+   const grp=[];for(let k=0;k<L.length;k+=3)grp.push(L.slice(k,k+3));
+   const base=grp.map((g,gi)=>`<div class="mxp">`+g.map((id,i)=>{const [c,r,w,h]=LAY[g.length][(gi+n+1)%2][i];
+    return `<a class="tile mxt${c+w<11.9?' R':''}${w*h<60?' sm':''}" href="project.html?p=${id}" draggable="false" data-id="${id}" data-yr="${YR[id]}" data-big="${i===0?1:0}" aria-label="${esc(NM[id][0])}, ${YR[id]}" style="left:calc(${c*u}% + 2px);top:calc(${r*u}% + 2px);width:calc(${w*u}% - 4px);height:calc(${h*u}% - 4px)"><img src="media/${id}/${HIMG[id]||'p00'}.jpg"${VID[id]?` data-alt="media/${id}/${VID[id]}.jpg"`:''} alt="" loading="lazy" draggable="false" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.parentNode.classList.add('nop');this.remove()}"></a>`}).join('')+`</div>`).join('');mx.innerHTML=base;
+   /* captions as on the spreads (year · place, title; the large picture also its one-line intro), added once the place
+      names and intros further down the page are loaded */
+   setTimeout(()=>mx.querySelectorAll('.mxt').forEach(t=>{const id=t.dataset.id,lc=(typeof LOC!=='undefined'&&LOC[id])||'',zh=(typeof ZH!=='undefined'&&ZH[id])||'',it=t.dataset.big==='1'&&typeof INTRO!=='undefined'&&INTRO[id];
+    t.insertAdjacentHTML('beforeend',`<span class="tl2" aria-hidden="true"><i class="ln"></i><span class="ct"><small>${t.dataset.yr}${lc?` · ${lc}`:''}</small><b>${esc(NM[id][0])}${zh?` <span>${zh}</span>`:''}</b>${it?`<em>${it}</em>`:''}</span></span>`)}),0);
+   sl.appendChild(mx);
+   /* FOCUS PANEL: a translucent white card frozen at the left of the strip (it does not move when the strip is dragged):
+      the focus name, a one-line definition, its methods, then every project in this row by year; the ones on the
+      spread are marked. Its width runs from the page edge to the end of "educator" in the header. */
+   {const DEF=['Building with communities.','Recording what a place knows: people, places, livelihoods.','Giving recorded knowledge new form.','Materials, structure and technique.','Testing what a public space could become.'];
+    const ids=[...(PICK[n]||[]).map(x=>x[0]).filter(id=>NM[id]&&!(n===3&&id==='reimagining-charcoal')),...L],on=new Set((PICK[n]||[]).map(x=>x[0]));
+    const rows=ids.map(id=>({id,y:YR[id]||0})).sort((a,b)=>b.y-a.y||NM[a.id][0].localeCompare(NM[b.id][0]));
+    const fp=document.createElement('aside');fp.className='fp';fp.setAttribute('aria-label',FOC[n][0]);
+    fp.innerHTML=`<p class="fpn"><i class="fpt" aria-hidden="true"></i><b>${esc(FOC[n][0])}</b></p><p class="fpd">${DEF[n]||''}</p><p class="fpm">${esc(FOC[n][2]||'')}</p>
+     <ol class="fpl">${rows.map((r,i)=>`<li><a href="project.html?p=${r.id}"${on.has(r.id)?' class="fon"':''}><span class="fy">${i&&rows[i-1].y===r.y?'':r.y}</span><span class="ft">${esc(NM[r.id][0])}</span></a></li>`).join('')}</ol>`;
+    sl.appendChild(fp);sl.classList.add('hasfp');if(n===1||n===3)sl.classList.add('fpR')}
+   /* each project appears once: a short row is followed by white space instead of repeats before the spread comes round again */
+   const fill=()=>{};
+   const cue=document.createElement('button');cue.type='button';cue.className='mxq';cue.setAttribute('aria-label','Show more '+FOC[n][0]+' projects');
+   cue.innerHTML='<i aria-hidden="true"></i>';sl.appendChild(cue);
+   const sp=sl.querySelector('.sp'),sh=sl.querySelector('.sh');
+   let dx=0,sx=null,s0=0,moved=false,anim=0;
+   /* the loop: spread, gap, row, gap, then the spread again; each piece is drawn at its place on the loop */
+   /* the last project leads straight back into the spread (no white space); when a row is shorter than the screen the
+      spread is needed at both ends at once, so a still copy of it (posters in place of the videos) fills the second place */
+   let sp2=null;const twin=()=>{if(sp2)return sp2;sp2=sp.cloneNode(true);sp2.classList.add('sp2');sp2.setAttribute('aria-hidden','true');
+    sp2.querySelectorAll('video').forEach(v=>{const im=document.createElement('img');im.src=v.getAttribute('poster')||'';im.alt='';v.replaceWith(im)});
+    sp2.querySelectorAll('a').forEach(a=>a.tabIndex=-1);sl.appendChild(sp2);return sp2};
+   const draw=()=>{if(!wide()){[sp,sh,mx,sp2].forEach(e=>e&&(e.style.transform=''));if(sp2)sp2.style.display='none';return}
+    const W=sl.clientWidth;mx.style.setProperty('--sw',W+'px');const M=mx.offsetWidth,C=W+M+2*GAP,wrap=x=>{let v=((x%C)+C)%C;if(v>W)v-=C;return v};
+    const xs=wrap(dx),xm=wrap(dx+W+GAP);
+    sp.style.transform=sh.style.transform=`translateX(${xs}px)`;mx.style.transform=`translateX(${xm-(W+GAP)}px)`;
+    if(C<2*W){const t=twin(),x2=xs>0?xs-C:xs+C;t.style.display=(x2<W&&x2+W>0)?'':'none';t.style.transform=`translateX(${x2}px)`}else if(sp2)sp2.style.display='none';
+    sl.classList.toggle('open',Math.abs(xs)>24)};
+   const tween=(to,ms=650)=>{cancelAnimationFrame(anim);const a=dx,t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);dx=a+(to-a)*e;draw();if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+   sl.addEventListener('dragstart',e=>e.preventDefault());
+   /* drag with the mouse (or pen / touch on wide screens): the strip follows the hand and, on release, keeps going with
+      the throw and eases to a stop; the hover glide waits a moment after any drag or scroll */
+   let vel=0,lx=0,lt=0,coast=0,quiet=0;
+   const fling=()=>{cancelAnimationFrame(coast);let t0=performance.now();const f=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;dx+=vel*dt;vel*=Math.pow(.04,dt);draw();if(Math.abs(vel)>8&&sx===null)coast=requestAnimationFrame(f)};coast=requestAnimationFrame(f)};
+   sl.addEventListener('pointerdown',e=>{if(STILL||e.button!==0||!wide()||e.target.closest('.mxq,.fp'))return;if(e.pointerType==='mouse')e.preventDefault();cancelAnimationFrame(anim);cancelAnimationFrame(coast);
+    sx=e.clientX;s0=dx;moved=false;vel=0;lx=e.clientX;lt=performance.now();quiet=performance.now()+2500});
+   addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(!moved&&Math.abs(d)<6)return;moved=true;sl.classList.add('drag');dx=s0+d;draw();
+    const t=performance.now(),k=t-lt;if(k>0){vel=.8*((e.clientX-lx)/k*1000)+.2*vel}lx=e.clientX;lt=t});
+   addEventListener('pointerup',()=>{if(sx===null)return;sx=null;sl.classList.remove('drag');quiet=performance.now()+2500;if(moved&&performance.now()-lt<90&&Math.abs(vel)>60)fling()});
+   sl.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+   /* sideways scrolling (trackpad swipe, or shift + mouse wheel) moves the strip too; plain up-down scrolling still scrolls the page */
+   sl.addEventListener('wheel',e=>{if(STILL||!wide())return;const h=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;if(Math.abs(h)<=Math.abs(e.shiftKey?0:e.deltaY))return;e.preventDefault();cancelAnimationFrame(anim);cancelAnimationFrame(coast);quiet=performance.now()+2000;dx-=h;draw()},{passive:false});
+   /* the arrow tab moves the loop on by most of a screen */
+   cue.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cancelAnimationFrame(anim);tween(dx-sl.clientWidth*.75)});
+   /* the strip stays still on its own; while the pointer is over it, it glides steadily on (the next projects keep
+      coming in from the right) and stops where it is when the pointer leaves; a drag takes over at once */
+   let hov=false,last=0;const SPD=45;/* px per second */
+   const glide=t=>{if(!hov)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(sx===null&&wide()&&t>quiet&&Math.abs(vel)<=8){dx-=SPD*dt*(sl.classList.contains('fpR')?1:-1);draw()}requestAnimationFrame(glide)};/* 01, 03, 05 (panel on the left) glide left to right; 02 and 04 right to left */
+   /* every strip glides on its own while it is on screen (no need to hover); a drag or sideways scroll takes over and
+      the glide picks up again a moment later */
+   /* now: each strip stands still until the pointer is over it, glides while it stays there, and stops where it is when it leaves */
+   if(!RM.matches){sl.addEventListener('pointerenter',e=>{if(STILL||e.pointerType==='touch'||hov)return;hov=true;last=0;requestAnimationFrame(glide)});sl.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hov=false})}
+   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fill()}draw()});draw()})}
+ const PCL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'},PNM={Grassspace:'Grassspace',Colllab:'Colllab',UCSI:'UCSI',Independent:'Doris Quek'};
+ const mw=document.querySelector('.mapw'),lab=$('mlab');let cur=null;
+ const hv=document.createElement('i');hv.id='maphv';hv.setAttribute('aria-hidden','true');mw.prepend(hv);
+ const clear=()=>{mw.querySelectorAll('i.hv').forEach(e=>e.classList.remove('hv','ind'));lab.classList.remove('on');hv.classList.remove('on');cur=null};
+ /* the hovered project: one continuous band from its first focus to its last, in its platform colour */
+ const band=(id,pl)=>{const bs=[...mw.querySelectorAll(`#map i[data-id="${id}"]`)];if(!bs.length)return;const wr=mw.getBoundingClientRect();let t=Infinity,b=-Infinity;
+  bs.forEach(e=>{const c=e.parentNode.getBoundingClientRect();t=Math.min(t,c.top+3);b=Math.max(b,c.bottom-3)});const br=bs[0].getBoundingClientRect();
+  hv.style.cssText=`left:${br.left-wr.left}px;width:${br.width}px;top:${t-wr.top}px;height:${b-t}px;--pc:${PCL[pl]}`;hv.classList.toggle('ind',pl==='Independent');hv.classList.add('on')};
+ mw.addEventListener('mouseover',e=>{const b=e.target.closest('#map i[data-id]');if(!b){clear();return}const id=b.dataset.id;if(id===cur)return;clear();cur=id;
+  const [n,pl]=NM[id]||[id,'Independent'];mw.querySelectorAll(`#map i[data-id="${id}"]`).forEach(x=>{x.style.setProperty('--pc',PCL[pl]);x.classList.add('hv');if(pl==='Independent')x.classList.add('ind')});band(id,pl);
+  const yr=mw.querySelector('.yrs'),mr=mw.getBoundingClientRect(),br=b.getBoundingClientRect(),yb=yr.getBoundingClientRect();
+  const yrTxt=(A.find(p=>p.id===id)||{}).y||'';lab.innerHTML=`${n}<small>${yrTxt} · ${PNM[pl]}</small>`;
+  let x=br.left-mr.left;lab.style.top=(yb.bottom-mr.top+4)+'px';lab.style.left=x+'px';lab.style.transform='';lab.classList.add('on');
+  const lr=lab.getBoundingClientRect();if(lr.right>mr.right){lab.style.transform=`translateX(${mr.right-lr.right}px)`}});
+ mw.addEventListener('mouseleave',clear)}
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})});
+}
+</script>
+<script>
+/* gapless layouts: each spread of three fills its 2:1 frame edge to edge */
+/* per-picture levels, measured from each still: [brightness, contrast, saturation] that bring every picture to the same
+   mid-grey and the same spread of tones (and, in colour on hover, the same colour strength) */
+const NORM={"carpark-intervention":[0.8,0.85,1],"cosmicomic":[1.18,0.95,1.4],"hands-together":[0.92,0.92,0.92],"keramat":[0.96,0.97,1.05],"kongsikl":[1.25,1.35,1],"light-up-sinderut":[1.2,1.18,0.82],"new-villages":[1.2,1.15,0.9],"pasal-pasar":[1.25,1,0.88],"public-plays":[0.78,1.45,1.4],"reimagining-charcoal":[1.12,1.1,1.15],"sungai-lembing":[0.85,1.12,1.2],"symphony-pavilion":[1,1,0.86],"unfolding-daylight":[1.22,1.1,0.68],"unreel":[1.02,0.88,0.9]};
+/* location under each title, after the year (same places as the project pages) */
+const LOC={'sungai-lembing':'Sungai Lembing, Pahang',unreel:'Pangkor Island, Perak','pasal-pasar':'Old Klang Road, Kuala Lumpur','new-villages':'Pandamaran, Klang',rezeki:'Asia MoMA, Taichung',cosmicomic:'George Town, Penang',
+ 'symphony-pavilion':'Taiwan','reimagining-charcoal':'Kuala Sepetang, Perak','unfolding-daylight':'',kongsikl:'Taman Goodwood, Kuala Lumpur','carpark-intervention':'','public-plays':'Kampung Belemang, Johor',
+ keramat:'Taman Keramat, Kuala Lumpur','hands-together':'Moung Ruessei, Cambodia','light-up-sinderut':'Kuala Lipis, Pahang'};
+const ZH={'sungai-lembing':'重见林明','new-villages':'映照新村',rezeki:'隨遇而生','reimagining-charcoal':'再造炭想'};
+const INTRO={'sungai-lembing':'Rebuilding a flooded, buried tin mine and its lost library from the memory of the people who worked it.',
+ unreel:'A living museum set inside Pangkor’s working anchovy fishery and boatbuilding yard, where the trades are still practised.',
+ 'pasal-pasar':'Cultural mapping of the Old Klang Road market, to keep the road’s living memory from disappearing.',
+ 'new-villages':'Selangor’s New Villages documented as places still lived and shaped today, not as relics.',
+ rezeki:'Six years of fieldwork in coastal villages, forests and markets, shown at Asia MoMA, Taichung.',
+ cosmicomic:'Six life-size toys drawn from Italo Calvino’s Cosmicomics, carrying science to children through play.',
+ 'symphony-pavilion':'Bentwood, tensile cables and a movable roof: a pavilion for students to rest and play.',
+ 'reimagining-charcoal':'How Kuala Sepetang’s mangrove charcoal, and the knowledge around it, could stay and work locally.',
+ 'unfolding-daylight':'A sun-printed fabric lamp over altered umbrellas: what once gave shade now gives light.',
+ kongsikl:'A disused factory on the Klang River lent to the city as a shared creative hub.',
+ 'public-plays':'A playscape co-built with Kampung Belemang, a village that had gone years without a playground.',
+ keramat:'A children’s library inside a community garden at Taman Keramat, Colllab’s founding project.',
+ 'hands-together':'International school-building in Moung Ruessei, Cambodia: a classroom, a health room and a library.',
+ 'light-up-sinderut':'Micro-hydro power for Semai villages in Kuala Lipis, with Lightup Borneo.'};
+(()=>{const L=[[[0,0,8,12],[8,0,4,6],[8,6,4,6]],[[4,0,8,12],[0,0,4,7],[0,7,4,5]],[[0,0,5,12],[5,0,7,7],[5,7,7,5]],[[5,0,7,12],[0,0,5,5],[0,5,5,7]],[[0,0,7,12],[7,0,5,7],[7,7,5,5]]],u=100/12;
+ /* every picture keeps the video frame, 16:9, with only the small white gap between them: one large picture and
+    two small ones stacked beside it (the spread is 8:3, so both sizes come out exactly 16:9), mirrored every other focus */
+ const V=[[[0,0,8,12],[8,0,4,6],[8,6,4,6]],[[4,0,8,12],[0,0,4,6],[0,6,4,6]]];
+ document.querySelectorAll('#stage .slide').forEach((sl,n)=>sl.querySelectorAll('.sp .tile').forEach((t,i)=>{/* Material & Tectonic: two frames only, Unfolding Daylight in portrait (9:16, as on Instagram) beside Symphony Pavilion;
+    Re:imagining Charcoal is left out of this spread */
+  const SPM={'unfolding-daylight':[0,0,2.53,12],'symphony-pavilion':[2.53,0,9.47,12],'reimagining-charcoal':null};
+  if(t.dataset.id in SPM&&sl.querySelector('[data-id="unfolding-daylight"]')){if(!SPM[t.dataset.id]){t.style.display='none';return}}
+  /* Curatorial Design: Cosmicomic as a single portrait clip (9:16) at the right edge, the quote card a tall column beside it */
+  const SPC=sl.querySelector('[data-id="cosmicomic"]')?{'new-villages':[0,0,8,12],rezeki:[8,0,4,6],cosmicomic:[8,6,4,6]} /* Rezeki's film top right, the Cosmicomic quote card below it */:
+   /* Creative Archival: the quote card on top, the Unreel clip below it */
+   sl.querySelector('[data-id="pasal-pasar"]')?{'pasal-pasar':[0,0,4,6],unreel:[0,6,4,6]}:{};
+  if(SPC[t.dataset.id]===null){t.style.display='none';return} /* Cosmicomic left out of the Curatorial spread */
+  let [c,r,w,h]=(t.dataset.id in SPM&&SPM[t.dataset.id])||SPC[t.dataset.id]||V[n%2][i]||[0,0,12,12];
+  /* a small white gap (4px) between pictures */
+  t.style.left=`calc(${c*u}% + 2px)`;t.style.top=`calc(${r*u}% + 2px)`;t.style.width=`calc(${w*u}% - 4px)`;t.style.height=`calc(${h*u}% - 4px)`;
+  t.classList.toggle('R',c+w<11.9);t.classList.toggle('sm',w*h<60);
+  const cap=t.querySelector('.cap'),no=cap?cap.querySelector('b')?.textContent||'':'',yr=cap?cap.querySelector('small')?.textContent||'':'',lab=t.getAttribute('aria-label')||'',id=t.dataset.id,nm=({'public-plays':'Public Plays'})[id]||lab.replace(/, [^,]*$/,''),zh=ZH[id];
+  t.insertAdjacentHTML('beforeend',`<span class="tl2" aria-hidden="true"><i class="ln"></i><span class="ct"><small>${yr}${LOC[id]?` · ${LOC[id]}`:''}</small><b>${nm}${zh?` <span>${zh}</span>`:''}</b>${INTRO[id]?`<em>${INTRO[id]}</em>`:''}</span></span>`)}));
+ document.querySelectorAll('#stage .tile').forEach(t=>{const N=NORM[t.dataset.id];if(N){t.style.setProperty('--nb',N[0]);t.style.setProperty('--nc',N[1]);t.style.setProperty('--ns',N[2])}});
+ /* a down arrow at the head of every focus after the first: click it (or the name) to slide down to that focus */
+ document.querySelectorAll('#tabs .fc').forEach((f,k)=>{if(k)f.insertAdjacentHTML('afterbegin','<span class="nx" aria-hidden="true">↓</span>')});
+ /* the focus name now runs horizontally in a white band above its spread: arrow (after the first), yellow box with
+    triangle, name; click it to slide to that spread */
+ /* three small frames give their place to a quote from the large project beside them: white cells in the grid,
+    the quote typed in the typewriter face, the project and year beneath; the card opens that project */
+ const QT_OFF={'pasal-pasar':['unreel','Should things only be<br>preserved in museums when<br>they <mark class=hl>no longer exist</mark>?',null,'Unreel Pangkor, Pangkor Living Museum, 2023'],cosmicomic:['cosmicomic','What if the universe<br><mark class=hl>is your playscape</mark>?'],'light-up-sinderut':['colllab.html','collect + collate + collective',null,'<b class=qb>Colllab</b>, founded in 2020']}; const QT={}; /* all quote cards off for now (kept above in QT_OFF to bring back) */ /* [project the card opens, quote, film behind the quote (optional)] */
+ document.querySelectorAll('#stage .tile').forEach(t=>{const q=QT[t.dataset.id];if(!q)return;const pg=q[0].endsWith('.html'),big=pg?null:document.querySelector(`#stage .tile[data-id="${q[0]}"]`);if(!big&&!pg)return;
+  const nm=pg?'Colllab':(big.querySelector('.tl2 b')?.firstChild?.textContent||'').trim(),yr=pg?'':(big.querySelector('.tl2 small')?.textContent||'').split(' · ')[0];
+  t.className=t.className.replace(/\b(vd|tint|tx|duo-\w)\b/g,'')+' qt';t.removeAttribute('data-id');t.href=pg?q[0]:'project.html?p='+q[0];t.setAttribute('aria-label',`“${q[1].replace(/<[^>]*>/g,'')}” — ${nm}, ${yr}`);
+  t.innerHTML=(q[2]?`<video src="${q[2]}.mp4" poster="${q[2]}.jpg" muted loop playsinline preload="none"></video><span class="qv" aria-hidden="true"></span>`:'')+`<span class="qq">${pg?q[1]:`“${q[1]}”`}</span>${q[3]?`<span class="qs qa">— ${q[3]}</span>`:`<span class="qs">${nm} · ${yr}</span>`}`;if(q[2])t.classList.add('qf')});
+ /* hover colour of each picture = its lead platform's colour (as on the Archive) */
+ const LP={'sungai-lembing':'#52ff3d',unreel:'#29c5ff','pasal-pasar':'#121212','new-villages':'#ff3426',rezeki:'#29c5ff',cosmicomic:'#121212','reimagining-charcoal':'#29c5ff','symphony-pavilion':'#ff3426','unfolding-daylight':'#ff3426',kongsikl:'#121212','carpark-intervention':'#121212','public-plays':'#29c5ff',keramat:'#29c5ff','hands-together':'#ff3426','light-up-sinderut':'#29c5ff'};
+ document.querySelectorAll('#stage .tile[data-id]').forEach(t=>{const c=LP[t.dataset.id];if(c){t.style.setProperty('--pc',c);if(c==='#121212')t.classList.add('pk')}});
+ const fn=[...document.querySelectorAll('#tabs .fc b')].map(b=>b.textContent);
+ document.querySelectorAll('#stage .slide').forEach((sl,k)=>{const h=sl.querySelector('.sh');if(!h)return;
+  h.innerHTML=`${k?'<i class="nx" aria-hidden="true">↓</i>':''}<i class="bx" aria-hidden="true"></i><b>${fn[k]||''}</b>`;h.setAttribute('role','button');h.tabIndex=0;
+  const go=()=>sl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
+</script>
+<script>
+/* REFINEMENTS, 1 Dec 2026: bright pictures get a deeper shade; on phones a picture turns to colour while it is in the middle of the screen */
+(()=>{const LT=['carpark-intervention','hands-together','public-plays','sungai-lembing','symphony-pavilion','unfolding-daylight'],TC=['keramat','pasal-pasar','new-villages','symphony-pavilion'];
+ document.querySelectorAll('#stage .tile[data-id]').forEach(t=>{const id=t.dataset.id;if(LT.includes(id))t.classList.add('lt');if(TC.includes(id))t.classList.add('tc');
+  const b=parseFloat(t.style.getPropertyValue('--nb'));if(b>1)t.style.setProperty('--nb',Math.min(b,1.05))});
+ const mq=matchMedia('(hover:none),(max-width:1099px)');if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',mq.matches&&e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});
+ document.querySelectorAll('#stage .tile[data-id],#stage .tile.qf').forEach(t=>io.observe(t))})();
+</script>
+<script>
+/* colour accents (see the style above) */
+/* COLOUR = 'soft': every picture in soft colour, full colour on hover
+   COLOUR = 'accent': black and white, with one small picture per spread (and the quote films) always in colour */
+const COLOUR='soft';
+if(COLOUR==='accent')['light-up-sinderut','unreel','cosmicomic','unfolding-daylight'].forEach(id=>document.querySelectorAll(`#stage .tile[data-id="${id}"]`).forEach(t=>t.classList.add('ac')));
+else document.body.classList.add('soft');
+</script>
+<script>
+/* the one-line Symphony quote under its video, in the Material spread */
+(()=>{return; /* quote line off for now */const sp=document.querySelector('#f-make .sp');if(!sp||!sp.querySelector('[data-id="symphony-pavilion"]'))return;
+ sp.insertAdjacentHTML('beforeend','<a class="mq" href="project.html?p=symphony-pavilion"><span class="qq">When you have a dream, believe it and make it happen.</span><small>— Symphony Pavilion, tensile studio, 2024</small></a>')})();
+</script>
+<script>
+/* each focus name moves into the white space of its spread (the empty cell; in Material the strip under Symphony) */
+(()=>{const BL=['light-up-sinderut','pasal-pasar','cosmicomic'];
+ const place=()=>{const wide=innerWidth>=1100;
+  document.querySelectorAll('#stage .slide').forEach(sl=>{const h=sl.querySelector('.sh');if(!h)return;
+   ['left','top','width','height'].forEach(k=>h.style.removeProperty(k));h.classList.remove('inw','inl','cl','cr','ct','cb');if(!wide)return;
+   const q=sl.getBoundingClientRect();let box=null,left=false;
+   const t=BL.map(id=>sl.querySelector(`.tile[data-id="${id}"]`)).find(Boolean);
+   if(t){const r=t.getBoundingClientRect();box=[r.left-q.left,r.top-q.top,r.width,r.height]}
+   else{const s=sl.querySelector('.tile[data-id="symphony-pavilion"]');if(s&&sl.id==='f-make'){const r=s.getBoundingClientRect();box=[r.left-q.left,r.bottom-q.top+2,r.width,q.bottom-r.bottom-2];left=true}}
+   if(!box||box[3]<20)return;h.classList.add('inw');
+   /* the corner facing the middle of the spread is where the two neighbouring pictures meet */
+   h.classList.add(box[0]+box[2]/2>q.width/2?'cl':'cr',box[1]+box[3]/2>q.height/2?'ct':'cb');
+   [['left',box[0]],['top',box[1]],['width',box[2]],['height',box[3]]].forEach(([k,v])=>h.style.setProperty(k,v+'px','important'))})};
+ addEventListener('resize',place);place();setTimeout(place,400);addEventListener('load',place)})();
+</script>
+<script>
+/* QUOTES typed out: each card types its quote once when it scrolls into view, then the highlighter sweeps the marked phrase */
+(()=>{const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('#stage .tile.qt .qq,#stage .mq .qq').forEach(q=>{
+  const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;f.appendChild(sp)});n.replaceWith(f)}else[...n.childNodes].forEach(wrap)};
+  [...q.childNodes].forEach(wrap);
+  const chs=[...q.querySelectorAll('.ch')],hls=[...q.querySelectorAll('mark.hl')];
+  if(RMq){chs.forEach(c=>c.classList.add('on'));hls.forEach(h=>h.classList.add('on'));return}
+  let done=false;const go=()=>{if(done)return;done=true;const cur=document.createElement('i');cur.className='cur';q.appendChild(cur);let i=0;
+   const step=()=>{if(i<chs.length){const c=chs[i++];c.classList.add('on');c.after(cur);setTimeout(step,c.textContent===' '?30:(/[,.?!]/.test(c.textContent)?220:42+Math.random()*40))}
+    else{setTimeout(()=>{hls.forEach(h=>h.classList.add('on'));setTimeout(()=>cur.remove(),1600)},250)}};step()};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.6});io.observe(q)}else go()})})();
+</script>
+</body>
+</html>
+
+<script>
+/* the focus panels run from the left edge of the page to the end of the word "educator" in the header */
+(()=>{const fit=()=>{const h=document.querySelector('.mast2 h1'),r=document.querySelector('.mast2 .role:not(.sw)');if(!h||!r)return;
+ const x=(h.getBoundingClientRect().right+r.getBoundingClientRect().left)/2;/* the panel ends between "s.h" and the next word */
+ document.querySelectorAll('#stage .slide').forEach(sl=>{const fp=sl.querySelector('.fp');if(fp)fp.style.width=Math.round(x-sl.getBoundingClientRect().left)+'px'})};
+ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit)})();
+</script>
+<script>
+/* front page as a still magazine spread: each focus panel takes the place of one small picture in the grid —
+   Participatory where Light-Up Sinderut was, Creative Archival for Pasal Pasar, Curatorial for Cosmicomic,
+   Material & Tectonic for Activating KongsiKL (in the row below, its triangle pointing up to its own pictures) and
+   Space Activation for Carpark Intervention (its triangle pointing left to Public Plays) */
+(()=>{const MAP=[['f-part','light-up-sinderut','f-part',''],['f-archive','pasal-pasar','f-archive',''],['f-reimagine','cosmicomic','f-reimagine',''],
+  ['f-make','unfolding-daylight','f-make','half'],['f-place','carpark-intervention','f-place','lf']];
+ const wide=()=>matchMedia('(min-width:1100px)').matches;
+ const place=()=>{MAP.forEach(([src,tid,host,dir])=>{const sl=document.getElementById(src),hs=document.getElementById(host);if(!sl||!hs)return;
+   const fp=sl.querySelector('.fp')||hs.querySelector(`.fp[data-src="${src}"]`);const t=hs.querySelector(`:scope>.sp .tile.boxcell[data-box="${src}"]`)||hs.querySelector(`:scope>.sp .tile[data-id="${tid}"]`);if(!fp||!t)return;if(dir!=='half'){t.classList.add('boxcell');t.dataset.box=src}else t.dataset.half=src;
+   fp.dataset.src=src;
+   if(!wide()){t.style.visibility='';if(t.dataset.h0!==undefined)t.style.setProperty('height',t.dataset.h0);['left','top','width','height','right','bottom'].forEach(p=>fp.style.removeProperty(p));if(fp.parentNode!==sl)sl.appendChild(fp);return}
+   if(fp.parentNode!==hs)hs.appendChild(fp);
+   const hr=hs.getBoundingClientRect(),tr=t.getBoundingClientRect();
+   const set=(p,v)=>fp.style.setProperty(p,v,'important');
+   if(dir==='half'){/* Material & Tectonic: the tall picture keeps the top half, the white box takes the bottom half */
+    if(t.dataset.h0===undefined)t.dataset.h0=t.style.height||'';t.style.setProperty('height',t.dataset.h0);const fr=t.getBoundingClientRect(),h2=(fr.height-4)/2;t.style.setProperty('height',h2+'px','important');
+    set('left',(fr.left-hr.left)+'px');set('top',(fr.top-hr.top+h2+4)+'px');set('width',fr.width+'px');set('height',h2+'px');set('right','auto');set('bottom','auto');
+    fp.classList.add('cell');fp.classList.remove('tup','tlf');tidy(fp,sl);return}
+   set('left',(tr.left-hr.left)+'px');set('top',(tr.top-hr.top)+'px');set('width',tr.width+'px');set('height',tr.height+'px');set('right','auto');set('bottom','auto');
+   fp.classList.add('cell');fp.classList.toggle('tup',dir==='up');fp.classList.toggle('tlf',dir==='lf');
+   t.style.visibility='hidden';
+   if(src!==host)sl.classList.add('nofp');
+   tidy(fp,sl)})};
+ /* in each white box: the platforms involved as small colour chips in place of the triangle; the project list cut to
+    the two or three that fit whole, always including the project in the large picture, which carries a blinking
+    triangle */
+ const ORD=['UCSI','Colllab','Grassspace','Independent'],PC={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+ const platsOf=id=>{const p=(typeof PLT!=='undefined'&&PLT[id])||[];if(p.length)return p;const h=(typeof NM!=='undefined'&&NM[id]&&NM[id][1])||'';return PC[h]?[h]:[]};
+ const tidy=(fp,sl)=>{const as=[...fp.querySelectorAll('.fpl a')],ids=as.map(a=>(a.getAttribute('href')||'').split('p=')[1]);
+  if(!fp.querySelector('.fpc')){const set=new Set();ids.forEach(id=>platsOf(id).forEach(p=>set.add(p)));const t=fp.querySelector('.fpt');
+   const c=document.createElement('span');c.className='fpc';c.setAttribute('aria-hidden','true');c.innerHTML=ORD.filter(p=>set.has(p)).map(p=>`<i style="background:${PC[p]}"></i>`).join('');
+   if(t)t.replaceWith(c);else fp.querySelector('.fpn')?.prepend(c)}
+  const big=sl.querySelector(':scope>.sp .tile.t0')?.dataset.id;
+  as.forEach((a,i)=>{const on=ids[i]===big;a.classList.toggle('fbig',on);if(!on)a.querySelector('.fbt')?.remove();if(on&&!a.querySelector('.fbt'))a.querySelector('.ft')?.insertAdjacentHTML('afterbegin','<i class="fbt" aria-hidden="true"></i>')});
+  const lis=as.map(a=>a.parentNode);lis.forEach(li=>li.style.display='');
+  const ol=fp.querySelector('.fpl');if(!ol||!wide())return;
+  const room=fp.getBoundingClientRect().bottom-ol.getBoundingClientRect().top-parseFloat(getComputedStyle(fp).paddingBottom)-parseFloat(getComputedStyle(ol).paddingTop);
+  let k=0,used=0;const hs=lis.map(li=>li.offsetHeight);const bi=ids.indexOf(big);
+  const order=[...(bi>=0?[bi]:[]),...lis.map((_,i)=>i).filter(i=>i!==bi)],keep=new Set();
+  order.forEach(i=>keep.add(i));/* every project listed; the list scrolls */
+  lis.forEach((li,i)=>li.style.display=keep.has(i)?'':'none');
+  let prev=null;as.forEach((a,i)=>{if(!keep.has(i))return;const fy=a.querySelector('.fy'),y=(typeof YR!=='undefined'&&YR[ids[i]])||fy.textContent;fy.textContent=y===prev?'':y;prev=y})};
+ /* each strip plays through every project whose main focus it is: the big frame shows the project now playing, the
+    small frame the next one; every 4 seconds the small one moves up into the big frame and the following project takes
+    the small frame. The list in the white box runs in the same order (now playing first), with the blinking triangle
+    on the one in the big frame. Pictures swap at once, with no fade, so the page never flashes white. */
+ const VIDS={rezeki:'v00','sungai-lembing':'v11',cosmicomic:'v21','public-plays':'hv0','symphony-pavilion':'v13','hands-together':'v00',keramat:'v12',unreel:'v10','unfolding-daylight':'v10','paws-eden':'v00','barely-grounded':'v01','body-architecture':'v00','wooden-joinery':'v01','new-villages':'v01'};
+ const GRAD=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands-together','unreel','cosmicomic','public-plays']);
+ const DK={Colllab:'C',UCSI:'U',Grassspace:'G',Independent:'I'},PCx={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+ const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const CLS=['vd','tint','duo-C','duo-U','duo-G','duo-I','tc','lt','pk','tx'],VARS=['--nb','--nc','--ns','--pc'];
+ const grab=t=>({kids:[...t.childNodes],href:t.getAttribute('href'),id:t.dataset.id,al:t.getAttribute('aria-label'),cls:CLS.filter(c=>t.classList.contains(c)),v:VARS.map(k=>t.style.getPropertyValue(k))});
+ const imgFor=id=>new Promise(res=>{const tryN=(list)=>{if(!list.length)return res(null);const im=new Image();im.onload=()=>res(list[0]);im.onerror=()=>tryN(list.slice(1));im.src=list[0]};tryN([`media/${id}/p00.jpg`,`media/${id}/h00.jpg`,`media/${id}/p01.jpg`,`media/${id}/d00.jpg`])});
+ const build=async(id,yr)=>{const nm=(NM[id]||[id])[0],pl=((typeof PLT!=='undefined'&&PLT[id])||[(NM[id]||[])[1]||'Independent'])[0],v=VIDS[id];let media,src=null;
+  if(v){media=`<video${GRAD.has(id)?' data-graded':''} src="media/${id}/${v}.mp4" poster="media/${id}/${v}.jpg" muted loop playsinline preload="auto"></video>`}
+  else{src=await imgFor(id);if(!src)return null;media=`<img src="${src}" alt="">`}
+  const lc=(typeof LOC!=='undefined'&&LOC[id])||'',zh=(typeof ZH!=='undefined'&&ZH[id])||'',it=(typeof INTRO!=='undefined'&&INTRO[id])||'';
+  const h=document.createElement('a');h.innerHTML=`${media}<span class="cap"><b></b> ${escH(nm)} <small>${yr}</small></span><span class="tl2" aria-hidden="true"><i class="ln"></i><span class="ct"><small>${yr}${lc?` · ${lc}`:''}</small><b>${escH(nm)}${zh?` <span>${zh}</span>`:''}</b>${it?`<em>${it}</em>`:''}</span></span>`;
+  const cls=v?['vd']:[];if(!(v&&GRAD.has(id)))cls.push('tint','duo-'+(DK[pl]||'C'));
+  return {kids:[...h.childNodes],href:'project.html?p='+id,id,al:nm+', '+yr,cls,v:['','','',PCx[pl]||'#29c5ff']}};
+ const put=(t,p)=>{t.replaceChildren(...p.kids);t.setAttribute('href',p.href);t.dataset.id=p.id;if(p.al)t.setAttribute('aria-label',p.al);CLS.forEach(c=>t.classList.toggle(c,p.cls.includes(c)));VARS.forEach((k,i)=>p.v[i]?t.style.setProperty(k,p.v[i]):t.style.removeProperty(k));
+  t.querySelectorAll('video').forEach(v=>{v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{})})};
+ const MAPFP={};MAP.forEach(([src,,host])=>MAPFP[src]=host);
+ const fpOf=sl=>{const host=document.getElementById(MAPFP[sl.id]||sl.id);return (host&&host.querySelector(`.fp[data-src="${sl.id}"]`))||sl.querySelector('.fp')};
+ const ROT=[];
+ const setupRot=async()=>{if(ROT.length)return;for(const sl of document.querySelectorAll('#stage .slide')){const fp=fpOf(sl);if(!fp)continue;
+   const big=sl.querySelector(':scope>.sp .tile.t0');if(!big)continue;
+   const small=[...sl.querySelectorAll(':scope>.sp .tile')].find(t=>t!==big&&!t.classList.contains('boxcell')&&t.offsetWidth>40)||null;
+   const ol=fp.querySelector('.fpl'),lis=[...ol.children];let y='';const LI={};lis.forEach(li=>{const a=li.querySelector('a'),id=(a.getAttribute('href')||'').split('p=')[1],fy=a.querySelector('.fy');if(fy.textContent.trim())y=fy.textContent.trim();li.dataset.y=y;LI[id]=li});
+   const P={};sl.querySelectorAll(':scope>.sp .tile').forEach(t=>{P[t.dataset.id]=grab(t)});
+   const ids=Object.keys(LI),first=[big.dataset.id,...(small?[small.dataset.id]:[])];let Q=[...first,...ids.filter(id=>!first.includes(id))];
+   ROT.push({sl,fp,ol,LI,big,small,P,Q,s:0,yr:id=>LI[id]?LI[id].dataset.y:''});order(ROT[ROT.length-1])}};
+ const order=r=>{const n=r.Q.length,seq=r.Q.map((_,k)=>r.Q[(r.s+k)%n]);seq.forEach(id=>{const li=r.LI[id];if(li){r.ol.appendChild(li);li.querySelector('.fy').textContent=li.dataset.y}});
+  Object.keys(r.LI).filter(id=>!r.Q.includes(id)).forEach(id=>r.LI[id].remove());tidy(r.fp,r.sl);r.ol.scrollTop=0};
+ const payload=async(r,id)=>{if(r.P[id])return r.P[id];const p=await build(id,r.yr(id));if(p)r.P[id]=p;else r.Q=r.Q.filter(x=>x!==id);return p};
+ const step=async()=>{if(!wide()||document.hidden)return;for(const r of ROT){if(r.Q.length<2)continue;r.s=(r.s+1)%r.Q.length;
+   let a,pa=null;for(let g=0;g<r.Q.length&&!pa;g++){r.s=r.s%r.Q.length;a=r.Q[r.s];pa=await payload(r,a)}
+   let b,pb=null;if(r.small)for(let g=0;g<r.Q.length&&!pb;g++){b=r.Q[(r.s+1)%r.Q.length];if(b===a)break;pb=await payload(r,b)}
+   if(pa)put(r.big,pa);if(r.small&&pb&&b!==a)put(r.small,pb);order(r);
+   const nx=r.Q[(r.s+2)%r.Q.length];if(nx)payload(r,nx)}};
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(async()=>{await setupRot();setInterval(step,4000)},1500);
+ /* captions sit at the foot of every picture, to the left on pictures in the left part of a row and to the right on
+    pictures in the right part */
+ const sides=()=>document.querySelectorAll('#stage .slide').forEach(sl=>{const r=sl.getBoundingClientRect();sl.querySelectorAll(':scope>.sp .tile').forEach(t=>{const q=t.getBoundingClientRect();if(!q.width)return;t.classList.toggle('R',q.left+q.width/2>r.left+r.width/2)})});
+ addEventListener('load',()=>setTimeout(sides,400));addEventListener('resize',()=>setTimeout(sides,120));setTimeout(sides,900);
+ const go=()=>requestAnimationFrame(place);
+ addEventListener('load',()=>{go();setTimeout(go,300);setTimeout(go,1200)});addEventListener('resize',()=>setTimeout(go,50));if(document.fonts)document.fonts.ready.then(go);setTimeout(go,600)})();
+</script>
+<script>
+/* the one-line definition in each white box types itself out, letter by letter, when its row comes into view */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const run=el=>{if(el.dataset.typed)return;el.dataset.typed=1;const t=el.textContent;el.setAttribute('aria-label',t);el.textContent='';
+  const c=document.createElement('i');c.className='tcaret';c.setAttribute('aria-hidden','true');const sp=document.createElement('span');el.append(sp,c);let i=0;
+  const tick=()=>{sp.textContent=t.slice(0,++i);if(i<t.length)setTimeout(tick,38+Math.random()*40);else setTimeout(()=>c.remove(),1800)};setTimeout(tick,250)};
+ const arm=()=>{const els=[...document.querySelectorAll('#stage .fp .fpd')];if(!els.length)return setTimeout(arm,300);
+  if(!('IntersectionObserver' in window)){els.forEach(run);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});els.forEach(el=>io.observe(el))};
+ setTimeout(arm,800)})();
+</script>
+</body></html>
