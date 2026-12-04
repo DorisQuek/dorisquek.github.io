@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grassspace · Doris Quek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet catalogue, same as every page
    IDEA the commissioned practice: four services that grew out of the research, then the built interiors
@@ -83,11 +83,11 @@ nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-we
 nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
 @media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
-/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
-h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+/* page titles: IBM Plex Serif (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;letter-spacing:-.01em}
 h1 span{font-weight:500}
 @media (max-width:1099px){h1{font-size:28px;line-height:31px}}
-/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+/* TYPE as on Home: page titles in IBM Plex Serif; section headings, labels and quotes in IBM Plex Mono (typewriter,
    like file cards); small captions, lists and reading text stay in Inter */
 body{counter-reset:sec}
 .s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
@@ -204,8 +204,10 @@ const I=[{"id":"rustic-korean-bar","n":"Rustic Korean Bar","y":"2016","place":"O
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=(p,f)=>`media/${p.id}/${f}.jpg`;
 const L=[...I].sort((a,b)=>b.y-a.y);
-document.getElementById('n-in').textContent=L.length;
-document.getElementById('cards').innerHTML=L.map((p,k)=>`<button type="button" class="card" data-k="${k}" aria-haspopup="dialog"><span class="im"><img src="${src(p,p.imgs[0])}" alt="" loading="lazy"></span><span class="t">${esc(p.n)}</span><span class="m">${esc(p.y)}</span></button>`).join('');
+/* museum and exhibition interiors by Grassspace, which open their own project pages */
+const EX=[{id:'tan-kah-kee',n:'Tan Kah Kee Memorial',y:'2023'},{id:'hainan',n:'Hainan Museum',y:'2023'}];
+document.getElementById('n-in').textContent=L.length+EX.length;
+document.getElementById('cards').innerHTML=EX.map(p=>`<a class="card" href="project.html?p=${p.id}"><span class="im"><img src="media/${p.id}/p00.jpg" alt="" loading="lazy"></span><span class="t">${esc(p.n)}</span><span class="m">${esc(p.y)}</span></a>`).join('')+L.map((p,k)=>`<button type="button" class="card" data-k="${k}" aria-haspopup="dialog"><span class="im"><img src="${src(p,p.imgs[0])}" alt="" loading="lazy"></span><span class="t">${esc(p.n)}</span><span class="m">${esc(p.y)}</span></button>`).join('');
 const d=document.getElementById('dlg');
 document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=L[+b.dataset.k];
  document.getElementById('dlg-t').textContent=p.n;document.getElementById('dlg-m').textContent=p.y+' · '+p.place;

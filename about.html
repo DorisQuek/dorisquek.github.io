@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Doris Quek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet catalogue, same as the other pages
    IDEA a person read as an index: the bio, then the three hats as coloured tags, then the record
@@ -34,6 +34,9 @@ h1 span{display:block;font-weight:500}
 .bio{grid-column:4/span 6;padding-right:24px}
 .bio p{margin:0 0 18px;font-size:15px;line-height:1.55;max-width:62ch}
 .bio p:first-child{font-size:19px;line-height:1.4;font-weight:500}
+/* the bio set as the project pages' text: IBM Plex Serif, the first paragraph as the larger lede */
+.bio p{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif!important;font-size:13.7px!important;line-height:1.6!important;font-weight:400!important}
+.bio p:first-child{font-size:clamp(17px,1.35vw,19.5px)!important;line-height:1.45!important;margin-bottom:24px}
 .side{grid-column:10/span 3;font-size:11px}
 .portrait{aspect-ratio:4/5;background:#fff;display:flex;align-items:flex-end;padding:12px;color:var(--mute);font-size:10px;margin-bottom:18px;border:1px solid var(--rule)}
 .kv div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--rule)}
@@ -62,7 +65,7 @@ section.s{border-top:1px solid var(--ink);padding:24px 0 64px;align-items:start}
 footer.g{min-height:64px;font-size:10px;align-items:center}
 .cta{grid-column:4/span 6}
 .cta .lead{margin:0 0 14px;font-size:15px;line-height:1.55;max-width:56ch}
-.cta .mail{margin:0 0 14px;font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:26px;line-height:1.2}
+.cta .mail{margin:0 0 14px;font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:26px;line-height:1.2}
 .cta .note{margin:0;font-size:11px;color:var(--mute)}
 
 @media (max-width:1099px){
@@ -86,11 +89,11 @@ nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-we
 nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
 @media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
-/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
-h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+/* page titles: IBM Plex Serif (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;letter-spacing:-.01em}
 h1 span,h1 .zh{font-weight:500}
 @media (max-width:1099px){h1{font-size:28px;line-height:31px}}
-/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+/* TYPE as on Home: page titles in IBM Plex Serif; section headings, labels and quotes in IBM Plex Mono (typewriter,
    like file cards); small captions, lists and reading text stay in Inter */
 body{counter-reset:sec}
 .s>h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
@@ -152,9 +155,10 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-und
     <div style="grid-column:1/span 3"><h1>Doris Quek Shu Han<span>郭舒涵</span></h1><p class="sub">Architect, educator<br>and curator · Malaysia</p>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div></div>
     <div class="bio" id="bio-en" lang="en">
-      <p>Doris Quek Shu Han (b. 1987, Kota Kinabalu) is an architect, educator and curator who works with places in Malaysia that are still being lived and worked, even as they quietly fade: markets, fishing islands, charcoal towns, New Villages and mining towns.</p>
-      <p>Trained in architecture at UCSI University and the University of East London, she starts by listening: recording a place’s trades, livelihoods and memories through oral history, drawing, film and mapping. From there the work takes whatever form the place needs: an exhibition or museum, a structure tested in local materials, an activation of a public space, or something designed and built together with the people who live there.</p>
-      <p>Her projects rarely end as single projects. A study of an Old Klang Road market grew into years of exhibitions held inside the market itself; documenting Pangkor’s anchovy fishery led to a living museum in the working sites, and then to the charcoal kilns of Kuala Sepetang. Running through all of it is one question: should things only be preserved in museums once they no longer exist?</p>
+      <p>Doris Quek Shu Han (b. 1987, Kota Kinabalu) is an architect, educator and curator who studies the changing landscape of Malaysia’s living heritage by combining fieldwork with participatory design. She works with places that are still lived and worked even as they quietly fade: fishing islands, charcoal towns, markets, New Villages and mining towns.</p>
+      <p>Her goal is to understand how trades, crafts and the knowledge around them are made, passed on and valued, and how that is changing under tourism, export economies and the drift of young people away from home. Her methods are an architect’s: oral history, measured drawing, film, mapping, models and material testing, carried out together with communities, craftspeople and students.</p>
+      <p>A large part of the work is building archives that stay open to the people they come from. Reel Life Archival records coastal trades such as anchovy processing, wooden boatbuilding and mangrove charcoal-making. Revisit Sungai Lembing rebuilds a tin mine that can no longer be entered from company maps and miners’ memories. Both bring historical records, oral histories and new documentation together, and return them to the community.</p>
+      <p>To realise this research and bring its impact into space, she makes public-facing work: living museums inside working sites, as on Pangkor Island; exhibitions held where the story happened, as in an Old Klang Road market; digital archives and simulations; and spaces built with residents. She works through three platforms: Colllab 社計手, the participatory architecture collective she founded in 2020; UCSI University, where she has lectured since 2019 and leads community engagement in the School of Architecture and Built Environment; and Grassspace Design 草草, her design and curatorial practice, founded in 2022.</p>
     </div>
     <div class="bio" id="bio-zh" lang="zh" hidden>
       <p><span class="tbc">中文简介 — 请提供（约 250 字）。</span></p>

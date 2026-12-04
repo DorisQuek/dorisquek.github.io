@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive · Doris Quek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet archive index, a catalogue rather than a dashboard
    IDEA every project since 2012 read against the five study focuses; the focuses are the page grid
@@ -191,11 +191,11 @@ footer.g{display:flex;justify-content:space-between;align-items:center;border-to
 .row[style*="#121212"].on .mk.L::before,.row[style*="#121212"].on .mk.s::before,.row[style*="#121212"].lit .mk.L::before,.row[style*="#121212"].lit .mk.s::before{background:#fff;border-color:#fff}
 .row[style*="#121212"] .tx,.row[style*="#121212"] .meta{transition:color .2s}
 .row[style*="#121212"].on .mk,.row[style*="#121212"].lit .mk{background:none}
-/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
-h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+/* page titles: IBM Plex Serif (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;letter-spacing:-.01em}
 h1 span,h1 .zh{font-weight:500}
 @media (max-width:1099px){h1{font-size:28px;line-height:31px}}
-/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+/* TYPE as on Home: page titles in IBM Plex Serif; section headings, labels and quotes in IBM Plex Mono (typewriter,
    like file cards); small captions, lists and reading text stay in Inter */
 body{counter-reset:sec}
 .s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
@@ -428,6 +428,9 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
 #rows .row:is(.on,.lit) .aw{clip-path:inset(0 0 0 0);transition-delay:.35s}
 /* Outcome: one column, the same height as Platform */
 @media (min-width:1100px){.th .thc .opts{grid-template-rows:repeat(5,auto)!important}}
+/* phones: focus names beside the chart and above the list on one line, clear of the bars; every other year label */
+@media (max-width:1099px){.fhs{height:165px!important}.fh button{width:165px!important;white-space:nowrap}.fh b{font-size:10px}.tchart .chart{padding-right:150px}.tchart .frow .fn{right:-150px!important;font-size:9px}}
+@media (max-width:600px){.tchart .yrs span:nth-child(2n+4){color:transparent}.tchart .yrs span{font-size:8px}}
 </style>
 </head>
 <body class="v-list">
@@ -775,7 +778,7 @@ const F=[
 
 const Y0=2016,Y1=2026;
 /* the chart opens with 2012 (Sasaran, where it began), a break, then 2016 to 2026 */
-const YRS=[2012,...Array.from({length:Y1-Y0+1},(_,i)=>Y0+i)],COLS='.4fr 150px repeat('+(Y1-Y0+1)+',minmax(0,1fr))';/* a column after 2012 holds the focus names */
+const YRS=[2012,...Array.from({length:Y1-Y0+1},(_,i)=>Y0+i)],COLS='.4fr '+(innerWidth>=1100?'150px':'8px')+' repeat('+(Y1-Y0+1)+',minmax(0,1fr))';/* a column after 2012 holds the focus names */
 /* research paths through the teaching, oldest first (edit names and members here) */
 const PATHS=[ /* [name, projects, focus row the line runs along] */
  ['Joinery',['wooden-joinery','paper-reciprocal','bamboo-joinery'],3],
@@ -818,7 +821,7 @@ function drawChart(c,T,PATHS,o){o=o||{};
   PATHS.map(([name,ids,k])=>{const m=ids.filter(i=>pos[i]).sort((a,b)=>pos[a][0]-pos[b][0]);return [name,m.map(i=>pos[i][0]),m,k]}).filter(q=>q[1].length>1).sort((a,b)=>a[1][0]-b[1][0]).forEach(([name,xs,m,k])=>{
    const up=k<=1,E=up?endsA:ends,lw=name.length*5.6+16;let li=E.findIndex(e=>e<xs[0]-lw);if(li<0){li=E.length;E.push(0)}E[li]=xs[xs.length-1];
    const y=up?topY-li*lane:y0+li*lane,t=up?7:-7,guides=m.map(i=>`M${pos[i][0]},${y+t} V${up?pos[i][4]:pos[i][3]}`).join(' ');
-   svg+=`<g class="pth" data-ids="${m.join(' ')}"><path class="gd" d="${guides}"/><path d="M${xs[0]},${y} H${xs[xs.length-1]} ${xs.map(x=>`M${x},${y} V${y+t}`).join(' ')}"/><path class="hit" d="M${xs[0]},${y} H${xs[xs.length-1]}"/>${xs[0]-lw<-60?`<text x="${xs[xs.length-1]+8}" y="${y+3}">${name}</text>`:`<text x="${xs[0]-8}" y="${y+3}" text-anchor="end">${name}</text>`}</g>`});
+   svg+=`<g class="pth" data-ids="${m.join(' ')}"><path class="gd" d="${guides}"/><path d="M${xs[0]},${y} H${xs[xs.length-1]} ${xs.map(x=>`M${x},${y} V${y+t}`).join(' ')}"/><path class="hit" d="M${xs[0]},${y} H${xs[xs.length-1]}"/>${xs[0]-lw<(innerWidth>=1100?-60:0)?`<text x="${xs[xs.length-1]+8}" y="${y+3}">${name}</text>`:`<text x="${xs[0]-8}" y="${y+3}" text-anchor="end">${name}</text>`}</g>`});
   c.style.paddingBottom=(12+ends.length*lane)+'px';
   if(o.topRoom)c.style.paddingTop=(endsA.length?endsA.length*lane+10:0)+'px';
   ov.innerHTML=out+svg+'</svg>';

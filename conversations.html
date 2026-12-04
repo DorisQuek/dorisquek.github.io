@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conversations · Doris Quek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet catalogue, same as Archive, Teaching and the project pages
    IDEA the practice in other people's words and in public: what was written, said and shown about it
@@ -147,11 +147,11 @@ nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-we
 nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
 @media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
-/* page titles: Fraunces (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
-h1{font-family:Fraunces,"Noto Serif TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em}
+/* page titles: IBM Plex Serif (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;letter-spacing:-.01em}
 h1 span{font-weight:500}
 @media (max-width:1099px){h1{font-size:28px;line-height:31px}}
-/* TYPE as on Home: page titles in Fraunces; section headings, labels and quotes in IBM Plex Mono (typewriter,
+/* TYPE as on Home: page titles in IBM Plex Serif; section headings, labels and quotes in IBM Plex Mono (typewriter,
    like file cards); small captions, lists and reading text stay in Inter */
 body{counter-reset:sec}
 .s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
@@ -211,6 +211,7 @@ section.band{display:none!important}
 .rows .moreb span{display:inline-block;transition:transform .3s}
 .rows.open .moreb span{transform:rotate(180deg)}
 .rows .moreb:hover span{transform:translateY(2px)}.rows.open .moreb:hover span{transform:rotate(180deg) translateY(2px)}
+.book.blank{overflow:hidden}.book.blank .pill{white-space:normal}
 </style>
 </head>
 <body>
@@ -279,7 +280,7 @@ const C={"interviews":[
  {"year":"2019","source":"Sin Chew","title":"“巴刹天Pasal Pasar”创作联展","url":"https://www.sinchew.com.my/20190823/%E5%B7%B4%E5%88%B9%E5%A4%A9-pasal-pasar%E5%88%9B%E4%BD%9C%E8%81%94%E5%B1%95/?variant=zh-hant","img":"media/item-17.jpg","project":["pasal-pasar","Pasal Pasar"]},
  {"year":"2019","source":"China Press","title":"【字游自在】巴刹天 尝一口日常味 找一条回家的心路","url":"https://www.chinapress.com.my/20190818/%E3%80%90%E5%AD%97%E6%B8%B8%E8%87%AA%E5%9C%A8%E3%80%91%E5%B7%B4%E5%88%B9%E5%A4%A9-%E5%B0%9D%E4%B8%80%E5%8F%A3%E6%97%A5%E5%B8%B8%E5%91%B3-%E6%89%BE%E4%B8%80%E6%9D%A1%E5%9B%9E%E5%AE%B6/","img":"media/item-18.jpg","project":["pasal-pasar","Pasal Pasar"]},
  {"year":"2020","source":"Sin Chew","title":"【老建筑新魂记／01】改造老巴刹，再凝聚新力量","url":"https://www.sinchew.com.my/?p=3119261","img":"media/item-37.jpg","date":"8 November 2020"},
- {"year":"2021","source":"China Press","title":"◤柔佛人头条◢文林望村民齐打造 全柔首创移动式游乐场","url":"http://johor.chinapress.com.my/20210117/%E2%97%A4%E6%9F%94%E4%BD%9B%E4%BA%BA%E5%A4%B4%E6%9D%A1%E2%97%A2%E6%96%87%E6%9E%97%E6%9C%9B%E6%9D%91%E6%B0%91%E9%BD%90%E6%89%93%E9%80%A0-%E5%85%A8%E6%9F%94%E9%A6%96%E5%88%9B%E7%A7%BB%E5%8A%A8/","img":"media/item-14.jpg","project":["public-plays","Public Plays"]},
+ {"year":"2021","source":"China Press","title":"◤柔佛人头条◢文林望村民齐打造 全柔首创移动式游乐场","url":"https://johor.chinapress.com.my/20210117/%E2%97%A4%E6%9F%94%E4%BD%9B%E4%BA%BA%E5%A4%B4%E6%9D%A1%E2%97%A2%E6%96%87%E6%9E%97%E6%9C%9B%E6%9D%91%E6%B0%91%E9%BD%90%E6%89%93%E9%80%A0-%E5%85%A8%E6%9F%94%E9%A6%96%E5%88%9B%E7%A7%BB%E5%8A%A8/","img":"media/item-14.jpg","project":["public-plays","Public Plays"]},
  {"year":"2021","source":"Sin Chew","title":"透过幸福计划 大学生实践社会关怀行动，种下为善的种子","url":"https://www.sinchew.com.my/content/content_2457422.html","img":"media/item-33.jpg","date":"13 April 2021"},
  {"year":"2021","source":"Sin Chew","title":"“文林望，我们不一样！” 移动式游乐场方块完工了！","url":"https://www.sinchew.com.my/content/content_2403225.html","img":"media/item-34.jpg","date":"2 January 2021","project":["public-plays","Public Plays"]},
  {"year":"2020","source":"Nanyang","title":"环保材料建造 移动游乐场发挥创意","url":"https://www.enanyang.my/%E6%9F%94%E4%BD%9B/%E7%8E%AF%E4%BF%9D%E6%9D%90%E6%96%99%E5%BB%BA%E9%80%A0-%E7%A7%BB%E5%8A%A8%E6%B8%B8%E4%B9%90%E5%9C%BA%E5%8F%91%E6%8C%A5%E5%88%9B%E6%84%8F","img":"media/item-35.jpg","date":"30 December 2020","project":["public-plays","Public Plays"]},
