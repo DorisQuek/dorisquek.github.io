@@ -158,3 +158,6 @@
 .lbx .ct{font:400 12px/1.4 Inter,sans-serif!important;color:#444!important;max-width:80vw;text-align:center}
 /* posters (col, big, fit works) shown whole, never cropped */
 #page article.ow:is(.col,.big,.fit) > .mclip.oim img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+/* a film set into the opening text, between the first paragraph and the rest */
+#page .omb > .tfilm.oiv{margin:6px 0 26px;max-width:none}
+#page .omb > .tfilm.oiv video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#121212}
