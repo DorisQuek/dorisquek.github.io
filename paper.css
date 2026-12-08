@@ -161,3 +161,13 @@
 /* a film set into the opening text, between the first paragraph and the rest */
 #page .omb > .tfilm.oiv{margin:6px 0 26px;max-width:none}
 #page .omb > .tfilm.oiv video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#121212}
+/* poster-led works: the poster carries the name, so the heading and number are kept for screen readers only */
+#page article.ow:is(.col,.big,.fit,.grid) > .owh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+#page article.ow:is(.col,.big,.fit,.grid){padding-top:22px}
+/* gallery top: the line of words across, then the poster and the stall map side by side */
+#page article.ow.grid > .gtop{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important;align-items:center}
+#page article.ow.grid > .gtop > p{grid-column:1 / -1;margin:0 0 14px}
+#page article.ow.grid > .gtop > .mclip{order:0!important}
+#page article.ow.grid > .gtop > .gside{padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+#page article.ow.grid > .gtop > .gside img{width:100%;height:auto;display:block}
+@media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr!important}}

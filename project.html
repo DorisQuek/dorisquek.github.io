@@ -773,7 +773,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
 </style>
-<link rel="stylesheet" href="paper.css?v=17">
+<link rel="stylesheet" href="paper.css?v=18">
 </head>
 <body>
 <div class="wrap">
@@ -962,8 +962,9 @@ else{
        m.films: the project's own films (with sound, controls) in that column; m.big: one film shown large under the spread */
     const PST=`<figure class="mclip oim ${k%2?'l':'r'}"><button type="button" class="oth" data-ok="${k}" data-oj="0" aria-label="Enlarge poster"><img src="${src(p,ims[0])}" alt="" loading="lazy"></button></figure>`;
     const FL=[].concat(m.films||[]).map(x=>`<figure class="othv"><video data-auto controls muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}"></video><figcaption>${esc(x[1]||'')}</figcaption></figure>`);
-    if(m.col||m.grid||m.big){b=(m.grid?`<div class="gtop">${ims.length?PST:''}${D}</div>`:`${ims.length?PST:''}${D}`);
-     const R=m.col?[...ys.map((_,i)=>film(i)),...FL,...cl.map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...ims.slice(1).map((x,j)=>`<button type="button" class="oth" data-ok="${k}" data-oj="${j+1}" aria-label="Enlarge photo ${j+2}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`)]:m.grid?ims.slice(1).map((x,j)=>`<button type="button" class="oth${j<(m.grid|0)?' lead':''}" data-ok="${k}" data-oj="${j+1}" aria-label="Enlarge picture ${j+2}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):ims.slice(1).map((x,j)=>`<button type="button" class="oth" data-ok="${k}" data-oj="${j+1}" aria-label="Enlarge photo ${j+2}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`);
+    if(m.col||m.grid||m.big){const SD=m.side?`<button type="button" class="oth gside" data-ok="${k}" data-oj="1" aria-label="Enlarge picture 2"><img src="${src(p,ims[1])}" alt="" loading="lazy"></button>`:'',G0=m.side?2:1;
+     b=(m.grid?`<div class="gtop">${D}${ims.length?PST:''}${SD}</div>`:`${ims.length?PST:''}${D}`);
+     const R=m.col?[...ys.map((_,i)=>film(i)),...FL,...cl.map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...ims.slice(1).map((x,j)=>`<button type="button" class="oth" data-ok="${k}" data-oj="${j+1}" aria-label="Enlarge photo ${j+2}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`)]:m.grid?ims.slice(G0).map((x,j)=>`<button type="button" class="oth${j<(m.grid|0)?' lead':''}" data-ok="${k}" data-oj="${j+G0}" aria-label="Enlarge picture ${j+G0+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):ims.slice(1).map((x,j)=>`<button type="button" class="oth" data-ok="${k}" data-oj="${j+1}" aria-label="Enlarge photo ${j+2}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`);
      return `<article class="ow${m.grid?' grid':''}${m.col?' col':''}${m.fit?' fit':''}${m.big?' big':''}" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3>${b}${R.length?`<div class="oths">${R.join('')}</div>`:''}${m.big&&ys.length?`<figure class="owf owbig">${yt(ys[0],yl[0]||'')}<figcaption>${esc(yl[0]||'Film')}</figcaption></figure>`:''}</article>`}
     if(cl.length&&ys.length)b=`<div class="owp">${CLIP(cl[0],'','pr')}${film(0)}</div>${D}${ys.slice(1).map((_,i)=>film(i+1,1)).join('')}`;
     else if(cl.length)b=`${CLIP(cl[0],p._own?CAP(cl[0]):'',k%2?'l':'r')}${D}`;
@@ -1221,6 +1222,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=17"></script>
+<script src="paper.js?v=18"></script>
 </body>
 </html>
