@@ -462,3 +462,18 @@
  #page .ulst img,#page .ulsxi img,#page .ulsxt p,#page .ulmap button{transition:none}
  #page .ulpt.run .ulk button.on i::after{animation:none}
 }
+/* === wix-b === PJ6 Micro Park cart build-up frames; Parking Day before-and-after pair */
+#page .carts .cview.wxb-cv{position:relative}
+#page .carts .wxb-seq{position:absolute;left:0;top:0;width:100%;aspect-ratio:5000/2535;pointer-events:none;opacity:0;transition:opacity .35s}
+#page .carts .wxb-seq.on{opacity:1}
+#page .carts .wxb-seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+#page .carts .wxb-seq img.on{opacity:1}
+#page .bapair{margin:40px 0 8px;padding-top:18px;border-top:var(--hair)}
+#page .bapair > .label{display:block;margin:0 0 14px}
+#page .bapair .barow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#page .bapair figure{margin:0}
+#page .bapair img{width:100%;aspect-ratio:1100/890;object-fit:cover;display:block;background:#f4f4f1}
+#page .bapair figcaption{margin-top:8px;font:400 13px/1.55 Inter,sans-serif;color:#555}
+#page .bapair figcaption b{font:500 11px/1.55 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#121212;margin-right:6px}
+@media (max-width:760px){#page .bapair .barow{grid-template-columns:1fr;gap:20px}}
+@media (prefers-reduced-motion:reduce){#page .carts .wxb-seq,#page .carts .wxb-seq img{transition:none}}

@@ -273,3 +273,40 @@
   if(!document.getElementById('page'))return;
   if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
 })();
+/* === wix-b === PJ6 Micro Park: choosing a cart builds the park up for that use, module by module,
+   as the old site's animations did, ending on the finished view. Frames load only for the cart chosen;
+   with reduced motion the finished view shows at once. */
+(function(){
+  var id=new URLSearchParams(location.search).get('p');
+  if(id!=='pj6-micro-park')return;
+  var p=[].concat(window.MORE||[],window.LESS||[]).filter(function(x){return x.id===id})[0];
+  if(!p||!p.carts||!p.carts.seq)return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=750;
+  var init=function(sec){
+    if(sec._wxb)return;sec._wxb=1;
+    var fig=sec.querySelector('.cview'),bs=[].slice.call(sec.querySelectorAll('.cart'));if(!fig)return;
+    fig.classList.add('wxb-cv');
+    var lay=document.createElement('div');lay.className='wxb-seq';lay.setAttribute('aria-hidden','true');fig.insertBefore(lay,fig.firstChild);
+    var cur=-1,run=0,dwell=0;
+    var play=function(i){
+      if(i===cur)return;cur=i;var my=++run;lay.innerHTML='';lay.classList.remove('on');
+      var fs=p.carts.seq[i]||[];if(still||!fs.length)return;
+      var ims=fs.map(function(f){var m=new Image();m.alt='';m.src='media/'+p.id+'/'+f+'.jpg';lay.appendChild(m);return m});
+      var ready=function(m){return new Promise(function(r){if(m.complete)r();else{m.onload=m.onerror=function(){r()}}})};
+      Promise.all(ims.map(ready)).then(function(){
+        if(my!==run)return;var k=0;ims[0].classList.add('on');lay.classList.add('on');
+        var next=function(){if(my!==run)return;k++;
+          if(k<ims.length){ims[k].classList.add('on');setTimeout(next,STEP)}
+          else lay.classList.remove('on')};          /* the finished view underneath shows through */
+        setTimeout(next,STEP)});
+    };
+    bs.forEach(function(b,i){
+      b.addEventListener('mouseenter',function(){clearTimeout(dwell);dwell=setTimeout(function(){play(i)},140)});
+      b.addEventListener('mouseleave',function(){clearTimeout(dwell)});
+      b.addEventListener('focus',function(){play(i)});b.addEventListener('click',function(){play(i)});
+    });
+  };
+  var go=function(){var s=document.querySelectorAll('#page .carts');[].forEach.call(s,init);return s.length};
+  if(!document.getElementById('page'))return;
+  if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
+})();
