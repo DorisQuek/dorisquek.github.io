@@ -773,7 +773,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
 </style>
-<link rel="stylesheet" href="paper.css?v=8">
+<link rel="stylesheet" href="paper.css?v=10">
 </head>
 <body>
 <div class="wrap">
@@ -918,6 +918,7 @@ else{
  const lgs=BIL?`<div class="lgs" role="group" aria-label="Language"><button type="button" data-lg="both" aria-pressed="true">EN · 中文</button><button type="button" data-lg="en" aria-pressed="false">English</button><button type="button" data-lg="zh" aria-pressed="false">中文</button></div>`:'';
  /* a strip of photos to drag through, as on the stage pages */
  const STRIP=(items,lab)=>{const n=items.length;return `<figure class="mstrip"${lab?` aria-label="${esc(lab)}"`:''}><div class="tps" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${n} photos">${items.map((it,j)=>`<button type="button" data-mj="${j}" aria-label="Enlarge photo ${j+1} of ${n}"><img src="${src(p,it[0])}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div><div class="tpn"><button type="button" class="tpb" data-dir="-1" aria-label="Previous photo">←</button><span class="tpc">1 / ${n}</span><button type="button" class="tpb" data-dir="1" aria-label="Next photo">→</button><figcaption class="tpcap" data-caps='${esc(JSON.stringify(items.map(x=>x[1]||'')))}'></figcaption></div></figure>`};
+ const CAP=x=>{const c=(p.clips||[]).map(y=>Array.isArray(y)?y:[y,'']).find(y=>y[0]===x);return c?c[1]:''};
  const CLIP=(x,cap,cls)=>`<figure class="mclip ${cls||''}"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
  /* a book that turns its own pages: each spread pairs a story title with its toy */
  const BOOK=()=>{const L=(p.list&&p.list.items)||[];return `<figure class="bk" aria-label="The six stories, turning like pages"><div class="bkb"><div class="bkl"><span class="bkt">Cosmicomics</span><span class="bks">six stories, six toys</span></div><div class="bkr">${L.map((s,k)=>{const m=s[2]||{};return `<div class="bkp" style="--i:${k}"><div class="bkf"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b><i>${m.st?m.st.replace(/^In the story, /,''):''}</i></div><div class="bkk">${m.clip?`<img src="${U(p.id,[].concat(m.clip)[0],'jpg')}" alt="" loading="lazy">`:''}</div></div>`}).join('')}</div></div><figcaption>The six stories the toys were drawn from, turning page by page.</figcaption></figure>`};
@@ -940,9 +941,10 @@ else{
     if(b.img){cur.i.push(...b.img);if(b.t)cur.h.push(stFig({p:b.t,zh:b.tz}))}
     if(b.sp){const s=b.sp;[].concat(s.p||[]).forEach((x,i)=>cur.h.push(stFig({p:x,zh:(s.pz||[])[i]})));if(s.img)cur.i.push(...s.img);if(s.v)cur.c.push(s.v)}
     if(b.v)cur.c.push(b.v);if(b.film)cur.c.push(b.film)});add();p._synth='story'}
-  else if((p.steps||[]).length){let ci=0;p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),c=ci<CL.length?[CL[ci++][0]]:[];
-    items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c}])});
-   while(ci<CL.length&&items.length){items[(ci)%items.length][2].clip.push(CL[ci][0]);ci++}p._synth='steps'}
+  else if((p.steps||[]).length){let ci=0;const own=p.steps.some(s=>s[4]);p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),T=s[4],c=own?[].concat((T&&T.clip)||[]):ci<CL.length?[CL[ci++][0]]:[];
+    /* a step may carry its own part of the story and its own clips: s[4] = {p:[paragraphs], clip:[ids]} */
+    items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c,html:T&&T.p?(s[2]?`<p>${s[2]}</p>`:'')+[].concat(T.p).map(x=>`<p>${x}</p>`).join(''):undefined}])});
+   if(!own)while(ci<CL.length&&items.length){items[(ci)%items.length][2].clip.push(CL[ci][0]);ci++}p._synth='steps';p._own=own}
   else{CL.filter(c=>c[1]).forEach(c=>items.push([c[1],'',{clip:[c[0]]}]));const rest=CL.filter(c=>!c[1]).map(c=>c[0]);
    items.push([items.length?'More of the work':'The work','',{img:(p.gal||[]).slice(0,12),clip:rest.slice(0,1)}]);if(rest.length>1)items[items.length-1][2].more=rest.slice(1);p._synth='clips'}
   /* a short list of its own (samples, partners) follows as the last entries */
@@ -950,19 +952,19 @@ else{
   p.list={lab,items}}
  if(p.mode==='outcomes'){const L=(p.list&&p.list.items)||[],made=p._synth==='steps'||p._synth==='story'?[]:(p.steps||[]).flatMap(s=>(Array.isArray(s[3])?s[3]:[]).map(x=>[x,s[1]+' · '+s[0]]));
   h+=S('The project','',`<div class="om"><nav class="omi" aria-label="${esc(p.list?p.list.lab:'Works')}"><span class="label">${esc(p.list?p.list.lab:'Works')}</span><ol>${L.map((s,k)=>`<li><a href="#w${k}" data-wk="${k}"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b></a></li>`).join('')}</ol></nav>
-   <div class="omb">${p.lede?`<figure class="ofl"><video data-auto muted loop playsinline preload="none"${PO(p.id,p.lede)} data-src="${U(p.id,p.lede,'mp4')}"></video><figcaption>A group of readers</figcaption></figure>`:''}<p class="lede">${p.p1}</p>${p.id==='cosmicomic'?BOOK():''}${(()=>{/* the text after the lede: one column at reading width; when it runs long it splits into two columns side by side */const ps=[p.p2,p.p3,...(p._synth==='story'?[]:(p.more||[]))].filter(Boolean),n=ps.join(' ').replace(/<[^>]+>/g,'').length;return ps.length?`<div class="otx${n>1400&&ps.length>1?' two':''}">${ps.map(x=>`<p>${x}</p>`).join('')}</div>`:''})()}
+   <div class="omb">${p.lede?`<figure class="ofl"><video data-auto muted loop playsinline preload="none"${PO(p.id,p.lede)} data-src="${U(p.id,p.lede,'mp4')}"></video><figcaption>A group of readers</figcaption></figure>`:''}<p class="lede">${p.p1}</p>${p.id==='cosmicomic'?BOOK():''}${(()=>{/* the text after the lede: one column at reading width; when it runs long it splits into two columns side by side */const ps=[p.p2,p.p3,...(p._synth==='story'||p._own?[]:(p.more||[]))].filter(Boolean),n=ps.join(' ').replace(/<[^>]+>/g,'').length;return ps.length?`<div class="otx${n>1400&&ps.length>1?' two':''}">${ps.map(x=>`<p>${x}</p>`).join('')}</div>`:''})()}
    ${L.map((s,k)=>{const m=s[2]||{},cl=[].concat(m.clip||[]),ys=[].concat(m.yt||[]),yl=[].concat(m.ytl||[]),ims=[].concat(m.img||[]),D=(m.html?m.html:m.pp?`<p>${m.pp}</p>`:s[1]?`<p>${s[1]}</p>`:'')+(m.by?`<p class="owby"><span>Made by</span> ${m.by}</p>`:'');
     /* a work with no clip of its own takes the project's clips whose caption names it ("Body Memory · …") */
     if(!cl.length)(p.clips||[]).forEach(c=>{const a=Array.isArray(c)?c:[c,''];if(String(a[1]||'').startsWith(s[0]+' ·'))cl.push(a[0])});
     const film=(i,solo)=>`<figure class="owf${solo?' solo':''}">${yt(ys[i],yl[i]||'')}<figcaption>${esc(yl[i]||'Film')}</figcaption></figure>`;
     let b;
     if(cl.length&&ys.length)b=`<div class="owp">${CLIP(cl[0],'','pr')}${film(0)}</div>${D}${ys.slice(1).map((_,i)=>film(i+1,1)).join('')}`;
-    else if(cl.length)b=`${CLIP(cl[0],'',k%2?'l':'r')}${D}`;
+    else if(cl.length)b=`${CLIP(cl[0],p._own?CAP(cl[0]):'',k%2?'l':'r')}${D}`;
     else if(ys.length>1)b=`${D}<div class="owp">${ys.map((_,i)=>film(i)).join('')}</div>`;
     else if(ys.length)b=`${D}${film(0,1)}`;
     else if(ims.length)b=`<figure class="mclip oim ${k%2?'l':'r'}"><button type="button" class="oth" data-ok="${k}" data-oj="0" aria-label="Enlarge photo"><img src="${src(p,ims[0])}" alt="" loading="lazy"></button></figure>${D}`;
     else b=D;
-    const more=[...cl.slice(1).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(m.more||[]).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(ims.length>1||(ims.length&&(cl.length||ys.length))?ims.map((x,j)=>(j===0&&!cl.length&&!ys.length)?'':`<button type="button" class="oth" data-ok="${k}" data-oj="${j}" aria-label="Enlarge photo ${j+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):[])];
+    const more=[...cl.slice(1).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${p._own&&CAP(x)?`<figcaption>${esc(CAP(x))}</figcaption>`:''}</figure>`),...(m.more||[]).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(ims.length>1||(ims.length&&(cl.length||ys.length))?ims.map((x,j)=>(j===0&&!cl.length&&!ys.length)?'':`<button type="button" class="oth" data-ok="${k}" data-oj="${j}" aria-label="Enlarge photo ${j+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):[])];
     return `<article class="ow" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3>${m.st?`<p class="owq">${m.st}</p>`:''}${b}${more.filter(Boolean).length?`<div class="oths">${more.join('')}</div>`:''}</article>`}).join('')}${filmIn||''}${filmRest||''}
    </div></div>`,'proj omode');
   const FX=`<dl class="facts">${facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;

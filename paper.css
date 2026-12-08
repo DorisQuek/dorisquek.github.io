@@ -60,10 +60,16 @@
     margin-right:-152px;padding-bottom:34px;border-top:var(--hair)!important;
     background:linear-gradient(#e2e2dd,#e2e2dd) center top/.5px 100% no-repeat}
   #page article.ow:has(> .oths) > *{grid-column:1}
-  #page article.ow:has(> .oths) > .owh{grid-row:1}
-  #page article.ow:has(> .oths) > p{grid-row:2}
-  #page article.ow:has(> .oths) > .mclip{grid-row:3;float:none;width:100%;margin:10px 0 0}
-  #page article.ow:has(> .oths) > .oths{grid-column:2;grid-row:1 / span 4;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #page article.ow:has(> .oths) > .owh{grid-row:1;order:0}
+  #page article.ow:has(> .oths) > p{order:1}   /* one row per paragraph, in reading order */
+  #page article.ow:has(> .oths) > .mclip{order:2;float:none;width:100%;margin:10px 0 0}
+  #page article.ow:has(> .oths) > .oths{grid-column:2;grid-row:1 / span 8;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  /* a second clip leads the right page at full width, so it reads as film rather than a thumbnail */
+  #page article.ow:has(> .oths) > .oths > .othv{grid-column:1 / -1}
+  #page article.ow:has(> .oths) > .oths > .othv video{width:100%;height:auto;display:block}
+  #page article.ow > .oths > .othv figcaption{font-size:10.5px;color:#777;margin-top:5px}
 }
 @media (min-width:1100px){
   /* a right page with few photographs lets them grow to fill it */
