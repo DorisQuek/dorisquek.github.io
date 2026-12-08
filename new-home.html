@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New homepage (preview) · Doris Quek</title>
+<meta name="description" content="Architecture, exhibitions and archives made with places in Malaysia that are still lived and worked: markets, fishing islands, charcoal towns, New Villages and mining towns.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121212;--mute:#55554f;--rule:#e8e8e3;--paper:#fff;--hi:#f3ff00;
+  --colllab:#29c5ff;--grassspace:#52ff3d;--ucsi:#ff3426;--personal:#121212;
+  --f-serif:"IBM Plex Serif","Noto Serif TC","Noto Sans TC",Georgia,serif;
+  --f-mono:"IBM Plex Mono","Noto Sans TC",monospace;
+  --f-sans:Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --t-label:10px;--t-small:11px;--t-body:13px;--t-lede:14px;--t-h3:19px;--t-h1:32px;
+  --t-display:32px;
+  --m:72px;--max:1440px;--ease:cubic-bezier(.3,.7,.3,1);
+}
+@media (max-width:1099px){:root{--m:clamp(16px,5vw,40px);--t-h1:28px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.45 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--m)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.label{font:500 var(--t-label)/14px var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* preview strip */
+.pv{background:var(--hi);font:500 12px/1.4 var(--f-mono);letter-spacing:.02em}
+.pv .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.pv a{text-decoration:underline;text-underline-offset:3px}
+
+/* menu */
+nav.g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px 0 0;font-size:var(--t-small)}
+nav.g a{padding:4px 0;border-bottom:1.5px solid transparent;white-space:nowrap}
+nav.g a:hover,nav.g a[aria-current]{border-color:var(--ink)}
+nav.g .sp{flex:1}
+nav.g .pt i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}
+@media (max-width:599px){nav.g{gap:6px 16px}nav.g .sp{flex-basis:100%;height:0}}
+
+/* 1 first screen */
+.hero{padding:clamp(32px,5vw,64px) 0 0}
+.hero h1{font:600 var(--t-display)/35px var(--f-serif);letter-spacing:-.01em;margin:0}
+@media (max-width:1099px){.hero h1{font-size:28px;line-height:31px}}
+.hero .roles{margin:6px 0 0;font:italic 400 11px/15px var(--f-sans);letter-spacing:0;text-transform:none;color:var(--mute)}
+.hero .stmt{font:400 var(--t-lede)/1.5 var(--f-mono);max-width:44em;margin:14px 0 0}
+.film{position:relative;margin:clamp(40px,6vw,72px) 0 0;aspect-ratio:20/9;background:#1b1b1b;overflow:hidden}
+.film .hv{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--ease)}.film .hv.on{opacity:1}
+.film figcaption{position:absolute;left:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));width:100%}
+.film figcaption a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:599px){.film{aspect-ratio:4/5}}
+
+/* section heads */
+.sec{padding:clamp(56px,8vw,112px) 0 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1.5px solid var(--ink);padding-top:12px;margin-bottom:28px}
+.sh h2{margin:0}
+
+/* 2 roles: the three roles stay put while the page scrolls; the frame beside them steps through each role's projects,
+   and the highlight moves to the role the picture belongs to */
+.rl{position:relative}
+.rlst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.rlt{display:flex;flex-direction:column}
+.row{display:flex;flex-direction:column;gap:10px;padding:22px 0;border-top:1px solid var(--rule);transition:opacity .4s}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .n{color:var(--mute)}
+.row .t{font:600 clamp(20px,2.4vw,40px)/1.08 var(--f-serif);letter-spacing:-.01em}
+.row .d{font-size:var(--t-body);max-width:40ch}
+.row .go{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .go b{font:600 clamp(15px,1.4vw,19px)/1.2 var(--f-serif);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.row .pg{display:flex;gap:6px;margin-top:2px}.row .pg i{width:18px;height:2px;background:var(--rule)}.row .pg i.on{background:var(--ink)}
+.row .thumb{display:none}
+.rls{position:relative;aspect-ratio:4/3;max-height:calc(100vh - 96px);width:100%;background:#1b1b1b;overflow:hidden}
+.rtr{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
+.rls .sl{position:relative;height:100%;border-bottom:6px solid var(--paper)}
+.rls .sl img,.rls .sl video{position:absolute;inset:0}
+@media (max-width:899px){.rtr{transform:none!important}}
+.rcap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:var(--t-small)}
+.rcap a b{font:600 var(--t-h3)/1.25 var(--f-serif)}
+.rcap a:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){
+  .rl.js{height:calc(var(--k) * 55vh + 100vh)}
+  .rl.js .rlst{position:sticky;top:0;height:100vh;padding:24px 0}
+  .rl.js .row:not(.cur){opacity:.32}
+}
+@media (max-width:899px){
+  .rlst{display:block}.rlm{display:none}
+  .row .thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ddd;order:-1}
+  .row .pg{display:none}
+}
+
+/* focus dots */
+.dots{display:inline-flex;gap:5px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.dots i.L{background:var(--ink)}
+.dots i.n{border-color:var(--rule)}
+.rl.lit .dots i{border-color:#fff}.rl.lit .dots i.L{background:#fff}.rl.lit .dots i.n{border-color:rgba(255,255,255,.3)}
+
+/* 3 six works: magazine rhythm, captions under the photo */
+.works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px}
+.w{display:flex;flex-direction:column}
+.w .ph{position:relative;overflow:hidden;background:#e9e6de}
+.w .ph img,.w .ph video{transition:transform .6s var(--ease)}
+.w:hover .ph img{transform:scale(1.02)}
+.w .ph video{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.w.play .ph video{opacity:1}
+.w .edge{position:absolute;left:0;top:0;bottom:0;width:6px}
+.w .meta{margin-top:14px}
+.w h3{font:500 var(--t-h3)/1.25 var(--f-serif);margin:6px 0 6px}
+.w h3 span{font-family:"Noto Serif TC",var(--f-serif);font-size:.82em;margin-left:8px}
+.w p{margin:0;max-width:52ch}
+.w .tags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;font-size:var(--t-small)}
+.tag{display:inline-flex;align-items:center;gap:6px}
+.tag i{width:10px;height:10px;display:inline-block}
+.todo{border-bottom:1.5px dashed var(--mute);color:var(--mute)}
+.w1{grid-column:1/span 8}.w1 .ph{aspect-ratio:16/10}
+.w2{grid-column:9/span 4}.w2 .ph{aspect-ratio:4/5}
+.w3,.w4,.w5{grid-column:span 4}.w3 .ph,.w4 .ph,.w5 .ph{aspect-ratio:4/3}
+.w6{grid-column:3/span 10}.w6 .ph{aspect-ratio:21/9}
+@media (max-width:899px){
+  .works{grid-template-columns:1fr;gap:40px}
+  .works .w{grid-column:1/-1}
+  .w .ph{aspect-ratio:4/3!important}
+}
+
+/* 4 archive band */
+.band{margin-top:8px}
+.brow{display:flex;align-items:center;gap:12px;padding:6px 0;position:relative}
+.brow .fl{flex:0 0 170px;font:500 var(--t-label)/14px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;padding:4px 0;text-align:left;color:inherit;cursor:pointer}
+.brow .fl span{display:block;font:400 12px/1.35 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--mute);margin-top:2px}
+.cells{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;height:30px;padding:4px 0}
+.cells::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:0;background:var(--hi);z-index:0}
+.brow.sweep .cells::before{animation:sw 2.4s var(--ease) forwards}
+@keyframes sw{to{width:100%}}
+.c{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+/* as on the Archive: each project is a short black band in every focus it carries (outlined where supporting) */
+.c{align-self:stretch}
+.c i{width:6px;height:100%;background:var(--ink);transition:background .25s,box-shadow .25s}
+.c i.s{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.c.lit i,.c.lit i.s{background:var(--pc);box-shadow:none}
+.c.lit.ind i{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.c.fl i{background:var(--hi);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* the hovered project reads as one line through the focuses, in its platform colour */
+#bhv{position:absolute;width:6px;background:var(--pc,#121212);pointer-events:none;opacity:0;z-index:1;transition:opacity .2s}
+#bhv.on{opacity:1}#bhv.ind{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cols{position:absolute;inset:0 0 0 182px;z-index:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));pointer-events:none}
+.bandwrap{position:relative}
+.colhit{pointer-events:auto;display:block;height:100%}
+.colhit:hover,.colhit:focus-visible,.colhit.on{background:color-mix(in srgb,var(--pc) 28%,transparent)}
+.years{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-left:182px;margin-top:6px;font:500 10px/1 var(--f-mono);color:var(--mute)}
+.years span{white-space:nowrap;overflow:visible}
+.bcap{margin-top:18px;min-height:48px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.bcap #cap b{font:500 var(--t-h3)/1.25 var(--f-serif)}
+.more{font-weight:500;border-bottom:1.5px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:var(--t-small)}
+@media (max-width:899px){
+  .brow{flex-wrap:wrap;gap:2px}
+  .brow .fl{flex-basis:100%}
+  .cols{inset:0;display:none}
+  .years{margin-left:0}
+  .c i{width:7px;height:7px;border-width:1.2px}
+  .years span:nth-child(n){visibility:hidden}.years span:first-child,.years span:last-child{visibility:visible}
+  .hint{display:none}
+}
+
+footer{margin-top:clamp(72px,10vw,128px);border-top:1.5px solid var(--ink);padding:16px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:var(--t-small)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{border-bottom:1px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<div class="pv" role="note"><div class="wrap"><span>Preview · new homepage. Role lines and project roles are drafts to confirm.</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="clip-editor.html">Edit video clips</a><a href="index.html">← Current homepage</a></span></div></div>
+
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="new-home.html" aria-current="page">New homepage</a>
+    <a href="archive.html">Archive</a>
+    <span class="sp" aria-hidden="true"></span>
+    <a href="grassspace.html" class="pt"><i style="background:var(--grassspace)"></i>Grassspace Design 草草</a>
+    <a href="research.html" class="pt"><i style="background:var(--ucsi)"></i>Teaching · UCSI University</a>
+    <a href="colllab.html" class="pt"><i style="background:var(--colllab)"></i>Colllab 社計手</a>
+    <a href="conversations.html">Conversations</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <!-- 1 first screen -->
+  <header class="hero">
+    <h1>Doris Quek</h1>
+    <p class="roles label">Architect · Curator · Educator</p>
+    <p class="stmt">Studying the changing landscape of Malaysia’s living heritage by combining fieldwork with participatory design, and bringing it back as exhibitions, living museums and archives, and as workshops where students design and build with communities.</p>
+    <figure class="film" style="margin-left:0;margin-right:0">
+      <video id="hv" class="hv on" muted playsinline preload="none" poster="media/keramat/v12.jpg" aria-label="Short clips from Doris Quek's projects, starting with a drone flight over Taman Keramat"></video><video id="hv2" class="hv" muted playsinline preload="none" aria-hidden="true"></video>
+      <figcaption class="label" id="hcap"><a href="project.html?p=keramat">Keramat Garden Library</a> · Taman Keramat, Kuala Lumpur · 2021</figcaption>
+    </figure>
+  </header>
+
+  <!-- 2 three roles -->
+  <section class="sec" aria-labelledby="h-roles">
+    <div class="sh"><h2 id="h-roles" class="label">Three ways of working</h2><span class="label mute hint">Scroll to see the work</span></div>
+    <div class="rl" id="rl"><div class="rlst">
+      <div class="rlt">
+      <a class="row cur" data-r="0" href="grassspace.html">
+        <img class="thumb" src="media/barely-grounded/v01.jpg" alt="" loading="lazy">
+        <span class="n label">01</span>
+        <span class="t">Creative direction &amp; design</span>
+        <span class="d">Exhibitions, museums and installations that turn local knowledge into space.</span>
+        <span class="go"><b>Grassspace Design →</b><span class="dots" data-f="--LLs" aria-hidden="true"></span></span>
+        <span class="pg" aria-hidden="true"></span>
+      </a>
+      <a class="row" data-r="1" href="research.html">
+        <img class="thumb" src="media/unfolding-daylight/v10.jpg" alt="" loading="lazy">
+        <span class="n label">02</span>
+        <span class="t">Educator</span>
+        <span class="d">Studios and workshops where students design and build with real communities.</span>
+        <span class="go"><b>Teaching · UCSI University →</b><span class="dots" data-f="L--Ls" aria-hidden="true"></span></span>
+        <span class="pg" aria-hidden="true"></span>
+      </a>
+      <a class="row" data-r="2" href="colllab.html">
+        <img class="thumb" src="media/public-plays/v00.jpg" alt="" loading="lazy">
+        <span class="n label">03</span>
+        <span class="t">Community &amp; culture work</span>
+        <span class="d">Long-term work with fishing, charcoal and mining towns to record what they know and keep it working.</span>
+        <span class="go"><b>Colllab →</b><span class="dots" data-f="LL--s" aria-hidden="true"></span></span>
+        <span class="pg" aria-hidden="true"></span>
+      </a>
+      </div>
+      <div class="rlm"><div class="rls" id="rls" aria-hidden="true"></div><div class="rcap" id="rcap"></div></div>
+    </div></div>
+  </section>
+
+  <!-- 3 six selected works -->
+  <section class="sec" aria-labelledby="h-works">
+    <div class="sh"><h2 id="h-works" class="label">Selected works</h2><a class="label" href="archive.html">All projects →</a></div>
+    <div class="works" id="works"></div>
+  </section>
+
+  <!-- 4 archive band -->
+  <section class="sec" aria-labelledby="h-band">
+    <div class="sh"><h2 id="h-band" class="label">Archive · five focuses</h2><span class="label mute" id="bn"></span></div>
+    <div class="bandwrap" id="bandwrap">
+      <div id="band" class="band"></div>
+      <div class="cols" id="cols"></div><span id="bhv" aria-hidden="true"></span>
+    </div>
+    <div class="years" id="years" aria-hidden="true"></div>
+    <div class="legend" aria-label="Platforms">
+      <span class="tag"><i style="background:var(--grassspace)"></i>Grassspace</span>
+      <span class="tag"><i style="background:var(--ucsi)"></i>UCSI</span>
+      <span class="tag"><i style="background:var(--colllab)"></i>Colllab</span>
+      <span class="tag"><i style="background:var(--personal)"></i>Independent</span>
+      <span class="tag mute"><i style="width:6px;height:12px;background:var(--ink)"></i>main focus</span><span class="tag mute"><i style="width:6px;height:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)"></i>supporting</span>
+    </div>
+    <div class="bcap"><p id="cap" aria-live="polite" style="margin:0">Hover a focus or a project.</p><a class="more" href="archive.html">Open the Archive →</a></div>
+  </section>
+
+  <footer>
+    <span>Doris Quek · Architect, curator, educator · Kuala Lumpur</span>
+    <nav aria-label="Footer"><a href="about.html">About &amp; contact</a><a href="conversations.html">Conversations</a><a href="#top">Back to top ↑</a></nav>
+  </footer>
+</div>
+
+<script src="clips.js"></script>
+<script>
+const FOC=[
+ ['Participatory','part','Co-design · Live-build · Community workshop · Participatory game'],
+ ['Creative Archival','archive','Oral history · Measured drawing · Film & photography · Mapping'],
+ ['Curatorial Design','reimagine','Curation · Exhibition design · Literary adaptation · Digital transformation'],
+ ['Material & Tectonic','make','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping'],
+ ['Space Activation','place','Public-space intervention · Temporary installation · Play & programming']];
+const A='2026 LLLss|2026 -LLs-|2026 -LLs-|2026 -sL--|2026 ---L-|2026 --sL-|2026 s--L-|2026 LL---|2025 -LsLs|2025 sL-sL|2025 L--LL|2025 L----|2024 s--LL|2024 s--LL|2024 L----|2023 LLssL|2022 --Ls-|2023 -sLs-|2023 -sLs-|2022 --sL-|2022 L--sL|2022 ---L-|2022 --L--|2020 ---L-|2020 -L---|2020 -L---|2021 L--LL|2020 L--LL|2019 -LL--|2022 ---L-|2018 ---L-|2019 s--sL|2016 s---L|2018 ----L|2017 s-Ls-|2016 ----L|2016 L----|2016 --L--|2016 --L--|2012 Ls-LL';
+const IDS='sungai-lembing new-villages rezeki chung-hwa unfolding-daylight xiao-en cycu-eco-materiality creative-archival reimagining-charcoal gap-space hands-together light-up-sinderut barely-grounded symphony-pavilion shoka unreel body-architecture tan-kah-kee hainan new-vernacular-ground paws-eden bamboo-joinery project-cosimo paper-reciprocal lukis-siang-malam temu-tamu-timun keramat public-plays pasal-pasar form-play wooden-joinery pj6-micro-park kongsikl parking-day cosmicomic urban-linear-park latrine tracing-calvino miniature-town sasaran';
+const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["Eco-Material × Water Workshop", "UCSI"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "UCSI"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "Independent"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "pj6-micro-park": ["PJ6 Micro Park", "Independent"], "kongsikl": ["Activating KongsiKL", "Independent"], "parking-day": ["Parking Day · Carpark Intervention", "Independent"], "cosmicomic": ["Cosmicomic Playscape", "Independent"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "Independent"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "Independent"]};
+
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAVE=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+const PC={Colllab:'var(--colllab)',Grassspace:'var(--grassspace)',UCSI:'var(--ucsi)',Independent:'var(--personal)'};
+const P=A.split('|').map((s,i)=>{const[y,f]=s.split(' ');const id=IDS.split(' ')[i];const nm=NM[id]||[id,'Independent'];return{id,y:+y,f,name:nm[0],pl:nm[1]||'Independent'}});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const dots=f=>[...f].map(c=>`<i class="${c==='L'?'L':c==='s'?'s':'n'}"></i>`).join('');
+document.querySelectorAll('.dots[data-f]').forEach(d=>d.innerHTML=dots(d.dataset.f));
+
+/* hero film: only when motion is welcome and the connection is not saving data */
+/* a short cut across the projects: each clip plays about five seconds, then fades into the next */
+/* hero cut (landscape films only, chosen in the clip editor): only clips that are at least 1280px wide (hi-res) and landscape make it in; each candidate's size is
+   checked from its own file before it joins the cut. Keramat's drone flight opens. */
+const CAND=[['keramat','v12','Taman Keramat, Kuala Lumpur'],['unreel','v10','Pangkor Island, Perak'],['new-villages','v01','Pandamaran, Klang'],['rezeki','v00','Asia MoMA, Taichung'],['hands-together','v00','Moung Ruessei, Cambodia'],['unreel','v00','Pangkor Island, Perak'],['keramat','f10','Taman Keramat, Kuala Lumpur']];
+/* clip settings from the clip editor: clips.js (saved for everyone), or this browser's unsaved choices.
+   For each film 'project/file': a = start, b = end in seconds (0 = default length); 'order' and 'off' shape the opening cut. */
+const CS=(()=>{let s=window.CLIPS||{};try{const l=JSON.parse(localStorage.getItem('dq-clips3')||'null');if(l&&typeof l==='object')s=l}catch(e){}return s})();
+const TR=k=>{const c=(CS.clips||{})[k]||{};return{a:Math.max(0,+c.a||0),b:Math.max(0,+c.b||0),off:!!c.off}};
+if(Array.isArray(CS.order)){const ix=k=>{const j=CS.order.indexOf(k);return j<0?999:j};CAND.sort((x,y)=>ix(x[0]+'/'+x[1])-ix(y[0]+'/'+y[1]))}
+for(let i=CAND.length-1;i>=0;i--)if(TR(CAND[i][0]+'/'+CAND[i][1]).off)CAND.splice(i,1);
+/* any film on the page keeps to its chosen part: it starts at a and, if b is set, loops back to a at b */
+const trim=v=>{const m=/media\/([\w-]+\/[\w-]+)\.mp4/.exec(v.getAttribute('src')||'');if(!m)return;const c=TR(m[1]);if(!c.a&&!c.b)return;
+  v.addEventListener('loadedmetadata',()=>{if(v.currentTime<c.a)v.currentTime=c.a});
+  if(v.id!=='hv'&&v.id!=='hv2')v.addEventListener('timeupdate',()=>{const x=v.currentTime;if((c.b&&x>=c.b)||x<c.a-.4){v.currentTime=c.a;v.play().catch(()=>{})}})};
+const MAXCUT=7,MINW=1280;
+const hvs=[$('hv'),$('hv2')],hcap=$('hcap');
+if(!RM&&!SAVE){const CUT=[];let n=0,a=0,timer=null;
+  const url=c=>`media/${c[0]}/${c[1]}.mp4`;
+  const capOf=([id,,loc])=>{const p=byId[id]||{name:id,y:''};return `<a href="project.html?p=${id}">${esc(p.name)}</a>${loc?' · '+esc(loc):''}${p.y?' · '+p.y:''}`};
+  const load=(v,c)=>{v.src=url(c);v.load();const s=TR(c[0]+'/'+c[1]).a;if(s)v.addEventListener('loadedmetadata',()=>{v.currentTime=s},{once:true})};
+  const ok=v=>v.videoWidth>=MINW&&v.videoWidth>=v.videoHeight;
+  const tick=()=>{if(CUT.length<2)return;const cur=hvs[a],nx=hvs[1-a];n=(n+1)%CUT.length;
+    nx.currentTime=TR(CUT[n][0]+'/'+CUT[n][1]).a;nx.play().catch(()=>{});nx.classList.add('on');cur.classList.remove('on');hcap.innerHTML=capOf(CUT[n]);a=1-a;
+    setTimeout(()=>{cur.pause();load(cur,CUT[(n+1)%CUT.length])},900)};
+  /* the first clip plays at once if it is hi-res; the rest are measured one at a time */
+  const v0=hvs[0];load(v0,CAND[0]);
+  v0.addEventListener('loadedmetadata',()=>{if(ok(v0)){CUT.push(CAND[0]);hcap.innerHTML=capOf(CAND[0]);v0.play().catch(()=>{})}else{v0.classList.add('on')}probe(1)},{once:true});
+  const pv=document.createElement('video');pv.muted=true;pv.preload='metadata';
+  const probe=i=>{if(i>=CAND.length||CUT.length>=MAXCUT)return start();
+    const done=good=>{pv.onloadedmetadata=pv.onerror=null;if(good)CUT.push(CAND[i]);
+      if(CUT.length===1&&good&&!v0.src.endsWith(url(CAND[i]))&&!ok(v0)){load(v0,CAND[i]);v0.play().catch(()=>{});hcap.innerHTML=capOf(CAND[i])}
+      if(CUT.length===2&&!timer)start(true);probe(i+1)};
+    pv.onloadedmetadata=()=>done(ok(pv));pv.onerror=()=>done(false);pv.src=url(CAND[i])};
+  const start=(early)=>{if(timer||CUT.length<2){if(!early)pv.removeAttribute('src');return}
+    n=Math.max(0,CUT.findIndex(c=>hvs[0].src.endsWith(url(c))));load(hvs[1],CUT[(n+1)%CUT.length]);const go=()=>{const c=CUT[n],s=TR(c[0]+'/'+c[1]),d=s.b>s.a?s.b-s.a:5.2;timer=setTimeout(()=>{tick();go()},Math.min(15,Math.max(2,d))*1000)};go()};
+}
+
+
+/* roles: each role has a few projects; scrolling steps through them in the frame, the caption names the project,
+   and the highlight moves to its role */
+const RS=[
+ ['barely-grounded','v01','v'],['hainan','p11','i'],['tan-kah-kee','p00','i'],['sungai-lembing','v20','v','/_blob/22c68dc5496338955b2eef8179095bf7','media/sungai-lembing/v11.jpg'],
+ ['unfolding-daylight','v10','v'],['body-architecture','v00','v'],['hands-together','v00','v'],['wooden-joinery','v01','v'],
+ ['public-plays','v00','v'],['keramat','v12','v'],['unreel','v10','v'],['rezeki','v00','v']];
+const RR=[0,0,0,0,1,1,1,1,2,2,2,2];
+const rl=$('rl'),rls=$('rls'),rcap=$('rcap');
+rls.innerHTML='<div class="rtr" id="rtr">'+RS.map(([id,f,t,vs,ps],i)=>`<div class="sl${i?'':' on'}" data-i="${i}">${t==='v'?`<video muted loop playsinline preload="none" poster="${ps||`media/${id}/${f}.jpg`}" data-src="${vs||`media/${id}/${f}.mp4`}"></video>`:`<img src="media/${id}/${f}.jpg" alt="" loading="lazy">`}</div>`).join('')+'</div>';
+const rtr=$('rtr');
+rl.querySelectorAll('.row').forEach(a=>{const r=+a.dataset.r;a.querySelector('.pg').innerHTML=RR.filter(x=>x===r).map(()=>'<i></i>').join('')});
+let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;const r=RR[i],[id]=RS[i],p=byId[id]||{name:id,y:'',pl:''};
+  rl.querySelectorAll('.row').forEach(a=>{const on=+a.dataset.r===r;a.classList.toggle('cur',on);
+    const k=i-RR.indexOf(+a.dataset.r);a.querySelectorAll('.pg i').forEach((b,j)=>b.classList.toggle('on',on&&j===k))});
+  rls.querySelectorAll('.sl').forEach((s,j)=>{const on=j===i,v=s.querySelector('video');s.classList.toggle('on',on);
+    if(v){if(on&&!RM&&!SAVE){if(!v.src){v.src=v.dataset.src;trim(v)}v.play().catch(()=>{})}else v.pause()}});
+  rcap.innerHTML=`<a href="project.html?p=${id}"><b>${esc(p.name)}</b></a><span class="mute">${p.y||''}${p.pl?' · '+esc(p.pl):''}</span>`};
+show(0);
+if(matchMedia('(min-width:900px)').matches){rl.classList.add('js');rl.style.setProperty('--k',RS.length-1);
+  const on=()=>{const r=rl.getBoundingClientRect(),span=rl.offsetHeight-innerHeight;if(span<=0)return;
+    const t=Math.min(1,Math.max(0,-r.top/span)),x=t*(RS.length-1);
+    /* the strip of pictures runs upward with the scroll, one frame per project */
+    rtr.style.transform=`translateY(${-x*rls.clientHeight}px)`;show(Math.round(x))};
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+}
+
+/* six selected works */
+const SIX=[
+ ['sungai-lembing','w1','Sungai Lembing, Pahang','重见林明','Rebuilding a flooded, buried tin mine and its lost library from the memory of the people who worked it.','media/sungai-lembing/v11.jpg','Former miners looking through photographs of the Sungai Lembing mine',null],
+ ['new-villages','w2','Pandamaran, Klang','映照新村','Selangor’s New Villages documented as places still lived and shaped today, not as relics.','media/new-villages/h00.jpg','Reflections of New Villages','media/new-villages/v01.mp4'],
+ ['unreel','w3','Pangkor Island, Perak','','A living museum set inside Pangkor’s working anchovy fishery and boatbuilding yard, where the trades are still practised.','media/unreel/p00.jpg','Unreel Pangkor Living Museum','media/unreel/v10.mp4'],
+ ['reimagining-charcoal','w4','Kuala Sepetang, Perak','再造炭想','How Kuala Sepetang’s mangrove charcoal, and the knowledge around it, could stay and work locally.','media/reimagining-charcoal/h00.jpg','A charcoal kiln at Kuala Sepetang',null],
+ ['rezeki','w5','Asia MoMA, Taichung','隨遇而生','Six years of fieldwork in coastal villages, forests and markets, shown at Asia MoMA, Taichung.','media/rezeki/v00.jpg','Rezeki, shown at Asia MoMA','media/rezeki/v00.mp4'],
+ ['keramat','w6','Taman Keramat, Kuala Lumpur','','A children’s library inside a community garden at Taman Keramat, Colllab’s founding project.','media/keramat/f10.jpg','Keramat Garden Library','media/keramat/f10.mp4']];
+$('works').innerHTML=SIX.map(([id,cls,loc,zh,line,img,alt,vid])=>{const p=byId[id]||{y:'',f:'-----',name:id,pl:'Independent'};
+  return `<a class="w ${cls}" href="project.html?p=${id}" data-v="${vid||''}">
+   <div class="ph"><img src="${img}" alt="${esc(alt)}" loading="lazy">${vid?`<video muted loop playsinline preload="none"></video>`:''}<span class="edge" style="background:${PC[p.pl]}"></span></div>
+   <div class="meta"><span class="label mute">${p.y} · ${esc(loc)}</span>
+   <h3>${esc(p.name)}${zh?`<span lang="zh">${zh}</span>`:''}</h3>
+   <p>${esc(line)}</p>
+   <div class="tags"><span class="todo" title="Role to confirm">Role: to confirm</span><span class="tag"><i style="background:${PC[p.pl]}"></i>${esc(p.pl)}</span><span class="dots" title="Focuses">${dots(p.f)}</span></div></div></a>`}).join('');
+if(matchMedia('(hover:hover)').matches&&!RM&&!SAVE){
+  document.querySelectorAll('.w[data-v]').forEach(w=>{const v=w.querySelector('video');if(!v)return;
+    w.addEventListener('mouseenter',()=>{if(!v.src){v.src=w.dataset.v;trim(v)}v.play().then(()=>w.classList.add('play')).catch(()=>{})});
+    w.addEventListener('mouseleave',()=>{w.classList.remove('play');v.pause()})});
+}
+
+/* archive band: five focus rows across every project, newest first */
+const L=[...P].sort((a,b)=>b.y-a.y);
+document.documentElement.style.setProperty('--n',L.length);
+$('bn').textContent=L.length+' projects · 2012–2026';
+$('band').innerHTML=FOC.map(([n,,sub],k)=>`<div class="brow" data-k="${k}"><button class="fl" type="button" data-k="${k}">${esc(n)}<span>${esc(sub.split(' · ').slice(0,2).join(' · '))}</span></button>
+  <div class="cells" aria-hidden="true">${L.map((p,i)=>{const c=p.f[k];return `<span class="c" data-i="${i}" style="--pc:${PC[p.pl]}">${c==='L'?'<i class="L"></i>':c==='s'?'<i class="s"></i>':''}</span>`}).join('')}</div></div>`).join('');
+$('cols').innerHTML=L.map((p,i)=>`<a class="colhit" data-i="${i}" style="--pc:${PC[p.pl]}" href="project.html?p=${p.id}" aria-label="${esc(p.name)}, ${p.y}, ${esc(p.pl)}"></a>`).join('');
+let last=0;$('years').innerHTML=L.map(p=>{const s=p.y!==last?p.y:'';last=p.y;return `<span>${s&&(s%2===0||s===2012)?s:''}</span>`}).join('');
+const cells=k=>[...document.querySelectorAll(`.brow[data-k="${k}"] .c`)];
+const bhv=$('bhv');
+const clear=()=>{document.querySelectorAll('.c.lit,.c.fl,.colhit.on').forEach(e=>e.classList.remove('lit','on','fl','ind'));bhv.classList.remove('on','ind')};
+const cap=$('cap');
+const showFocus=k=>{clear();cells(k).forEach(c=>{if(c.firstChild)c.classList.add('fl')});
+  const n=L.filter(p=>p.f[k]!=='-').length;cap.innerHTML=`<b>${esc(FOC[k][0])}</b><br><span class="mute">${n} projects · ${esc(FOC[k][2])}</span>`};
+const showProj=i=>{clear();const p=L[i],ind=p.pl==='Independent';const bs=[...document.querySelectorAll(`.c[data-i="${i}"]`)].filter(c=>c.firstChild);bs.forEach(c=>{c.classList.add('lit');if(ind)c.classList.add('ind')});
+  if(bs.length){const wr=$('bandwrap').getBoundingClientRect(),a=bs[0].firstChild.getBoundingClientRect(),z=bs[bs.length-1].firstChild.getBoundingClientRect();
+    bhv.style.cssText=`left:${a.left-wr.left}px;top:${a.top-wr.top}px;height:${z.bottom-a.top}px;--pc:${PC[p.pl]}`;bhv.classList.add('on');if(ind)bhv.classList.add('ind')}
+  document.querySelector(`.colhit[data-i="${i}"]`)?.classList.add('on');
+  const fs=FOC.filter((_,k)=>p.f[k]==='L').map(f=>f[0]).join(', ');
+  cap.innerHTML=`<b>${esc(p.name)}</b><br><span class="mute">${p.y} · ${esc(p.pl)}${fs?' · '+esc(fs):''}</span>`};
+let auto=true,timer=null;const rowsB=[...document.querySelectorAll('.brow')];
+/* any hover or tap takes over from the automatic sweep, and its yellow highlighter is cleared */
+const stopAuto=()=>{auto=false;clearTimeout(timer);rowsB.forEach(r=>r.classList.remove('sweep'))};
+document.querySelectorAll('.fl').forEach(b=>{const k=+b.dataset.k;
+  b.addEventListener('mouseenter',()=>{stopAuto();showFocus(k)});b.addEventListener('focus',()=>{stopAuto();showFocus(k)});
+  b.addEventListener('click',()=>{stopAuto();showFocus(k)})});
+document.querySelectorAll('.colhit').forEach(a=>{const i=+a.dataset.i;
+  a.addEventListener('mouseenter',()=>{stopAuto();showProj(i)});a.addEventListener('focus',()=>{stopAuto();showProj(i)})});
+
+/* the highlighter sweep: once per focus, in turn, when the band comes into view */
+if(!RM){
+  const rows=rowsB;let k=0;
+  const step=()=>{if(!auto)return;rows.forEach(r=>r.classList.remove('sweep'));const r=rows[k];void r.offsetWidth;r.classList.add('sweep');
+    clear();const cs=cells(k);cs.forEach((c,i)=>{if(c.firstChild)setTimeout(()=>auto&&c.classList.add('fl'),2400*(i+.5)/cs.length)});
+    cap.innerHTML=`<b>${esc(FOC[k][0])}</b><br><span class="mute">${esc(FOC[k][2])}</span>`;
+    k=(k+1)%rows.length;timer=setTimeout(step,3600)};
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();step()}},{threshold:.4}).observe($('band'));
+}else showFocus(0);
+})();
+</script>
+</body>
+</html>

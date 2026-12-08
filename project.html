@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project · Doris Quek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet catalogue, same voice as Archive, Teaching and Conversations
    IDEA one project read as an index card: what it is, how it was done, what came of it, who made it
@@ -224,6 +224,11 @@ body{counter-reset:sec}
 .clips video{height:340px;width:auto;display:block;background:#000}
 .clips figcaption,.vids figcaption{font-size:10px;color:var(--mute);margin-top:5px}
 .vids figure{margin:0}
+.ytc{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;width:100%;aspect-ratio:16/9;padding:16px;background:#121212;color:#fff;text-decoration:none;border:0;font:inherit;text-align:left;cursor:pointer;position:relative}
+.ytc i{position:absolute;left:50%;top:50%;transform:translate(-50%,-60%);font-style:normal;font-size:34px;line-height:1;opacity:.9}
+.ytc b{font-weight:500;font-size:13px;line-height:17px}.ytc small{font-size:10px;opacity:.7}.ytc:hover small,.ytc:focus-visible small{opacity:1;text-decoration:underline}
+.rm .ytc{width:min(480px,70vw)}
+.yta{width:100%;aspect-ratio:16/9;border:0;background:#121212;display:block}.rm .yta{width:min(480px,70vw)}
 .vids.emb2{grid-template-columns:repeat(2,minmax(0,1fr))}.vids.emb2 iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 .ppl{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:22px}
 .ppl figure{margin:0;width:104px}.ppl img{width:104px;height:104px;object-fit:cover;display:block}
@@ -371,6 +376,402 @@ section.s.site>h2 .iss{font-size:14.7px;margin-top:16px}
 .kst .hd{border:0;padding:0;margin:0 0 auto}
 @media (max-width:1099px){.txt .cols{columns:1}section.s.site{margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m));padding:28px var(--m)}}
 @media (max-width:1099px){section.s.site .dgm,section.s.kit .kd{margin-top:18px}section.s.kit .kv{padding:0}}
+/* ARTICLE PASS: the project text is one centred column; every video sits in it at its own size; credits below in small type */
+section.s.proj>h2,section.s.proj>.txt,section.s.proj>.side,section.s.proj>.facts{grid-column:1/-1!important;grid-row:auto!important;width:100%;max-width:680px;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;align-self:start}
+section.s.proj>h2{margin-bottom:20px!important}
+section.s.proj>.txt{margin-top:0!important}
+section.s.proj .txt .cols{columns:1!important}
+section.s.proj .txt .cols p{font-size:15px;line-height:1.65;margin-bottom:18px}
+.txt figure{margin-left:auto;margin-right:auto}
+.txt video{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0 auto;display:block}
+.txt .tfilm{margin:30px 0 0}
+.txt .tfilm.emb iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+section.s.proj>.side .facts,section.s.proj>.facts{margin-top:34px!important;font-size:10px;line-height:1.45;color:#3a3a38}
+section.s.proj .facts div{grid-template-columns:96px minmax(0,1fr)!important;padding:4px 0}
+section.s.proj .facts dt{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+.txt.story h3.sh3{font:600 21px/1.3 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:34px 0 12px}
+.txt.story p{font:400 16px/1.7 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 18px;max-width:none}
+.txt.story .lede{font-size:clamp(17px,1.35vw,19.5px);line-height:1.5}
+.sfig{margin:8px 0 26px}
+.sfig.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sfig.two figcaption{grid-column:1/-1}
+.sfig .sim{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.sfig .sim img{display:block;width:100%;height:auto}
+.sfig.two .sim img{aspect-ratio:4/3;object-fit:cover}
+.sfig figcaption{font-size:10.5px;line-height:1.5;color:var(--mute);margin-top:6px}
+/* livelier rhythm: some pictures break out into the side columns, some sit beside the text, pairs are uneven */
+.txt.story h3.sh3{clear:both}
+.sfig .gt{font:400 15px/1.6 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:12px 0}
+.txt.story::after{content:"";display:block;clear:both}
+.sfig.sv video{display:block;width:100%;height:auto}
+@media (min-width:1100px){
+ .sfig.wide{clear:both;width:150%;margin-left:-25%;margin-top:34px;margin-bottom:34px}
+ .sfig.wide figcaption{margin-left:16.667%}
+ .sfig.right{float:right;width:56%;margin:6px -25% 18px 32px}
+ .sfig.left{float:left;width:56%;margin:6px 32px 18px -25%}
+ .sfig.left figcaption{text-align:right}
+ .sfig.two.offset{clear:both;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start;margin-right:-12.5%}
+ .sfig.two.offset .sim:nth-of-type(2){margin-top:72px}
+ .sfig.two.offset .sim:nth-of-type(1) img{aspect-ratio:3/2}
+ .sfig.two.offset .sim:nth-of-type(2) img{aspect-ratio:4/5}
+ .sfig.two.offset.flip{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-right:0;margin-left:-12.5%}
+ .sfig.two.offset.flip .sim:nth-of-type(1){margin-top:72px}.sfig.two.offset.flip .sim:nth-of-type(2){margin-top:0}
+ .sfig.two.offset.flip .sim:nth-of-type(1) img{aspect-ratio:4/5}.sfig.two.offset.flip .sim:nth-of-type(2) img{aspect-ratio:3/2}
+ .sfig.two.wide .sim img{aspect-ratio:16/10}
+ /* an uneven pair can carry a few lines of text in the space above the lower photo */
+ .sfig.two.offset.wt{grid-template-rows:auto 1fr;row-gap:22px}
+ .sfig.two.offset.wt .sim:nth-of-type(1){grid-column:1;grid-row:1}
+ .sfig.two.offset.wt .gt{grid-column:1;grid-row:2;align-self:start;margin:0!important;font:400 16px/1.65 "IBM Plex Serif","Noto Sans TC",Georgia,serif;border-top:1px solid var(--ink);padding-top:14px;max-width:34em}
+ .sfig.two.offset.wt .sim:nth-of-type(2){grid-column:2;grid-row:1/span 2;margin-top:72px}
+ .sfig.two.offset.wt figcaption{grid-column:1/-1;grid-row:3}
+ .sfig.two.offset.flip.wt .sim:nth-of-type(1){grid-column:1;grid-row:1/span 2;margin-top:72px}
+ .sfig.two.offset.flip.wt .sim:nth-of-type(2){grid-column:2;grid-row:1;margin-top:0}
+ .sfig.two.offset.flip.wt .gt{grid-column:2;grid-row:2}
+ /* spreads: the words take half the page and frame their picture or clip on the other half */
+ .spr{clear:both;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;width:150%;margin:36px 0 36px -25%}
+ .spr.r .spm{order:2}
+ .spr.r .spt{margin-left:33.333%}
+ .spr:not(.r) .spt{margin-right:33.333%}
+ .spr .spt p{margin:0 0 16px}.spr .spt p:last-child{margin-bottom:0}
+ .spr .sfig{margin:0;opacity:1;transform:none}
+ .spr .spt{border-top:1px solid var(--ink);padding-top:16px!important}
+ .sfig.wide:not(.two) .sim img{max-height:78vh;object-fit:cover}
+}
+@media (prefers-reduced-motion:no-preference){.txt.story .sfig{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.txt.story .sfig.in{opacity:1;transform:none}}
+/* story pages: the page is read as six columns; the article takes the middle four, centred */
+section.s.proj:has(.txt.story)>h2,section.s.proj:has(.txt.story)>.txt,section.s.proj:has(.txt.story)>.facts{grid-column:1/-1!important;width:66.667%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:1099px){section.s.proj:has(.txt.story)>h2,section.s.proj:has(.txt.story)>.txt,section.s.proj:has(.txt.story)>.facts{width:100%!important}}
+.txt.story p,.txt.story .lede{max-width:none!important}
+/* story pages: the page is read as six columns; the article takes the middle four, centred */
+section.s.proj:has(.txt.story)>h2,section.s.proj:has(.txt.story)>.txt,section.s.proj:has(.txt.story)>.facts{grid-column:1/-1!important;width:66.667%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:1099px){section.s.proj:has(.txt.story)>h2,section.s.proj:has(.txt.story)>.txt,section.s.proj:has(.txt.story)>.facts{width:100%!important}}
+.txt.story p,.txt.story .lede{max-width:none!important}
+.txt .tfilm.more{margin:26px 0 0}.txt .tfilm figcaption{font-size:10.5px;line-height:1.5;color:var(--mute);margin-top:6px}
+.txt .tfilm .ytc{width:100%}
+.rw.mh .a{grid-column:1/-1!important;grid-row:auto!important;color:var(--ink)}.rw.mh .a b{font-size:13px;font-weight:600}
+/* timeline beside the article (wide screens): replaces the stage list */
+.tl{display:none}
+@media (min-width:1100px){
+ section.s.proj.hastl .pstgs{display:none}
+ section.s.proj.hastl .mrgs{width:min(calc(100% - 200px),calc((100vh - 112px)*.8))}
+ .tl{display:block;position:absolute;top:0;bottom:0;left:636px;width:180px;pointer-events:none}
+ .tl.st{left:0;width:calc(16.667% - 28px)}
+ .tl{z-index:2}
+ /* on article pages the timeline keeps the left column; pictures break out to the right only */
+ section.s.proj.hastl .txt.story .sfig.wide{width:125%;margin-left:0}
+ section.s.proj.hastl .txt.story .sfig.wide figcaption{margin-left:0}
+ section.s.proj.hastl .txt.story .spr{width:125%;margin-left:0}
+ section.s.proj.hastl .txt.story .spr.r .spt{margin-left:0}
+ section.s.proj.hastl .txt.story .sfig.left{margin-left:0}
+ section.s.proj.hastl .txt.story .sfig.two.offset.flip{margin-left:0;margin-right:-12.5%}
+ .tli{position:sticky;top:76px;pointer-events:auto}
+ .tlh{display:block;font:500 10px/14px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:14px}
+ .tlw{position:relative;padding-left:20px}
+ .tll{position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--rule)}
+ .tll i{position:absolute;left:-1px;top:0;width:3px;height:0;background:var(--ink);transition:height .25s ease}
+ .tl ol{list-style:none;margin:0;padding:0}
+ .tl li{position:relative;padding:0 0 22px;color:var(--mute);transition:color .3s}
+ .tl li::before{content:"";position:absolute;left:-20px;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--rule);transition:background .3s,border-color .3s}
+ .tl li.past::before{background:var(--ink);border-color:var(--ink)}
+ .tl li.on{color:var(--ink)}.tl li.on::before{background:var(--hi,#f3ff00);border-color:var(--ink)}
+ .tl li .d{display:block;font:400 10px/14px "IBM Plex Mono",monospace;margin-bottom:2px}
+ .tl li b{display:block;font:600 13px/1.3 "IBM Plex Serif","Noto Sans TC",Georgia,serif}
+}
+/* BILINGUAL ARTICLE: English and Chinese read as two parallel columns, aligned block by block, with equal weight;
+   Chinese set in a serif matched to IBM Plex Serif, slightly smaller and looser for the same optical size and colour */
+.txt.bil .zh,.h2z{font-family:"Noto Serif SC","Noto Serif TC","Noto Sans TC",serif}
+.h2z{display:block;font-size:11px;letter-spacing:.12em;margin-top:4px}
+.lgs{display:flex;gap:6px;margin:0 0 22px}
+.lgs button{font:500 10px/1 "IBM Plex Mono","Noto Sans TC",monospace;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--rule);background:#fff;color:var(--mute);cursor:pointer}
+.lgs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--hi,#f3ff00)}
+.txt.bil .bl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;align-items:start}
+.txt.bil .bl>*{margin:0 0 18px}
+.txt.bil p.zh{font-size:14.5px;line-height:1.95;letter-spacing:.02em;text-align:justify;color:#262624}
+.txt.bil .lede.zh{font-size:clamp(16px,1.25vw,18px);line-height:1.8}
+.txt.bil h3.sh3.bl{align-items:baseline}.txt.bil h3.sh3 .zh{font-weight:600;font-size:19px;letter-spacing:.06em}
+.txt.bil figcaption .zh{display:block;margin-top:2px;letter-spacing:.04em}
+.txt.bil .gt .zh,.txt.bil .spt .zh{display:block;margin-top:8px;font-size:14px;line-height:1.9;color:#262624}
+.txt.bil .spt p.zh{margin:-6px 0 18px}
+.txt.bil.lg-en .zh,.txt.bil.lg-zh .en{display:none}
+.txt.bil.lg-en .bl,.txt.bil.lg-zh .bl{grid-template-columns:1fr}
+.txt.bil.lg-zh p.zh{font-size:16px}.txt.bil.lg-zh .lede.zh{font-size:clamp(17px,1.35vw,19.5px)}
+@media (max-width:899px){.txt.bil .bl{grid-template-columns:1fr}.txt.bil p.zh{margin-top:-8px}}
+/* CLEAN STORY LAYOUT: overrides the earlier free-form rules */
+.txt.story.clean .sfig{float:none!important;clear:both;display:block;width:100%!important;margin:10px 0 40px!important;opacity:1;transform:none}
+.txt.story.clean .sfig.wide{width:calc(100% + 16.667vw)!important;max-width:calc(100% + 240px)}
+.txt.story.clean .sfig.two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.txt.story.clean .sfig.two .sim{margin:0!important}
+.txt.story.clean .sfig.two .sim img{aspect-ratio:4/3!important;object-fit:cover}
+.txt.story.clean .sfig.one .sim img{aspect-ratio:3/2;object-fit:cover;max-height:none}
+.txt.story.clean .sfig.sv video{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover!important;background:#000}
+.txt.story.clean .sfig figcaption{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0!important;text-align:left!important;font-size:10.5px;line-height:1.5;color:var(--mute)}
+.txt.story.clean .sfig figcaption .zh{display:inline;margin:0}
+.txt.story.clean h3.sh3{margin:48px 0 16px;padding-top:14px;border-top:1px solid var(--ink)}
+.txt.story.clean>h3.sh3:first-of-type{margin-top:40px}
+.txt.story.clean .bl>*{margin-bottom:16px}
+.txt.story.clean>.bl+.sfig,.txt.story.clean>p+.sfig{margin-top:8px!important}
+@media (prefers-reduced-motion:no-preference){.txt.story.clean .sfig{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.txt.story.clean .sfig.in{opacity:1;transform:none}}
+@media (max-width:1099px){.txt.story.clean .sfig.wide{width:100%!important;max-width:none}}
+@media (max-width:599px){.txt.story.clean .sfig.two{grid-template-columns:1fr!important}}
+/* STORY, wide screens: timeline and photos on the far left, the article on the right; videos sit inside the text */
+.tlp{display:none}
+@media (min-width:1100px){
+ section.s.proj.hastl:has(.txt.story)>h2,section.s.proj.hastl:has(.txt.story)>.txt,section.s.proj.hastl:has(.txt.story)>.facts{width:auto!important;margin-left:calc(50% + 48px)!important;margin-right:0!important;max-width:none!important}
+ .tl.st{left:0!important;width:50%!important}
+ .tl.st .tli{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
+ .tl.st .tlh{grid-column:1;grid-row:1}
+ .tl.st .tlw{grid-column:1;grid-row:2}
+ .tl.st li{padding-bottom:26px}
+ .tlp{display:block;grid-column:2;grid-row:1/span 2;position:relative;height:calc(100vh - 112px);min-height:300px;overflow:hidden}
+ .tpt{position:absolute;left:0;right:0;top:0;will-change:transform;transition:transform .12s linear}
+ .tpf{position:relative;height:calc(100vh - 112px);min-height:300px;margin:0 0 16px;display:flex;flex-direction:column;opacity:0;transition:opacity .4s ease}
+ .tpf.on{opacity:1}
+ .tpf.two{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr auto;gap:8px}
+ .tpf button{flex:1;min-height:0;padding:0;border:0;background:#f2f2f0;cursor:zoom-in;display:block}
+ .tpf img{display:block;width:100%;height:100%;object-fit:cover}
+ .tpf figcaption{grid-column:1/-1;margin-top:8px;font-size:10.5px;line-height:1.5;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+ .txt.story.clean figure.pmk{height:0;margin:0!important;overflow:hidden;opacity:0!important}
+ /* the article column is narrower now, so each Chinese paragraph follows its English */
+ .txt.story.bil.lg-both .bl{display:block}
+ .txt.story.bil.lg-both p.zh{margin-top:-6px;text-align:left}
+ .txt.story.bil.lg-both h3.sh3 .zh{display:block;margin-top:4px}
+ .txt.story.clean figure.sfig.sv.inl{float:none!important;clear:both!important;width:100%!important;max-width:none;margin:8px 0 32px!important}
+ .txt.story.clean .bl,.txt.story.clean>p{display:block;overflow:visible}
+ .txt.story.clean h3.sh3{clear:both}
+}
+/* STORY TYPE, two steps smaller; on wide screens a clear margin on the right balances the timeline on the left */
+.txt.story p{font-size:14px!important;line-height:1.7!important}
+.txt.story .lede{font-size:clamp(15px,1.15vw,16.5px)!important;line-height:1.55!important}
+.txt.story h3.sh3{font-size:18px!important}
+.txt.story.bil p.zh{font-size:13px!important;line-height:1.95!important}
+.txt.story.bil .lede.zh{font-size:clamp(14px,1.05vw,15px)!important;line-height:1.85!important}
+.txt.story.bil h3.sh3 .zh{font-size:16px!important}
+.txt.story .gt{font-size:14px!important}
+@media (min-width:1100px){
+ section.s.proj.hastl:has(.txt.story)>h2,section.s.proj.hastl:has(.txt.story)>.txt,section.s.proj.hastl:has(.txt.story)>.facts{margin-right:0!important}
+}
+/* a drawing can carry a short caption under it */
+.dthumb button:has(.dcap){flex-direction:column!important;align-items:stretch!important;justify-content:center!important}
+.dthumb .dcap{display:block;width:100%;margin-top:10px;font-size:11px;line-height:1.45;color:var(--mute);text-align:left}
+/* SPINE layout (trial: Reflections of New Villages): two parts. Left, the timeline of stages, which stays in view and
+   follows the reading; right, the article with its photos and films. A section's photos join into one strip to drag through */
+section.s.proj.spine .sstrip{margin:8px 0 32px}
+section.s.proj.spine .tps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2;cursor:grab;background:#f2f2f0}
+section.s.proj.spine .tps::-webkit-scrollbar{display:none}
+section.s.proj.spine .tps.drag{scroll-snap-type:none;cursor:grabbing}
+section.s.proj.spine .tps button{flex:0 0 100%;scroll-snap-align:start;height:100%;padding:0;border:0;background:none;cursor:inherit}
+section.s.proj.spine .tps img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+section.s.proj.spine .tpn{display:flex;align-items:flex-start;gap:12px;margin-top:10px;font:500 11px/1 "IBM Plex Mono",monospace;color:var(--mute)}
+section.s.proj.spine .tpw{position:relative}
+section.s.proj.spine .tpw .tpb{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:56px;height:96px;padding:0;border:0;background:none;color:rgba(255,255,255,.78);font:300 54px/1 Inter,sans-serif;text-shadow:0 1px 10px rgba(0,0,0,.35);cursor:pointer;transition:color .2s}
+section.s.proj.spine .tpw .tpb:hover,section.s.proj.spine .tpw .tpb:focus-visible{color:#fff}
+section.s.proj.spine .tpw .tpb.l{left:4px}section.s.proj.spine .tpw .tpb.r{right:4px}
+section.s.proj.spine .tpn .tpcap{margin:0;flex:1;font:400 11px/1.5 Inter,"Noto Sans TC",sans-serif}section.s.proj.spine .tpn .tpc{flex:none;align-self:flex-start}
+section.s.proj.spine .tpn .tph{margin-left:auto;font-style:italic;font-family:Inter,sans-serif}
+section.s.proj.spine .tpcap{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;line-height:1.5;color:var(--mute)}
+@media (min-width:1100px){
+ section.s.proj.spine.hastl:has(.txt.story)>h2,section.s.proj.spine.hastl:has(.txt.story)>.txt,section.s.proj.spine.hastl:has(.txt.story)>.facts{margin-left:calc(30% + 56px)!important;margin-right:8%!important}
+ section.s.proj.spine .tl.st{width:30%!important}
+ section.s.proj.spine .tl.st .tli{display:block!important}
+ section.s.proj.spine .tl.st li{padding-bottom:30px}
+ section.s.proj.spine .tl.st li b{display:block;font-size:17px;margin-top:2px}
+ section.s.proj.spine .tl.st li .tsub{display:block;margin-top:4px;font:400 12px/1.45 Inter,sans-serif;color:var(--mute);max-width:26ch;transition:color .3s}
+ section.s.proj.spine .tl.st li:not(.on) b{opacity:.45}
+ section.s.proj.spine .tl.st li:not(.on) .tsub{display:none}
+ section.s.proj.spine .tl.st li{padding-bottom:18px}
+}
+section.s.proj.spine .txt.story .sfig,section.s.proj.spine .txt.story .spr{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;float:none!important}
+.rw.mh .mhd{color:var(--mute);font-size:12px}
+/* PAPER (trial on Keramat and Reflections of New Villages): plate, inset, margin figure; one gentle arrival; more air */
+section.s.proj.spine.paper .txt.story .sfig.sv.ins{float:right!important;clear:right!important;width:44%!important;margin:6px 0 22px 32px!important}
+section.s.proj.spine.paper .txt.story .sfig.sv.ins.l{float:left!important;clear:left!important;margin:6px 32px 22px 0!important}
+section.s.proj.spine.paper .txt.story .sfig.sv.ins figcaption{font-size:10.5px}
+section.s.proj.spine.paper .txt.story h3.sh3,section.s.proj.spine.paper .sstrip{clear:both}
+section.s.proj.spine.paper .txt.story h3.sh3{margin-top:64px}
+section.s.proj.spine.paper .txt.story p{margin-bottom:22px}
+section.s.proj.spine.paper .sstrip{margin:14px 0 44px}
+section.s.proj.spine.paper .sstrip.mfig{float:right;clear:right;width:34%;margin:6px 0 22px 32px}
+section.s.proj.spine.paper .sstrip.mfig .tps{aspect-ratio:4/5}
+@media (prefers-reduced-motion:no-preference){section.s.proj.spine.paper .sstrip.fade{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}section.s.proj.spine.paper .sstrip.fade.in{opacity:1;transform:none}}
+@media (min-width:1100px){section.s.proj.spine.paper.hastl:has(.txt.story)>h2,section.s.proj.spine.paper.hastl:has(.txt.story)>.txt,section.s.proj.spine.paper.hastl:has(.txt.story)>.facts{margin-right:14%!important}}
+@media (max-width:699px){section.s.proj.spine.paper .txt.story .sfig.sv.ins,section.s.proj.spine.paper .sstrip.mfig{float:none!important;width:100%!important;margin:8px 0 24px!important}}
+/* PAGE MODES (trial: Cosmicomic = outcomes, Invisible City = gallery). Paper: varied sizes, moving images set into the words, air */
+section.omode>h2,section.gmode>h2{grid-column:1/-1}
+.om,.gm{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:56px;align-items:start}
+.om{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.om .facts{grid-column:2;margin-top:24px}
+.omi{position:sticky;top:96px;align-self:start}
+.omi .label,.gml .label{font:500 11px/14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.omi ol{list-style:none;margin:16px 0 0;padding:0;border-left:1.5px solid var(--rule)}
+.omi li a{display:block;padding:8px 0 8px 16px;margin-left:-1.5px;border-left:1.5px solid transparent;color:var(--mute);transition:color .3s,border-color .3s}
+.omi li a .d{display:block;font:500 10px/1.4 "IBM Plex Mono",monospace}
+.omi li a b{font:600 15px/1.3 "IBM Plex Serif",Georgia,serif}
+.omi li a.on,.omi li a:hover{color:var(--ink);border-color:var(--ink)}
+.omb{max-width:66ch}
+/* long intro text: two columns side by side across the full width of the column */
+.omb>.otx p{font:400 15px/1.75 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 20px}
+@media (min-width:900px){.om{grid-template-columns:minmax(0,2.4fr) minmax(0,9fr);gap:40px}.omb{max-width:44rem}.omb>.otx.two{columns:2;column-gap:40px}.omb>.otx.two p{break-inside:avoid}}
+.omi li a.on b{background:linear-gradient(transparent 12%,var(--hi,#f3ff00) 12%,var(--hi,#f3ff00) 88%,transparent 88%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;margin-left:-3px;transition:background .3s}
+.omi li a.on{border-color:var(--ink)}
+/* How they were made: its own section, the passage running the full width of the page */
+section.s.mkw>.mksec{grid-column:1/-1;columns:2;column-gap:48px}
+section.s.mkw .mst{break-inside:avoid;margin:0 0 22px}
+section.s.mkw .mst p{font:400 15px/1.75 "IBM Plex Serif","Noto Sans TC",Georgia,serif}
+section.s.mkw .mfi{width:44%}
+section.s.mkw>.mkfx{grid-column:1/-1;margin-top:28px}
+@media (max-width:899px){section.s.mkw>.mksec{columns:1}}
+/* the six toys: a line from the story, the play in one paragraph, the makers under it */
+.owq{font:italic 400 15px/1.55 "IBM Plex Serif",Georgia,serif!important;color:#3a3a38;border-left:2px solid var(--ink);padding-left:14px;margin:0 0 18px!important}
+.owby{font:400 12px/1.5 Inter,sans-serif!important;color:var(--mute);margin:-8px 0 0!important}.owby span{font:500 10px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;margin-right:6px;color:var(--ink)}
+/* a group of readers: a quick run of the portraits beside the opening lines */
+.ofl{float:right;width:34%;margin:4px 0 14px 26px}.ofl video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f39a9a}
+.ofl figcaption{font:500 10px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+/* the turning book */
+.bk{clear:both;margin:28px 0 8px}.bk figcaption{font-size:10.5px;color:var(--mute);margin-top:8px}
+.bkb{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:2/1.2;background:#efe9dc;box-shadow:0 14px 30px -18px rgba(0,0,0,.45);perspective:1600px;position:relative}
+.bkl{display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-right:1px solid rgba(0,0,0,.12);background:linear-gradient(90deg,#f6f1e6 80%,#e6dfcf)}
+.bkt{font:600 26px/1.1 "IBM Plex Serif",Georgia,serif}.bks{font:500 10px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:8px}
+.bkr{position:relative}
+.bkp{position:absolute;inset:0}
+.bkf,.bkk{position:absolute;top:0;bottom:0;width:100%;padding:20px;background:linear-gradient(90deg,#e9e2d2,#f8f4ea 12%);transition:transform .38s ease-in}
+.bkf{left:0;transform-origin:left center;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;z-index:calc(20 - var(--i))}
+.bkf .d{font:500 11px/1 "IBM Plex Mono",monospace;color:var(--mute)}.bkf b{font:600 20px/1.2 "IBM Plex Serif",Georgia,serif}.bkf i{font:italic 400 12.5px/1.5 "IBM Plex Serif",Georgia,serif;color:#3a3a38}
+.bkk{left:-100%;transform-origin:right center;transform:scaleX(0);padding:14px;background:linear-gradient(270deg,#e9e2d2,#f8f4ea 12%);z-index:calc(30 + var(--i));transition:transform .38s ease-out}
+.bkk img{display:block;width:100%;height:100%;object-fit:cover}
+.bkp.flip .bkf{transform:scaleX(0)}
+.bkp.flip .bkk{transform:scaleX(1);transition-delay:.38s}
+/* how they were made: magazine spread; its top rule runs left to meet the line of the toy list */
+.ow.made{position:relative;border-top:0!important}
+.ow.made::before{content:"";position:absolute;top:0;right:0;left:calc(-1 * var(--ml,0px));border-top:1px solid var(--ink)}
+.mst{margin:0 0 6px}.mst::after{content:"";display:block;clear:both}
+.mst p{margin:0 0 12px!important}.mst .d{font:500 10.5px/1 "IBM Plex Mono",monospace;color:var(--mute);margin-right:4px}
+.mfi{width:38%;margin:4px 0 12px}.mfi.r{float:right;margin-left:22px}.mfi.l{float:left;margin-right:22px}
+.mfi video,.mfi img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ece9e2}.mfi .oth{padding:0;border:0;cursor:zoom-in;width:100%}
+.mfi figcaption{font-size:10.5px;color:var(--mute);margin-top:5px}
+.mth{display:flex;gap:6px;margin:0 0 18px}.mth .oth{width:78px;flex:none}.mth img{aspect-ratio:1}
+@media (max-width:899px){.ofl,.mfi,.mfi.r,.mfi.l{float:none;width:100%;margin:8px 0 14px}.ow.made::before{left:0}}
+.omi ol{max-height:calc(100vh - 180px);overflow:auto;scrollbar-width:thin}
+.oths{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:4px 0 6px}
+.oth{padding:0;border:0;background:#f2f2f0;cursor:zoom-in;display:block;width:100%}
+.oth img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.mclip.oim .oth img{aspect-ratio:4/3}
+.othv{margin:0}.othv video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ece9e2}
+.omb .tfilm{margin:44px 0 0}
+.omb>p,.ow p{font:400 15px/1.75 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 20px}
+.omb>.lede,.gml .lede{font-size:clamp(16px,1.3vw,18px);line-height:1.55}
+.ow{padding-top:28px;margin-top:40px;border-top:1px solid var(--ink)}
+.ow::after{content:"";display:block;clear:both}
+.owh{font:600 24px/1.2 "IBM Plex Serif",Georgia,serif;margin:0 0 16px}
+.owh .d{display:block;font:500 11px/1.4 "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:6px}
+.owl a{font:500 13px Inter,sans-serif;border-bottom:1px solid var(--ink)}
+.mclip{float:right;width:46%;margin:4px 0 18px 30px}
+/* a work's moving image and its film sit side by side, at the same height */
+.owp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.778fr);gap:12px;align-items:start;margin:0 0 18px}
+.owp .mclip.pr{float:none;width:auto;margin:0}
+.owp .mclip video{aspect-ratio:1/1!important}
+.owf{margin:0}.owf iframe{display:block;width:100%!important;aspect-ratio:16/9;border:0;background:#121212}.owf .ytc{width:100%!important}
+.owf figcaption{font-size:10.5px;color:var(--mute);margin-top:6px}
+.owf.solo{margin:0 0 20px}
+@media (max-width:599px){.owp{grid-template-columns:1fr}}
+.mclip.l{float:left;margin:4px 30px 18px 0}
+.mclip video,.gc video,.gf video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ece9e2}
+.mclip figcaption{font-size:10.5px;color:var(--mute);margin-top:6px}
+.mstrip{clear:both;margin:18px 0 0}
+.mstrip .tps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2;cursor:grab;background:#f2f2f0}
+.mstrip .tps::-webkit-scrollbar{display:none}.mstrip .tps.drag{scroll-snap-type:none;cursor:grabbing}
+.mstrip .tps button{flex:0 0 100%;scroll-snap-align:start;height:100%;padding:0;border:0;background:none;cursor:inherit}
+.mstrip .tps img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.mstrip .tpn{display:flex;align-items:center;gap:12px;margin-top:10px;font:500 11px/1.4 "IBM Plex Mono",monospace;color:var(--mute)}
+.mstrip .tpb{width:32px;height:32px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font:14px Inter,sans-serif}
+.mstrip .tpb:hover{background:var(--hi)}.mstrip .tpcap{font-family:Inter,sans-serif;font-size:11px}
+.gml{position:sticky;top:96px;align-self:start}
+.gml>p{font:400 14.5px/1.7 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 16px}
+.gml .facts{margin-top:24px}
+.gmr{display:flex;flex-direction:column;gap:36px}
+.gr{display:grid;gap:16px;align-items:start}
+.gr.ga{grid-template-columns:1fr}.gr.ga img{aspect-ratio:3/2}
+.gr.gb{grid-template-columns:7fr 5fr;align-items:end}.gr.gb.rev{grid-template-columns:5fr 7fr}.gr.gb.rev>:first-child{order:2}
+.gr.gcol{grid-template-columns:1fr 1fr 1fr;width:86%;margin-left:auto}
+.gr .gi{padding:0;border:0;background:#f2f2f0;cursor:zoom-in;display:block}
+.gr .gi img{display:block;width:100%;height:auto;object-fit:cover}
+.gr.gb .gi img{aspect-ratio:4/5}.gr.gcol .gi img{aspect-ratio:1}
+.gc,.gf{margin:0}.gr.gcol .gc video{aspect-ratio:1}
+@media (prefers-reduced-motion:no-preference){.om .ow.fade,.gm .gr.fade{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.om .ow.fade.in,.gm .gr.fade.in{opacity:1;transform:none}}
+@media (max-width:899px){.om,.gm{grid-template-columns:1fr;gap:28px}.om .facts{grid-column:1}.omi,.gml{position:static}.omi{display:none}.mclip,.mclip.l{float:none;width:100%;margin:8px 0 18px}.gr.gb,.gr.gb.rev,.gr.gcol{grid-template-columns:1fr 1fr;width:100%}}
+/* process inside the article */
+.txt .pstgs{margin:34px 0 0;border-top:1px solid var(--rule);padding-top:18px}
+.txt .ph3{font:500 12px/18px "IBM Plex Mono","Noto Sans TC",monospace;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+.txt .ph3 small{display:block;font:italic 400 10px/15px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute);margin-top:4px}
+.txt .pstg{padding:12px 0 16px;border-bottom:1px solid var(--rule)}
+.txt .pstg .a{display:block;font:400 10px/1.4 "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:4px}
+.txt .pstg b{display:block;font:600 17px/1.35 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin-bottom:4px}
+.txt .pstg p{font:400 14.5px/1.6 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0;max-width:none}
+.txt .pin{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin:0 0 12px}
+.txt .pin img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .35s}
+.txt .pin .k{position:absolute;right:8px;bottom:8px;font:400 10px/1 "IBM Plex Mono",monospace;color:#fff;background:rgba(0,0,0,.55);padding:4px 6px}
+@media (min-width:1100px){.txt .pstgs{max-width:none}.txt .pstg{grid-template-columns:minmax(0,7fr) minmax(0,4fr)!important;gap:40px!important;padding:22px 0!important}.txt .pstg .pt{max-width:420px}}
+@media (min-width:700px){.txt .pstg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.txt .pstg .pin{margin:0}.txt .pstg.np{grid-template-columns:1fr}}
+/* scroll column: article on the left, a large sticky photo or clip on the right */
+.mrg{display:none}
+@media (min-width:1100px){
+ section.s.proj>h2,section.s.proj>.txt,section.s.proj>.side,section.s.proj>.facts,section.s.zsec>h2,section.s.zsec>.zart{max-width:600px!important;margin-left:0!important;margin-right:auto!important}
+ .mrg{display:block;position:absolute;top:0;bottom:0;width:calc(100% - 600px - 72px);pointer-events:none}
+ .mrg.r{right:0}.mrg.l{left:0}
+ .mrgs{position:sticky;top:76px;height:calc(100vh - 112px);width:min(100%,calc((100vh - 112px)*.8));margin-left:auto}
+ .mrg.l .mrgs{margin-left:0}
+ .mrgs>*{position:absolute;inset:0;padding:0;border:0;background:#f2f2f0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+ .mrgs button{cursor:zoom-in}
+ .mrgs>.on{opacity:1;pointer-events:auto}
+ .mrgs img,.mrgs video{display:block;width:100%;height:100%;object-fit:cover}
+ .txt figure.inm{display:none}
+}
+/* zones as an article: centred column, text flowing into drawings and photos */
+section.s.zsec>h2,section.s.zsec>.zart{grid-column:1/-1!important;width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+section.s.zsec>h2{margin-bottom:22px!important}
+.zart figure{margin:0}
+.zart button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zart .zplan{margin:0 0 46px}
+.zart figcaption{font-size:10px;color:var(--mute);margin-top:6px}
+.zart .zn{margin:0 0 46px}
+.zart h3{font:600 19px/1.3 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 10px}
+.zart h3 span{font:400 11px/1 "IBM Plex Mono",monospace;color:var(--mute);margin-right:12px;vertical-align:3px}
+.zart p{font:400 15px/1.65 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0 0 18px}
+.zart .zdg{margin:0 0 12px}
+.zart .zdg img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff}
+.zart .zph button:only-child{grid-column:1/-1}
+.zart .zph button:only-child img{aspect-ratio:auto;height:auto}
+.zart .zph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zart .zph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+/* zones, alternating across the page: drawing on one side, photos on the other, the text between */
+@media (min-width:1100px){
+ section.s.zsec>h2,section.s.zsec>.zart{max-width:none!important;margin-left:0!important;margin-right:0!important}
+ .zart .zplan{max-width:880px;margin:0 auto 40px}
+ .zart .zn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);grid-template-areas:"d t p";gap:36px;align-items:center;margin:0;padding:36px 0;border-top:1px solid var(--rule)}
+ .zart .zn.alt{grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);grid-template-areas:"p t d"}
+ .zart .zn.nodg{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);grid-template-areas:"t t p"}
+ .zart .zn.nodg.alt{grid-template-areas:"p t t"}
+ .zart .zn.noph{grid-template-areas:"d t t"}.zart .zn.noph.alt{grid-template-areas:"t t d"}
+ .zart .zn.nodg.noph{grid-template-areas:"t t t"}
+ .zart .zn.nodg .ztx,.zart .zn.noph.alt .ztx{justify-self:end;max-width:420px}
+ .zart .zn.nodg.alt .ztx,.zart .zn.noph .ztx{justify-self:start;max-width:420px}
+ .zart .zn.nodg.noph .ztx{justify-self:center;max-width:520px}
+ .zart .zn:last-child{border-bottom:1px solid var(--rule)}
+ .zart .ztx{grid-area:t}.zart .zdgs{grid-area:d}.zart .zph{grid-area:p}
+ .zart .ztx p{margin:0}
+ .zart .zdgs .zdg:last-child{margin-bottom:0}
+ .zart .zph{grid-template-columns:1fr;gap:12px}
+ .zart .zph img{aspect-ratio:3/2}
+}
+/* zone rows: number and text, the plan, two photos */
+.zr .zrow{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
+.zr .zrow:last-child{border-bottom:1px solid var(--rule)}
+.zr .a{font-size:11px;color:var(--mute);padding-top:2px}
+.zr .zt b{display:block;font-size:15px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.zr .zt p{margin:0;font-size:12.5px;line-height:1.55;color:#3a3a38}
+.zr button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
+@media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
 </style>
 </head>
 <body>
@@ -400,7 +801,7 @@ const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#12
 const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek · Personal'};
 const FOC=[['Participatory','part'],['Creative Archival','archive'],['Curatorial Design','reimagine'],['Material & Tectonic','make'],['Space Activation','place']];
 /* Archive order and focus marks, newest first (same as the Archive index) */
-const ORD=[['sungai-lembing','LLLss'],['new-villages','-LLs-'],['rezeki','-LLs-'],['chung-hwa','-sL--'],['unfolding-daylight','---L-'],['xiao-en','--sL-'],['cycu-eco-materiality','s--L-'],['origami','---L-'],['creative-archival','LL---'],['reimagining-charcoal','-LsLs'],['gap-space','sL-sL'],['hands-together','L--LL'],['light-up-sinderut','L----'],['barely-grounded','s--LL'],['symphony-pavilion','s--LL'],['shoka','L----'],['unreel','LLssL'],['living-museum-studio','s--LL'],['body-architecture','--Ls-'],['a-room-to','--L--'],['invisible-city','--L--'],['tan-kah-kee','-sLs-'],['hainan','-sLs-'],['new-vernacular-ground','--sL-'],['paws-eden','L--sL'],['bamboo-joinery','---L-'],['project-cosimo','--L--'],['paper-reciprocal','---L-'],['lukis-siang-malam','-L---'],['temu-tamu-timun','-L---'],['keramat','L--LL'],['public-plays','L--LL'],['pasal-pasar','-LL--'],['form-play','---L-'],['wooden-joinery','---L-'],['carpark-intervention','----L'],['pj6-micro-park','s--sL'],['kongsikl','s---L'],['parking-day','----L'],['cosmicomic','s-Ls-'],['urban-linear-park','----L'],['latrine','L----'],['tracing-calvino','--L--'],['miniature-town','--L--'],['sasaran','Ls-LL']];
+const ORD=[['sungai-lembing','LLLss'],['new-villages','-LLs-'],['rezeki','-LLs-'],['chung-hwa','-sL--'],['unfolding-daylight','---L-'],['xiao-en','--sL-'],['cycu-eco-materiality','s--L-'],['creative-archival','LL---'],['reimagining-charcoal','-LsLs'],['gap-space','sL-sL'],['hands-together','L--LL'],['light-up-sinderut','L----'],['barely-grounded','s--LL'],['symphony-pavilion','s--LL'],['shoka','L----'],['unreel','LLssL'],['living-museum-studio','s--LL'],['tan-kah-kee','-sLs-'],['hainan','-sLs-'],['body-architecture','--Ls-'],['invisible-city','--L--'],['new-vernacular-ground','--sL-'],['paws-eden','L--sL'],['bamboo-joinery','---L-'],['project-cosimo','--L--'],['form-play','---L-'],['keramat','L--LL'],['paper-reciprocal','---L-'],['lukis-siang-malam','-L---'],['temu-tamu-timun','-L---'],['public-plays','L--LL'],['pasal-pasar','-LL--'],['pj6-micro-park','s--sL'],['wooden-joinery','---L-'],['parking-day','----L'],['cosmicomic','s-Ls-'],['kongsikl','s---L'],['urban-linear-park','----L'],['latrine','L----'],['tracing-calvino','--L--'],['miniature-town','--L--'],['sasaran','Ls-LL']];
 const FM=Object.fromEntries(ORD);
 
 const MORE=(window.MORE||[]).map(p=>Object.assign({tier:'more'},p));
@@ -429,13 +830,30 @@ const DIAG={keramat:{
  heads:{site:'A library inside the garden',proj:'Assemble to Assembly',build:'Ten days to make, eight to build'},
  }};
 const photos=p=>p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]);
-const U=(id,f,e)=>`media/${id}/${f}.${e}`;
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
 
-const id=new URLSearchParams(location.search).get('p')||location.hash.slice(1);
+/* merged pages: old addresses open the page they joined */
+const MOVED={'a-room-to':'invisible-city','carpark-intervention':'parking-day'};
+const id=(i=>MOVED[i]||i)(new URLSearchParams(location.search).get('p')||location.hash.slice(1));
 const p=BYID[id];
+/* PAGE MODES (trial): some projects are told by what came out of them (outcomes), some by the range of work (gallery) */
+/* every project page now uses the catalogue layout first made for Cosmicomic Playscape */
+if(p)p.mode='outcomes';
+/* AUTO STORY: a project with process stages but no written story is laid out like Reflections of New Villages:
+   the text first, then one section per stage (its heading, its photos as one strip, a clip), the timeline on the left */
+if(p&&!p.mode&&!p.story&&(p.steps||[]).length){const S=p.steps,cl=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']).filter(c=>c[2]!=='big'),o=[];let ci=0;
+ const PP=['keramat','new-villages'].includes(p.id);
+ [p.p2,p.p3,...(p.more||[])].filter(Boolean).forEach((x,k,a)=>{o.push({p:x});if(PP&&k<a.length-1&&ci<cl.length){o.push({v:cl[ci][0],cap:cl[ci][1]||''});ci++}});
+ if(p.loop)o.push({v:p.loop});
+ S.forEach((s,i)=>{o.push({h:s[1],st:i});const set=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]);
+  if(set.length)o.push({img:set,cap:s[2]||''});else if(s[2])o.push({p:s[2]});
+  if(ci<cl.length){o.push({v:cl[ci][0],cap:cl[ci][1]||''});ci++}});
+ while(ci<cl.length){o.push({v:cl[ci][0],cap:cl[ci][1]||''});ci++}
+ if(p.under)o.push({v:p.under});
+ p.story=o;p.autoStory=true}
 const el=$('page');
 if(!p){el.innerHTML='<p class="missing">This project page isn’t ready yet. <a class="u" href="archive.html"><u>Back to the Archive</u></a></p>'}
 else{
@@ -450,10 +868,15 @@ else{
  const photo=ph.length?`<div class="ph" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
   :`<div class="ph empty"><span>${esc(p.photoNote||'Photos to supply')}</span></div>`;
 
- const facts=[...(p.role?[['Role',p.role]]:[]),['Year',p.y],['Place',p.place],['Format',esc(p.fmt)],['Partners',p.partners],...(RECOG[p.id]?[['Recognition',RECOG[p.id].map(x=>`${esc(x)}`).join('<br>')+'<br><a class="u" href="conversations.html#awards">All awards and grants →</a>']]:[])];
+ /* credits only: year, place, format and role already show in the header and text */
+ const facts=[...(p.partners?[['Partners',p.partners]]:[]),...(RECOG[p.id]?[['Recognition',RECOG[p.id].map(x=>`${esc(x)}`).join('<br>')+'<br><a class="u" href="conversations.html#awards">All awards and grants →</a>']]:[])];
  if(p.credits&&p.credits.length)p.credits.forEach(c=>facts.push([c[0],c[1]]));else if(p.credit)facts.push(['With',p.credit]);
- const yt=(id,l)=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&color=white" title="${esc(l||p.n+' film')}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
- const media=(m,k)=>`<div class="rm">${m.yt?yt(m.yt,''):''}${(m.clip?[].concat(m.clip):[]).map(x=>`<video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>`).join('')}${(m.img||[]).map((x,j)=>`<button type="button" data-li="${k}" data-j="${j}" aria-label="Enlarge photo"><img src="${U(p.id,x,'jpg')}" alt="" loading="lazy"></button>`).join('')}</div>`;
+ /* YouTube: Claude's viewer blocks other sites' players, so there each film is a card that opens YouTube; on the
+    public copy it is a card that turns into the player when clicked (nothing loads until then, kind to slow connections) */
+ const ONC=!/github\.io$/.test(location.hostname);
+ /* p.ytAuto: on the public copy the films are already playing, muted, as they come near the screen */
+ const yt=(id,l)=>p.ytAuto&&!ONC?`<iframe class="yta" data-yta="${id}" title="${esc(l||p.n+' film')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:ONC?`<a class="ytc" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>${esc(l||p.n+' film')}</b><small>Watch on YouTube ↗</small></a>`:`<button type="button" class="ytc" data-yt="${id}" data-l="${esc(l||p.n+' film')}"><i aria-hidden="true">▶</i><b>${esc(l||p.n+' film')}</b><small>Play film</small></button>`;
+ const media=(m,k)=>`<div class="rm">${[].concat(m.yt||[]).map((x,j)=>yt(x,(m.ytl||[])[j]||'')).join('')}${(m.clip?[].concat(m.clip):[]).map(x=>`<video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>`).join('')}${(m.img||[]).map((x,j)=>`<button type="button" data-li="${k}" data-j="${j}" aria-label="Enlarge photo"><img src="${U(p.id,x,'jpg')}" alt="" loading="lazy"></button>`).join('')}</div>`;
  const S=(h,sm,body,cls)=>`<section class="g s${cls?' '+cls:''}"><h2>${h}${sm?`<small>${sm}</small>`:''}</h2>${body}</section>`;
 
  let h=`<div class="g crumb"><a style="grid-column:1/span 3" href="archive.html">← Archive</a><span style="grid-column:10/span 3">${p.sel?'<a class="u" href="index.html">Selected work</a> · ':''}${esc(p.fmt.split(' · ')[0])} · ${esc(String(p.y).replace(/<[^>]+>.*$/,'').trim())}</span></div>
@@ -463,17 +886,118 @@ else{
  const clipsA=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']),clipsT=clipsA.filter(c=>c[2]!=='big'),clipsB=clipsA.filter(c=>c[2]==='big'),cfig=([x,l])=>`<figure class="tclip"><video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${l?`<figcaption>${esc(l)}</figcaption>`:''}</figure>`;
  const D=DIAG[p.id]||{};
  if(D.siteVid)h+=`<section class="sitehero" aria-label="The site"><video data-auto muted loop playsinline preload="none" ${PO(p.id,D.siteVid)} data-src="${U(p.id,D.siteVid,'mp4')}"></video><div class="ov"><span class="lb">The site</span>${D.heads?`<h2 class="hd">${esc(D.heads.site)}</h2>`:''}${D.issue?`<p class="iss">${esc(D.issue)}</p>`:''}</div></section>`;
- h+=S('The project','',`<div class="txt"><p class="lede">${p.p1}</p><div class="cols"><p class="p2">${p.p2}</p>${p.loop?`<figure class="tloop"><video data-auto muted loop playsinline preload="none" ${PO(p.id,p.loop)} data-src="${U(p.id,p.loop,'mp4')}"></video></figure>`:''}${(()=>{/* every short clip sits in the two text columns at one size, one after each paragraph */const c=clipsT.slice();let o=c.length?cfig(c.shift()):'';[p.p3,...(p.more||[])].filter(Boolean).forEach(x=>{o+=`<p>${x}</p>`;if(c.length)o+=cfig(c.shift())});return o+c.map(cfig).join('')})()}</div>${clipsB.slice(0,1).map(([x,l])=>`<figure class="tbig"><video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${l?`<figcaption>${esc(l)}</figcaption>`:''}</figure>`).join('')}${(()=>{const f=p.fin!==undefined?p.fin:(p.hero||(p.gal||[])[0]);return f?`<figure class="tfin"><button type="button" class="tfb" aria-label="Enlarge picture"><img src="${src(p,f)}" alt="${esc(p.n)}" loading="lazy"></button></figure>`:''})()}</div>${p.loop?'<div class="side">':''}<dl class="facts">${(()=>{const rows=facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`);if(p.under){let k=facts.findIndex(r=>r[0]==='Undergraduates');if(k<0){k=facts.findIndex(r=>r[0]==='Community');k=k<0?rows.length:k+1}rows.splice(k,0,`<div class="fv"><video class="under" data-auto muted loop playsinline preload="none" ${PO(p.id,p.under)} data-src="${U(p.id,p.under,'mp4')}"></video></div>`)}return rows.join('')})()}</dl>${p.loop?'</div>':''}`,'proj');
+ const FVV=(p.vid||[]).map(x=>Array.isArray(x)?x:[x,'']),FV=FVV.map(x=>x[0]),FE=(p.ytv||[]).map(x=>Array.isArray(x)?x:[x,'']);
+ /* the project's film sits inside the article, after the text (no separate Film section) */
+ const filmIn=FV.length?`<figure class="tfilm"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,FILMCUT[p.id]||FV[0],'jpg')}" src="${U(p.id,FILMCUT[p.id]||FV[0],'mp4')}"></video></figure>`:FE.length?`<figure class="tfilm emb">${yt(FE[0][0],FE[0][1])}</figure>`:'';
+ /* every other film of the project also sits in the article, after the first: with sound and controls, loaded only when played */
+ {const FVV2=(p.vid||[]).map(x=>Array.isArray(x)?x:[x,'']),big=FV.length?(FILMCUT[p.id]||FV[0]):null;
+  var filmRest=[...FVV2.filter(x=>x[0]!==big).map(x=>`<figure class="tfilm more"><video data-auto controls muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}"></video>${x[1]?`<figcaption>${esc(x[1])}</figcaption>`:''}</figure>`),...(FV.length?FE:FE.slice(1)).map(x=>`<figure class="tfilm more emb">${yt(x[0],x[1])}</figure>`)].join('')}
+ /* PROCESS IN THE ARTICLE: the stages follow the text in the same column; each stage keeps its own photos */
+ const PP=photos(p).filter(x=>x!==ph[0]),stSet=(s,i)=>Array.isArray(s[3])?s[3]:s[3]==='-'?[]:[s[3]||(PP.length?PP[i%PP.length]:'')].filter(Boolean);
+ const procIn=(p.steps&&p.steps.length)?`<div class="pstgs"><h3 class="ph3">Process<small>${p.steps.length} stages</small></h3>${p.steps.map((s,i)=>{const st=stSet(s,i);return `<div class="pstg${st.length?'':' np'}" data-si="${i}">${st.length?`<button type="button" class="pin" data-pin="${i}" aria-label="Enlarge: ${esc(s[1])}"><img src="${src(p,st[0])}" alt="" loading="lazy">${st.length>1?`<span class="k">1 / ${st.length}</span>`:''}</button>`:''}<div class="pt"><span class="a">${s[0]}</span><b>${s[1]}</b>${s[2]?`<p>${s[2]}</p>`:''}</div></div>`}).join('')}</div>`:'';
+ /* STORY: when a project has p.story, the page is one article: subheads, paragraphs, and the process told in the text,
+    with its clips (first choice) and photos (second) set between the paragraphs */
+ /* BILINGUAL: a story block may carry Chinese beside its English (zh, hz, capz, tz, pz). Paragraphs and headings run as
+    parallel columns aligned block by block, so each idea starts level in both languages; captions and short notes stack */
+ const ZH=s=>`<span class="zh" lang="zh-Hans">${s}</span>`,BL=(en,zh,tag)=>zh?`<div class="bl"><${tag} class="en">${en}</${tag}><${tag} class="zh" lang="zh-Hans">${zh}</${tag}></div>`:`<${tag}>${en}</${tag}>`;
+ /* STORY LAYOUT (clean): one steady rhythm. Every block is one of four rows, always in this order inside a section:
+    section head (rule + EN | 中文), text row (EN | 中文 columns), figure (one picture, an equal pair, or a wide picture
+    that steps one column into the right margin), caption (one line under the picture). No floats, no offsets. */
+ const capOf=b=>b.cap?`<figcaption><span class="en">${esc(b.cap)}</span>${b.capz?`<span class="zh" lang="zh-Hans">${esc(b.capz)}</span>`:''}</figcaption>`:'';
+ const fig=b=>{const W=/\bwide\b/.test(b.l||'')?' wide':'';
+  if(b.v)return `<figure class="sfig sv${W}"><video data-auto muted loop playsinline preload="none" ${PO(p.id,b.v)} data-src="${U(p.id,b.v,'mp4')}"></video>${capOf(b)}</figure>`;
+  if(b.film)return `<figure class="sfig sv wide"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,b.film,'jpg')}" src="${U(p.id,b.film,'mp4')}"></video>${capOf(b)}</figure>`;
+  if(b.img)return `<figure class="sfig ${b.img.length>1?'two':'one'}${W}">${b.img.map(x=>`<button type="button" class="sim" data-sim="${x}" aria-label="Enlarge photo"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}${capOf(b)}</figure>`;return ''};
+ const stFig=b=>{
+  if(b.sp){const m=b.sp,pz=[].concat(m.pz||[]);return [].concat(m.p||[]).map((x,i)=>BL(x,pz[i],'p')).join('')+fig(Object.assign({},m,{l:''}))}
+  if(b.h)return b.hz?`<h3 class="sh3 bl"><span class="en">${b.h}</span>${ZH(b.hz)}</h3>`:`<h3 class="sh3"${b.st!=null?` data-stage="${b.st}"`:''}>${b.h}</h3>`;
+  if(b.p)return BL(b.p,b.zh,'p');
+  return (b.t?BL(b.t,b.tz,'p'):'')+fig(b)};
+ const BIL=p.story&&p.story.some(b=>b.zh||(b.sp&&b.sp.pz));
+ const lgs=BIL?`<div class="lgs" role="group" aria-label="Language"><button type="button" data-lg="both" aria-pressed="true">EN · 中文</button><button type="button" data-lg="en" aria-pressed="false">English</button><button type="button" data-lg="zh" aria-pressed="false">中文</button></div>`:'';
+ /* a strip of photos to drag through, as on the stage pages */
+ const STRIP=(items,lab)=>{const n=items.length;return `<figure class="mstrip"${lab?` aria-label="${esc(lab)}"`:''}><div class="tps" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${n} photos">${items.map((it,j)=>`<button type="button" data-mj="${j}" aria-label="Enlarge photo ${j+1} of ${n}"><img src="${src(p,it[0])}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div><div class="tpn"><button type="button" class="tpb" data-dir="-1" aria-label="Previous photo">←</button><span class="tpc">1 / ${n}</span><button type="button" class="tpb" data-dir="1" aria-label="Next photo">→</button><figcaption class="tpcap" data-caps='${esc(JSON.stringify(items.map(x=>x[1]||'')))}'></figcaption></div></figure>`};
+ const CLIP=(x,cap,cls)=>`<figure class="mclip ${cls||''}"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+ /* a book that turns its own pages: each spread pairs a story title with its toy */
+ const BOOK=()=>{const L=(p.list&&p.list.items)||[];return `<figure class="bk" aria-label="The six stories, turning like pages"><div class="bkb"><div class="bkl"><span class="bkt">Cosmicomics</span><span class="bks">six stories, six toys</span></div><div class="bkr">${L.map((s,k)=>{const m=s[2]||{};return `<div class="bkp" style="--i:${k}"><div class="bkf"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b><i>${m.st?m.st.replace(/^In the story, /,''):''}</i></div><div class="bkk">${m.clip?`<img src="${U(p.id,[].concat(m.clip)[0],'jpg')}" alt="" loading="lazy">`:''}</div></div>`}).join('')}</div></div><figcaption>The six stories the toys were drawn from, turning page by page.</figcaption></figure>`};
+ /* how they were made, as a magazine spread: each stage a short paragraph with a small photo or clip set into it */
+ const MADE=()=>{const C=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']);let ci=0;return (p.steps||[]).map((s,k)=>{const im=(Array.isArray(s[3])?s[3]:[]);const side=k%2?'l':'r';
+   const vid=ci<C.length&&k%2===0?C[ci++]:null;
+   const fig=vid?`<figure class="mfi ${side}"><video data-auto muted loop playsinline preload="none"${PO(p.id,vid[0])} data-src="${U(p.id,vid[0],'mp4')}"></video>${vid[1]?`<figcaption>${esc(vid[1])}</figcaption>`:''}</figure>`:im.length?`<figure class="mfi ${side}"><button type="button" class="oth" data-mi="${k}" aria-label="Enlarge photo"><img src="${src(p,im[0])}" alt="" loading="lazy"></button></figure>`:'';
+   const thumbs=im.slice(vid?0:1,vid?3:4).map((x,j)=>`<button type="button" class="oth" data-mi="${k}" data-mj="${j+(vid?0:1)}" aria-label="Enlarge photo"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('');
+   return `<div class="mst">${fig}<p><span class="d">${s[0]}</span> <b>${s[1]}.</b> ${s[2]||''}.</p>${thumbs?`<div class="mth">${thumbs}</div>`:''}</div>`}).join('')};
+ /* OUTCOMES: a catalogue. The works come first, each with its moving image set into its words; a contents list stays in view on the left; how they were made follows as one strip */
+ /* CATALOGUE ENTRIES: a project's own list of works when it has one; otherwise its written story by section, its process stages,
+    or its captioned clips; named for its main focus (Participatory process, Curatorial medium, …) */
+ if(p.mode==='outcomes'&&!(p.list&&p.list.items&&p.list.items.length>2)){
+  const NAMES=['Participatory process','Archival process','Curatorial medium','Material process','Activation process'],
+   fi=f.indexOf('L')>=0?f.indexOf('L'):Math.max(0,f.indexOf('s')),lab=NAMES[fi]||'The work',
+   CL=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']).filter(c=>c[2]!=='big'),items=[];
+  if(p.story){let cur=null;const add=()=>{if(cur)items.push([cur.t,'',{html:cur.h.join(''),img:cur.i,clip:cur.c}])};
+   p.story.forEach(b=>{if(b.h){add();cur={t:b.h,h:[],i:[],c:[]};return}if(!cur)cur={t:'The project',h:[],i:[],c:[]};
+    if(b.p)cur.h.push(stFig(b));
+    if(b.img){cur.i.push(...b.img);if(b.t)cur.h.push(stFig({p:b.t,zh:b.tz}))}
+    if(b.sp){const s=b.sp;[].concat(s.p||[]).forEach((x,i)=>cur.h.push(stFig({p:x,zh:(s.pz||[])[i]})));if(s.img)cur.i.push(...s.img);if(s.v)cur.c.push(s.v)}
+    if(b.v)cur.c.push(b.v);if(b.film)cur.c.push(b.film)});add();p._synth='story'}
+  else if((p.steps||[]).length){let ci=0;p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),c=ci<CL.length?[CL[ci++][0]]:[];
+    items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c}])});
+   while(ci<CL.length&&items.length){items[(ci)%items.length][2].clip.push(CL[ci][0]);ci++}p._synth='steps'}
+  else{CL.filter(c=>c[1]).forEach(c=>items.push([c[1],'',{clip:[c[0]]}]));const rest=CL.filter(c=>!c[1]).map(c=>c[0]);
+   items.push([items.length?'More of the work':'The work','',{img:(p.gal||[]).slice(0,12),clip:rest.slice(0,1)}]);if(rest.length>1)items[items.length-1][2].more=rest.slice(1);p._synth='clips'}
+  /* a short list of its own (samples, partners) follows as the last entries */
+  const ol=(p.list&&p.list.items)||[];if(ol.length===1&&!ol[0][1]&&!ol[0][2])items.push([p.list.lab,'',{html:`<p>${ol[0][0]}</p>`}]);else items.push(...ol);
+  p.list={lab,items}}
+ if(p.mode==='outcomes'){const L=(p.list&&p.list.items)||[],made=p._synth==='steps'||p._synth==='story'?[]:(p.steps||[]).flatMap(s=>(Array.isArray(s[3])?s[3]:[]).map(x=>[x,s[1]+' · '+s[0]]));
+  h+=S('The project','',`<div class="om"><nav class="omi" aria-label="${esc(p.list?p.list.lab:'Works')}"><span class="label">${esc(p.list?p.list.lab:'Works')}</span><ol>${L.map((s,k)=>`<li><a href="#w${k}" data-wk="${k}"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b></a></li>`).join('')}</ol></nav>
+   <div class="omb">${p.lede?`<figure class="ofl"><video data-auto muted loop playsinline preload="none"${PO(p.id,p.lede)} data-src="${U(p.id,p.lede,'mp4')}"></video><figcaption>A group of readers</figcaption></figure>`:''}<p class="lede">${p.p1}</p>${p.id==='cosmicomic'?BOOK():''}${(()=>{/* the text after the lede: one column at reading width; when it runs long it splits into two columns side by side */const ps=[p.p2,p.p3,...(p._synth==='story'?[]:(p.more||[]))].filter(Boolean),n=ps.join(' ').replace(/<[^>]+>/g,'').length;return ps.length?`<div class="otx${n>1400&&ps.length>1?' two':''}">${ps.map(x=>`<p>${x}</p>`).join('')}</div>`:''})()}
+   ${L.map((s,k)=>{const m=s[2]||{},cl=[].concat(m.clip||[]),ys=[].concat(m.yt||[]),yl=[].concat(m.ytl||[]),ims=[].concat(m.img||[]),D=(m.html?m.html:m.pp?`<p>${m.pp}</p>`:s[1]?`<p>${s[1]}</p>`:'')+(m.by?`<p class="owby"><span>Made by</span> ${m.by}</p>`:'');
+    /* a work with no clip of its own takes the project's clips whose caption names it ("Body Memory · …") */
+    if(!cl.length)(p.clips||[]).forEach(c=>{const a=Array.isArray(c)?c:[c,''];if(String(a[1]||'').startsWith(s[0]+' ·'))cl.push(a[0])});
+    const film=(i,solo)=>`<figure class="owf${solo?' solo':''}">${yt(ys[i],yl[i]||'')}<figcaption>${esc(yl[i]||'Film')}</figcaption></figure>`;
+    let b;
+    if(cl.length&&ys.length)b=`<div class="owp">${CLIP(cl[0],'','pr')}${film(0)}</div>${D}${ys.slice(1).map((_,i)=>film(i+1,1)).join('')}`;
+    else if(cl.length)b=`${CLIP(cl[0],'',k%2?'l':'r')}${D}`;
+    else if(ys.length>1)b=`${D}<div class="owp">${ys.map((_,i)=>film(i)).join('')}</div>`;
+    else if(ys.length)b=`${D}${film(0,1)}`;
+    else if(ims.length)b=`<figure class="mclip oim ${k%2?'l':'r'}"><button type="button" class="oth" data-ok="${k}" data-oj="0" aria-label="Enlarge photo"><img src="${src(p,ims[0])}" alt="" loading="lazy"></button></figure>${D}`;
+    else b=D;
+    const more=[...cl.slice(1).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(m.more||[]).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(ims.length>1||(ims.length&&(cl.length||ys.length))?ims.map((x,j)=>(j===0&&!cl.length&&!ys.length)?'':`<button type="button" class="oth" data-ok="${k}" data-oj="${j}" aria-label="Enlarge photo ${j+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):[])];
+    return `<article class="ow" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3>${m.st?`<p class="owq">${m.st}</p>`:''}${b}${more.filter(Boolean).length?`<div class="oths">${more.join('')}</div>`:''}</article>`}).join('')}${filmIn||''}${filmRest||''}
+   </div></div>`,'proj omode');
+  const FX=`<dl class="facts">${facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  h+=made.length?S('How they were made','',`<div class="full mksec" id="made">${MADE()}</div><div class="full mkfx">${FX}</div>`,'wide mkw'):S('Credits','',`<div class="full">${FX}</div>`)}
+ /* GALLERY: the brief stays pinned on the left like a wall label; the work runs beside it in a rhythm of sizes, moving images among the still ones */
+ else if(p.mode==='gallery'){const G=(p.gal||[]).slice(),C=(p.clips||[]).map(x=>Array.isArray(x)?x[0]:x),F=(p.vid||[]).map(x=>Array.isArray(x)?x[0]:x);
+  const IM=(x,k)=>`<button type="button" class="gi" data-gk="${k}" aria-label="Enlarge work ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`;
+  const rows=[];let gi=0,ci=0,fi=0,r=0;const pat=['A','B','C','B2','A','C2'];
+  while(gi<G.length){const ty=pat[r%pat.length];r++;
+   if(ty==='A'){if(fi<F.length&&r>1){rows.push(`<div class="gr ga"><figure class="gf"><video data-auto muted loop playsinline preload="none"${PO(p.id,F[fi])} data-src="${U(p.id,F[fi],'mp4')}"></video></figure></div>`);fi++}else{rows.push(`<div class="gr ga">${IM(G[gi],gi)}</div>`);gi++}}
+   else if(ty==='B'||ty==='B2'){const a=gi<G.length?IM(G[gi],gi++):'',b=ci<C.length?`<figure class="gc">${`<video data-auto muted loop playsinline preload="none"${PO(p.id,C[ci])} data-src="${U(p.id,C[ci++],'mp4')}"></video>`}</figure>`:(gi<G.length?IM(G[gi],gi++):'');rows.push(`<div class="gr gb${ty==='B2'?' rev':''}">${a}${b}</div>`)}
+   else{const it=[];for(let q=0;q<3&&gi<G.length;q++){if(ty==='C2'&&q===1&&ci<C.length){it.push(`<figure class="gc"><video data-auto muted loop playsinline preload="none"${PO(p.id,C[ci])} data-src="${U(p.id,C[ci++],'mp4')}"></video></figure>`)}else it.push(IM(G[gi],gi++))}rows.push(`<div class="gr gcol">${it.join('')}</div>`)}}
+  while(fi<F.length){rows.push(`<div class="gr ga"><figure class="gf"><video data-auto muted loop playsinline preload="none"${PO(p.id,F[fi])} data-src="${U(p.id,F[fi++],'mp4')}"></video></figure></div>`)}
+  h+=S('The project','',`<div class="gm"><div class="gml"><p class="lede">${p.p1}</p>${p.p2?`<p>${p.p2}</p>`:''}${p.p3?`<p>${p.p3}</p>`:''}<dl class="facts">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div><div class="gmr">${rows.join('')}</div></div>`,'proj gmode')}
+ else if(p.story)h+=S(BIL?'The project<span class="zh h2z" lang="zh-Hans">项目</span>':'The project','',`<div class="txt story clean${BIL?' bil':''}">${lgs}${p.p1z?`<div class="bl lede-bl"><p class="lede en">${p.p1}</p><p class="lede zh" lang="zh-Hans">${p.p1z}</p></div>`:`<p class="lede">${p.p1}</p>`}${p.story.map(stFig).join('')}${p.autoStory?filmIn:''}${filmRest}</div><dl class="facts">${facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,'proj');
+ else h+=S('The project','',`<div class="txt"><p class="lede">${p.p1}</p><div class="cols"><p class="p2">${p.p2}</p>${p.loop?`<figure class="tloop"><video data-auto muted loop playsinline preload="none" ${PO(p.id,p.loop)} data-src="${U(p.id,p.loop,'mp4')}"></video></figure>`:''}${(()=>{/* every short clip sits in the two text columns at one size, one after each paragraph */const c=clipsT.slice();let o=c.length?cfig(c.shift()):'';[p.p3,...(p.more||[])].filter(Boolean).forEach(x=>{o+=`<p>${x}</p>`;if(c.length)o+=cfig(c.shift())});return o+c.map(cfig).join('')+(p.under?cfig([p.under,'']):'')})()}</div>${procIn}${clipsB.slice(0,1).map(([x,l])=>`<figure class="tbig"><video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${l?`<figcaption>${esc(l)}</figcaption>`:''}</figure>`).join('')}${filmIn}${filmRest}${(()=>{const f=p.fin!==undefined?p.fin:(p.hero||(p.gal||[])[0]);return f?`<figure class="tfin"><button type="button" class="tfb" aria-label="Enlarge picture"><img src="${src(p,f)}" alt="${esc(p.n)}" loading="lazy"></button></figure>`:''})()}</div>${p.loop?'<div class="side">':''}<dl class="facts">${(()=>{const rows=facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`);if(false&&p.under){let k=facts.findIndex(r=>r[0]==='Undergraduates');if(k<0){k=facts.findIndex(r=>r[0]==='Community');k=k<0?rows.length:k+1}rows.splice(k,0,`<div class="fv"><video class="under" data-auto muted loop playsinline preload="none" ${PO(p.id,p.under)} data-src="${U(p.id,p.under,'mp4')}"></video></div>`)}return rows.join('')})()}</dl>${p.loop?'</div>':''}`,'proj');
  if(false&&D.stats)h+=S('The build','',`<div class="kst">${D.heads?`<h3 class="hd">${esc(D.heads.build)}</h3>`:''}${D.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,'kit');
 
  if(p.case&&p.case.items&&p.case.items.length)h+=S(esc(p.case.lab||'Why it matters'),'',`<div class="full rows case">${p.case.items.map((s,k)=>`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>`).join('')}</div>`);
- if(p.steps&&p.steps.length){const pp=photos(p).filter(x=>x!==ph[0]);h+=S('Process',`${p.steps.length} stages`,`<div class="full stg" style="--n:${p.steps.length>3&&p.steps.length%3===0?3:p.steps.length>6?Math.ceil(p.steps.length/2):p.steps.length}">${p.steps.map((s,i)=>{const set=Array.isArray(s[3])?s[3]:null,im=set?set[0]:(s[3]==='-'?'':(s[3]||(pp.length?pp[i%pp.length]:'')));return `<div class="sc">${set?`<button type="button" class="si" data-st="${i}" aria-label="${esc(s[1])}: ${set.length} photos"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy">${set.length>1?`<span class="k">1/${set.length}</span>`:''}</button>`:im?`<span class="si"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"></span>`:`<span class="si e${s[3]==='-'?' blk':''}"></span>`}<span class="a">${s[0]}</span><span class="b">${s[1]}</span><span class="c">${s[2]||''}</span></div>`}).join('')}</div>`,'wide')}
- if(p.list&&p.list.items.length)h+=S(esc(p.list.lab),'',`<div class="full rows">${p.list.items.map((s,k)=>p.list.items.length===1?`<div class="rw cr"><span class="a"></span><span class="b">${s[0]}</span></div>`:`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>${s[2]?media(s[2],k):''}`).join('')}</div>`);
- const v=p.vid||[],y=p.yt||[],em=(p.ytv||[]).map(x=>Array.isArray(x)?x:[x,'']),cl=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']);
+ if(false&&p.steps&&p.steps.length){const pp=photos(p).filter(x=>x!==ph[0]);h+=S('Process',`${p.steps.length} stages`,`<div class="full stg" style="--n:${p.steps.length>3&&p.steps.length%3===0?3:p.steps.length>6?Math.ceil(p.steps.length/2):p.steps.length}">${p.steps.map((s,i)=>{const set=Array.isArray(s[3])?s[3]:null,im=set?set[0]:(s[3]==='-'?'':(s[3]||(pp.length?pp[i%pp.length]:'')));return `<div class="sc">${set?`<button type="button" class="si" data-st="${i}" aria-label="${esc(s[1])}: ${set.length} photos"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy">${set.length>1?`<span class="k">1/${set.length}</span>`:''}</button>`:im?`<span class="si"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"></span>`:`<span class="si e${s[3]==='-'?' blk':''}"></span>`}<span class="a">${s[0]}</span><span class="b">${s[1]}</span><span class="c">${s[2]||''}</span></div>`}).join('')}</div>`,'wide')}
+ const ZF=p.list&&p.list.flow,ZI=s=>{const m=s[2]||{};return [...[].concat(m.dg||[]),...(m.img||[])]};
+ /* ZONES AS AN ARTICLE: one centred column; each zone's heading and text flow straight into its drawings and two photos */
+ if(ZF)h+=S(esc(p.list.lab),`${p.list.items.length} zones · click to enlarge`,`<div class="zart">${p.list.plan?`<figure class="zdg zplan"><button type="button" data-zp aria-label="Enlarge plan"><img src="${src(p,p.list.plan)}" alt="Plan of the museum, zones 1 to ${p.list.items.length}" loading="lazy"></button><figcaption>The route through the museum, zones 1–${p.list.items.length}</figcaption></figure>`:''}${p.list.items.map((s,k)=>{const m=s[2]||{},dg=[].concat(m.dg||[]),o=dg.length;const hp=(m.img||[]).length;return `<article class="zn${k%2?' alt':''}${o?'':' nodg'}${hp?'':' noph'}"><div class="ztx"><h3><span>${String(k+1).padStart(2,'0')}</span>${s[0]}</h3>${s[1]?`<p>${s[1]}</p>`:''}</div>${o?'<div class="zdgs">':''}${dg.map((x,j)=>`<figure class="zdg"><button type="button" data-zi="${k}" data-j="${j}" aria-label="Enlarge drawing: ${esc(s[0])}"><img src="${src(p,x)}" alt="" loading="lazy"></button></figure>`).join('')}${o?'</div>':''}${(m.img||[]).length?`<div class="zph">${m.img.map((x,j)=>`<button type="button" data-zi="${k}" data-j="${j+o}" aria-label="Enlarge photo: ${esc(s[0])}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`}).join('')}</div>`,'zsec');
+ const ZR=!ZF&&p.list&&p.list.items.some(s=>s[2]&&s[2].dg);
+ /* ZONE ROWS: one row per zone, its plan or drawing, two photos and the text */
+ if(ZR)h+=S(esc(p.list.lab),`${p.list.items.length} zones · click to enlarge`,`<div class="full zr">${p.list.items.map((s,k)=>{const m=s[2]||{},o=m.dg?1:0;return `<div class="zrow"><span class="a">${String(k+1).padStart(2,'0')}</span><div class="zt"><b>${s[0]}</b>${s[1]?`<p>${s[1]}</p>`:''}</div>${m.dg?`<button type="button" class="zd" data-zi="${k}" data-j="0" aria-label="Enlarge plan: ${esc(s[0])}"><img src="${src(p,m.dg)}" alt="" loading="lazy"></button>`:'<span class="zd"></span>'}${(m.img||[]).map((x,j)=>`<button type="button" class="zp" data-zi="${k}" data-j="${j+o}" aria-label="Enlarge photo: ${esc(s[0])}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`}).join('')}</div>`,'wide');
+ else if(!ZF&&p.mode!=='outcomes'&&p.list&&p.list.items.length)h+=S(esc(p.list.lab),'',`<div class="full rows">${p.list.items.map((s,k)=>p.list.items.length===1?`<div class="rw cr"><span class="a"></span><span class="b">${s[0]}</span></div>`:(s[2]&&(s[2].yt||s[2].clip||(s[2].img||[]).length)?`<div class="rw mh"><span class="a">${String(k+1).padStart(2,'0')}&nbsp; <b>${s[0]}</b>${s[1]?`&nbsp; <span class="mhd">${s[1]}</span>`:''}</span></div>`:`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>`)+(s[2]?media(s[2],k):'')).join('')}</div>`);
+ const vv=(p.vid||[]).map(x=>Array.isArray(x)?x:[x,'']),v=vv.map(x=>x[0]),em=(p.ytv||[]).map(x=>Array.isArray(x)?x:[x,'']),cl=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']);
  /* films kept on YouTube play here in a quiet player (privacy-enhanced, no related videos at the end) */
  /* Films: only the full-size film of the project (animations and short clips sit in the text above) */
- if(v.length||em.length)h+=S('Film','',`<div class="full">${v.length?`<div class="filmbig"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,FILMCUT[p.id]||v[0],'jpg')}" src="${U(p.id,FILMCUT[p.id]||v[0],'mp4')}"></video></div>`:`<div class="vids emb"><figure>${yt(em[0][0],em[0][1])}</figure></div>`}</div>`,'wide');
- if(p.dia&&p.dia.length)h+=S(esc(p.diaLab||'Drawings'),'Click to enlarge',`<div class="full dg dthumb">${p.dia.map((x,k)=>`<button type="button" data-d="${k}" aria-label="Enlarge drawing ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`);
+ if(false&&(v.length||em.length))h+=S('Film','',`<div class="full">${v.length?`<div class="filmbig"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,FILMCUT[p.id]||v[0],'jpg')}" src="${U(p.id,FILMCUT[p.id]||v[0],'mp4')}"></video></div>`:`<div class="vids emb"><figure>${yt(em[0][0],em[0][1])}</figure></div>`}</div>`,'wide');
+ /* more films: the project's other films (with sound and controls, loaded only when played) and its other YouTube films;
+    the first film already plays inside the article */
+ {const big=v.length?(FILMCUT[p.id]||v[0]):null,rest=[...vv.filter(x=>x[0]!==big).map(x=>`<figure><video data-auto controls muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}"></video>${x[1]?`<figcaption>${esc(x[1])}</figcaption>`:''}</figure>`),...(v.length?em:em.slice(1)).map(x=>`<figure>${yt(x[0],x[1])}</figure>`)];
+  if(false&&rest.length)h+=S('More films',rest.length+(rest.length>1?' films':' film'),`<div class="full"><div class="vids emb2">${rest.join('')}</div></div>`,'wide')}
+ if(p.dia&&p.dia.length)h+=S(esc(p.diaLab||'Drawings'),'Click to enlarge',`<div class="full dg dthumb">${p.dia.map((x,k)=>`<button type="button" data-d="${k}" aria-label="Enlarge drawing ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy">${p.diaCaps&&p.diaCaps[k]?`<span class="dcap">${esc(p.diaCaps[k])}</span>`:''}</button>`).join('')}</div>`);
  if(p.wall&&p.wall.length){const W=24;h+=S('Student work',`${p.wall.length} works · click to enlarge`,`<div class="full"><div class="wall">${p.wall.map((x,k)=>`<button type="button" data-w="${k}"${k>=W?' hidden':''} aria-label="Enlarge work ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>${p.wall.length>W?`<button type="button" class="more" data-wm>Show all ${p.wall.length}</button>`:''}</div>`)}
  if(p.links&&p.links.length)h+=S('Online','',`<div class="full rows links">${p.links.map((s,k)=>`<a class="rw" href="${s[1]}" target="_blank" rel="noopener noreferrer"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b u">${esc(s[0])} ↗</span></a>`).join('')}</div>`);
  /* credits now sit in the facts beside the text */
@@ -547,14 +1071,145 @@ else{
  el.querySelectorAll('[data-st]').forEach((b,n)=>{const set=p.steps[+b.dataset.st][3];let c=0;const im=b.querySelector('img'),kk=b.querySelector('.k');
   b.onclick=()=>open(set.map(x=>src(p,x)),c,b);
   if(set.length>1&&!still)setTimeout(()=>setInterval(()=>{if(lb.classList.contains('on'))return;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;c=(c+1)%set.length;im.style.opacity=0;setTimeout(()=>{im.src=src(p,set[c]);im.style.opacity=1;if(kk)kk.textContent=`${c+1}/${set.length}`},350)},3800),n*600)});
+ el.querySelectorAll('[data-zi]').forEach(b=>b.onclick=()=>{const it=p.list.items[+b.dataset.zi],m=it[2]||{};open((ZF?ZI(it):[m.dg,...(m.img||[])].filter(Boolean)).map(x=>src(p,x)),+b.dataset.j,b)});
+ {const zp=el.querySelector('[data-zp]');if(zp)zp.onclick=()=>open([src(p,p.list.plan)],0,zp)}
+ /* videos in the article show at their own size: never stretched past their real width */
+ el.querySelectorAll('.txt video').forEach(vd=>{const f=()=>{if(vd.videoWidth)vd.style.maxWidth=vd.videoWidth+'px'};vd.addEventListener('loadedmetadata',f);if(vd.readyState>=1)f()});
  el.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const m=p.list.items[+b.dataset.li][2];open(m.img.map(x=>src(p,x)),+b.dataset.j,b)});
  /* clips load and play only while on screen */
- const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target;if(e.isIntersecting){if(!vd.src)vd.src=vd.dataset.src;if(!still)vd.play().catch(()=>{})}else vd.pause()}),{rootMargin:'200px'});
+ {const tb=el.querySelector('.txt.story.bil');if(tb){const set=v=>{tb.classList.remove('lg-both','lg-en','lg-zh');tb.classList.add('lg-'+v);tb.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===v));try{localStorage.setItem('dq-lang',v)}catch(e){}};
+  let v='both';try{v=localStorage.getItem('dq-lang')||'both'}catch(e){}set(v);tb.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>set(b.dataset.lg))}}
+ {const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});el.querySelectorAll('.txt.story .sfig').forEach(f=>fo.observe(f))}
+ {const sims=[...el.querySelectorAll('[data-sim]')];sims.forEach((b,k)=>b.onclick=()=>open(sims.map(x=>src(p,x.dataset.sim)),k,b))}
+ el.querySelectorAll('[data-pin]').forEach(b=>{const i=+b.dataset.pin,set=stSet(p.steps[i],i);let c=0;b.onclick=()=>open(set.map(x=>src(p,x)),c,b);
+  if(set.length>1&&!still){const im=b.querySelector('img'),kk=b.querySelector('.k');setInterval(()=>{if(document.getElementById('lbx').classList.contains('on'))return;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;c=(c+1)%set.length;im.style.opacity=0;setTimeout(()=>{im.src=src(p,set[c]);im.style.opacity=1;if(kk)kk.textContent=`${c+1} / ${set.length}`},350)},3800)}});
+ /* SCROLL COLUMN: the article sits on the left; in the white space on the right a large photo or clip stays in place
+    while the text scrolls, and changes with each paragraph or process stage (wide screens only). A short clip that
+    follows a paragraph plays here instead of inline. */
+ {const sec=el.querySelector('section.s.proj'),tx=sec&&sec.querySelector('.txt');
+  if(sec&&tx&&!p.story){const STP=(p.steps||[]).length>0,bl=STP?[]:[...tx.querySelectorAll(':scope>.lede,:scope>.cols>p')];let k=0;
+   /* with a timeline, the photo column follows the process stages instead of the paragraphs */
+   const items=STP?p.steps.map((s,i)=>{const st=stSet(s,i);return st.length?{key:'i:'+st[0],img:st[0],set:st}:null}):bl.map(b=>{
+    const nx=b.nextElementSibling;if(nx&&nx.matches('figure.tclip,figure.tloop')){const v=nx.querySelector('video');nx.classList.add('inm');return {key:'v:'+v.dataset.src,vid:v.dataset.src,poster:v.getAttribute('poster')||''}}
+    const x=PP[k++];return x?{key:'i:'+x,img:x,set:[x]}:null});
+   if(items.some(Boolean)){const m=document.createElement('div');m.className='mrg '+(p.mside==='left'?'l':'r');m.setAttribute('aria-hidden','true');
+    const uniq=[];items.forEach(t=>{if(t&&!uniq.find(u=>u.key===t.key))uniq.push(t)});
+    m.innerHTML=`<div class="mrgs">${uniq.map((t,j)=>t.vid?`<div class="mv${j?'':' on'}" data-mk="${esc(t.key)}"><video muted loop playsinline preload="none"${t.poster?` poster="${t.poster}"`:''} data-src="${t.vid}"></video></div>`:`<button type="button" tabindex="-1" data-mk="${esc(t.key)}" class="${j?'':'on'}"><img src="${src(p,t.img)}" alt="" loading="lazy"></button>`).join('')}</div>`;sec.appendChild(m);
+    /* the sticky column ends where the process begins: each stage carries its own photo */
+    const ps=STP?null:tx.querySelector('.pstgs'),fitM=()=>{if(!ps){m.style.bottom='';return}ps.style.width=matchMedia('(min-width:1100px)').matches?sec.clientWidth+'px':'';m.style.bottom=Math.max(0,sec.getBoundingClientRect().bottom-ps.getBoundingClientRect().top-24)+'px';const ms=m.querySelector('.mrgs');if(ms)ms.style.maxHeight=m.clientHeight+'px'};fitM();addEventListener('resize',fitM);addEventListener('load',fitM);if(window.ResizeObserver)new ResizeObserver(fitM).observe(sec);
+    let cur=items.find(Boolean);
+    sec._tlShow=i=>show(items[i]);
+    const show=t=>{if(!t)return;cur=t;m.querySelectorAll('[data-mk]').forEach(e=>{const on=e.dataset.mk===t.key;e.classList.toggle('on',on);const vd=e.querySelector('video');if(vd){if(on){if(!vd.src)vd.src=vd.dataset.src;if(!still)vd.play().catch(()=>{})}else vd.pause()}})};
+    m.querySelectorAll('button[data-mk]').forEach(b=>b.onclick=()=>{if(cur&&cur.set)open(cur.set.map(x=>src(p,x)),0,b)});
+    const wide=matchMedia('(min-width:1100px)');
+    const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&wide.matches)show(items[bl.indexOf(e.target)])}),{rootMargin:'-40% 0px -55% 0px'});bl.forEach(b=>mo.observe(b))}}}
+ /* TIMELINE: on wide screens the stages become a timeline beside the article, month and year with one line that fills
+    as you read; it replaces the stage list, and on article pages the photo column follows it */
+ {const sec=el.querySelector('section.s.proj'),tx=sec&&sec.querySelector('.txt'),ST=p.steps||[];
+  if(sec&&tx&&ST.length&&!p.mode){sec.classList.add('hastl');
+   /* SPINE (trial on these pages first): photos left, the timeline as a spine in the middle, the article right; each section's photos become one strip to drag through */
+   if(p.story)sec.classList.add('spine');
+   /* PAPER (trial): three sizes as on a printed page: a plate per section, moving clips set into the text beside their paragraph, single photos small in the margin */
+   if(p.story&&['keramat','new-villages'].includes(p.id))sec.classList.add('paper');
+   const tl=document.createElement('nav');tl.className='tl'+(p.story?' st':'');tl.setAttribute('aria-label','Timeline of the work');
+   tl.innerHTML=`<div class="tli"><span class="tlh">Timeline</span><div class="tlw"><span class="tll"><i></i></span><ol>${ST.map((s,i)=>`<li data-ti="${i}"><span class="d">${s[0]}</span><b>${s[1]}</b>${sec.classList.contains('spine')&&s[2]?`<small class="tsub">${s[2]}</small>`:''}</li>`).join('')}</ol></div>${p.story?'<div class="tlp" aria-live="polite"></div>':''}</div>`;
+   sec.appendChild(tl);const lis=[...tl.querySelectorAll('li')],fill=tl.querySelector('.tll i'),wide=matchMedia('(min-width:1100px)');let ci=-1;
+   const upd=()=>{if(!wide.matches)return;const r=tx.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.45-r.top)/Math.max(1,r.height)));let i=Math.min(ST.length-1,Math.floor(t*ST.length));
+    /* where the article has a heading per stage, the stage is the last heading read */
+    const hsT=tx.querySelectorAll('h3[data-stage]');if(hsT.length){i=0;hsT.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)i=+x.dataset.stage})}
+    const li=lis[i],w=tl.querySelector('.tlw');fill.style.height=Math.round((t*ST.length>=ST.length-.001?w.clientHeight:li.offsetTop+li.offsetHeight/2))+'px';
+    if(i===ci)return;ci=i;lis.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('past',j<i)});if(sec._tlShow)sec._tlShow(i)};
+   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+   /* STORY, wide: the photos leave the text and show under the timeline, changing as their place in the text is reached;
+      videos move up one paragraph and sit inside the text, with the words running beside them */
+   const pan=tl.querySelector('.tlp');
+   if(pan&&sec.classList.contains('spine')){
+    /* SPINE: the timeline alone on the left; the photos stay in the article, and each section's photos join into one strip to drag through */
+    pan.remove();
+    const figs=[...tx.querySelectorAll('figure.sfig.one,figure.sfig.two')],hs=[...tx.querySelectorAll('h3.sh3')],groups=[];let gk=null;
+    figs.forEach(f=>{let h=-1;hs.forEach((x,i)=>{if(x.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING)h=i});
+     if(!gk||gk.h!==h){gk={h,anchor:f,items:[],figs:[]};groups.push(gk)}gk.figs.push(f);
+     const cap=f.querySelector('figcaption');f.querySelectorAll('img').forEach(i=>gk.items.push({s:i.getAttribute('src'),c:cap?cap.innerHTML:''}))});
+    const smooth=still?'auto':'smooth';
+    if(sec.classList.contains('paper')){let side=0;
+     /* a clip moves up beside the paragraph before it, alternating right and left */
+     tx.querySelectorAll('figure.sfig.sv:not(.wide)').forEach(f=>{const pr=f.previousElementSibling;if(pr&&pr.matches('p,.bl')){pr.before(f);f.classList.add('ins',side++%2?'l':'r')}})}
+    groups.forEach(g=>{const n=g.items.length,fg=document.createElement('figure');fg.className='sstrip';
+     fg.innerHTML=`<div class="tpw"><div class="tps" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${n} photo${n>1?'s':''}">${g.items.map((it,j)=>`<button type="button" data-pj="${j}" aria-label="Enlarge photo ${j+1} of ${n}"><img src="${it.s}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>${n>1?`<button type="button" class="tpb l" data-dir="-1" aria-label="Previous photo">‹</button><button type="button" class="tpb r" data-dir="1" aria-label="Next photo">›</button>`:''}</div><div class="tpn"><figcaption class="tpcap"></figcaption>${n>1?`<span class="tpc">1 / ${n}</span>`:''}</div>`;
+     g.anchor.before(fg);g.figs.forEach(f=>f.remove());
+     if(sec.classList.contains('paper')){if(n===1)fg.classList.add('mfig');fg.classList.add('fade');if(!still){const fo2=new IntersectionObserver(es=>{if(es[0].isIntersecting){fg.classList.add('in');fo2.disconnect()}},{rootMargin:'0px 0px -10% 0px'});fo2.observe(fg)}else fg.classList.add('in')}
+     const sc=fg.querySelector('.tps'),cnt=fg.querySelector('.tpc'),cap=fg.querySelector('.tpcap');
+     const at=()=>Math.max(0,Math.min(n-1,Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth))));
+     const label=()=>{const i=at();cap.innerHTML=g.items[i].c;if(cnt)cnt.textContent=(i+1)+' / '+n};label();
+     sc.addEventListener('scroll',()=>{clearTimeout(sc._t);sc._t=setTimeout(label,60)},{passive:true});
+     const go=(d,wrap)=>{let i=at()+d;if(wrap)i=(i+n)%n;sc.scrollTo({left:Math.max(0,Math.min(n-1,i))*sc.clientWidth,behavior:smooth})};
+     /* the strip slides on its own every few seconds while on screen; pointing at it, dragging or pressing an arrow pauses it */
+     if(n>1&&!still){let vis=false,hold=false,rest=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.4}).observe(sc);
+      fg.addEventListener('mouseenter',()=>hold=true);fg.addEventListener('mouseleave',()=>hold=false);
+      fg.addEventListener('pointerdown',()=>rest=Date.now());fg.addEventListener('focusin',()=>rest=Date.now());
+      setInterval(()=>{if(vis&&!hold&&x0===null&&Date.now()-rest>6000&&!document.getElementById('lbx').classList.contains('on'))go(1,true)},4200)}
+     fg.querySelectorAll('.tpb').forEach(b=>b.onclick=()=>go(+b.dataset.dir,true));
+     sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+     let x0=null,s0=0,moved=0;
+     sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||n<2)return;x0=e.clientX;s0=sc.scrollLeft;moved=0;sc.classList.add('drag')});
+     addEventListener('pointermove',e=>{if(x0===null)return;moved=Math.max(moved,Math.abs(e.clientX-x0));sc.scrollLeft=s0-(e.clientX-x0)});
+     addEventListener('pointerup',()=>{if(x0===null)return;x0=null;const w=sc.clientWidth,i=Math.max(0,Math.min(n-1,Math.round(sc.scrollLeft/w)));sc.classList.remove('drag');sc.scrollTo({left:i*w,behavior:smooth})});
+     fg.querySelectorAll('.tps button').forEach(b=>b.onclick=e=>{if(moved>6){e.preventDefault();moved=0;return}open(g.items.map(x=>x.s),+b.dataset.pj,b)})})}
+   else if(pan){const figs=[...tx.querySelectorAll('figure.sfig.one,figure.sfig.two')];figs.forEach(f=>f.classList.add('pmk'));
+    tx.querySelectorAll('figure.sfig.sv').forEach(f=>{f.classList.add('inl')});
+    pan.innerHTML='<div class="tpt">'+figs.map((f,k)=>{const ims=[...f.querySelectorAll('img')].map(i=>i.getAttribute('src'));const cap=f.querySelector('figcaption');
+     return `<figure class="tpf${k?'':' on'}${ims.length>1?' two':''}" data-k="${k}">${ims.map((s,j)=>`<button type="button" data-pj="${j}" aria-label="Enlarge photo"><img src="${s}" alt="" loading="lazy"></button>`).join('')}${cap?`<figcaption>${cap.innerHTML}</figcaption>`:''}</figure>`}).join('')+'</div>';
+    const tpt=pan.querySelector('.tpt');
+    pan.querySelectorAll('figure').forEach(fg=>fg.querySelectorAll('button').forEach(b=>b.onclick=()=>open([...fg.querySelectorAll('img')].map(i=>i.src),+b.dataset.pj,b)));
+    let pk=-1;const pup=()=>{if(!wide.matches){tpt.style.transform='';return}
+     /* the strip of photos moves up with the reading: between two photo places in the text it slides from one to the next */
+     const ref=innerHeight*.6,ys=figs.map(f=>f.getBoundingClientRect().top);let x=0;
+     for(let j=0;j<ys.length;j++){if(ys[j]<=ref){x=j;if(j+1<ys.length&&ys[j+1]>ref){const t=(ref-ys[j])/Math.max(1,ys[j+1]-ys[j]);x=j+Math.max(0,Math.min(1,(t-.55)/.45))}}}
+     const H=pan.clientHeight+16;tpt.style.transform=`translateY(${-x*H}px)`;const k=Math.round(x);if(k!==pk){pk=k;pan.querySelectorAll('.tpf').forEach((e,j)=>e.classList.toggle('on',j===k))}};
+    addEventListener('resize',pup);
+    addEventListener('scroll',pup,{passive:true});pup()}}}
+ /* PAGE MODES: wiring */
+ el.querySelectorAll('figure.mstrip').forEach(fg=>{const sc=fg.querySelector('.tps'),bs=[...sc.querySelectorAll('button')],n=bs.length,cnt=fg.querySelector('.tpc'),cap=fg.querySelector('.tpcap'),caps=JSON.parse(cap.dataset.caps||'[]');
+  const at=()=>Math.max(0,Math.min(n-1,Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth))));const lab=()=>{const i=at();cnt.textContent=(i+1)+' / '+n;cap.textContent=caps[i]||''};lab();
+  sc.addEventListener('scroll',()=>{clearTimeout(sc._t);sc._t=setTimeout(lab,60)},{passive:true});
+  const go=d=>sc.scrollTo({left:Math.max(0,Math.min(n-1,at()+d))*sc.clientWidth,behavior:still?'auto':'smooth'});
+  fg.querySelectorAll('.tpb').forEach(b=>b.onclick=()=>go(+b.dataset.dir));sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  let x0=null,s0=0,mv=0;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=sc.scrollLeft;mv=0;sc.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(x0===null)return;mv=Math.max(mv,Math.abs(e.clientX-x0));sc.scrollLeft=s0-(e.clientX-x0)});
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;sc.classList.remove('drag');sc.scrollTo({left:at()*sc.clientWidth,behavior:'smooth'})});
+  bs.forEach((b,j)=>b.onclick=e=>{if(mv>6){mv=0;return}open(bs.map(x=>x.querySelector('img').src),j,b)})});
+ el.querySelectorAll('.om .made .oth').forEach(b=>b.onclick=e=>{e.stopPropagation();const st=p.steps[+b.dataset.mi]||[],im=Array.isArray(st[3])?st[3]:[];open(im.map(x=>src(p,x)),+(b.dataset.mj||0),b)});
+ el.querySelectorAll('.om .ow:not(.made) .oth').forEach(b=>b.onclick=()=>{const it=(p.list&&p.list.items[+b.dataset.ok])||[],ims=[].concat((it[2]||{}).img||[]);open(ims.map(x=>src(p,x)),+b.dataset.oj,b)});
+ el.querySelectorAll('.gm .gi').forEach(b=>b.onclick=()=>open((p.gal||[]).map(x=>src(p,x)),+b.dataset.gk,b));
+/* the book turns a page every few seconds while on screen */
+ {const bk=el.querySelector('.bk');if(bk){const ps=[...bk.querySelectorAll('.bkp')];let k=0,vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(bk);
+  if(!still&&ps.length)setInterval(()=>{if(!vis)return;if(k>=ps.length){ps.forEach(x=>x.classList.remove('flip'));k=0;return}ps[k].classList.add('flip');k++},2600)}}
+ {const om=el.querySelector('.om'),nv=om&&om.querySelector('.omi'),w0=om&&om.querySelector('#w0'),md=om&&om.querySelector('.ow.made');
+  if(nv&&w0){const fit=()=>{nv.style.marginTop='0px';if(!matchMedia('(min-width:900px)').matches)return;{const ol=nv.querySelector('ol')||nv;nv.style.marginTop=Math.max(0,w0.getBoundingClientRect().top-ol.getBoundingClientRect().top)+'px'}
+    if(md){const ol=nv.querySelector('ol');md.style.setProperty('--ml',Math.max(0,md.getBoundingClientRect().left-(ol?ol.getBoundingClientRect().left:nv.getBoundingClientRect().left))+'px')}};
+   fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,800);if(window.ResizeObserver)new ResizeObserver(fit).observe(om)}}
+ {const om=el.querySelector('.om');if(om){const links=[...om.querySelectorAll('.omi a')],arts=[...om.querySelectorAll('.ow')];
+  links.forEach(a=>a.onclick=e=>{e.preventDefault();const t=om.querySelector('#'+(a.dataset.wk==='made'?'made':'w'+a.dataset.wk));t&&t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
+  const up=()=>{let cur=arts[0];arts.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)cur=x});links.forEach(a=>a.classList.toggle('on',cur&&a.dataset.wk===cur.dataset.wk))};addEventListener('scroll',up,{passive:true});up()}}
+ /* one gentle arrival for each work and row */
+ {const fa=el.querySelectorAll('.om .ow,.gm .gr');if(!still){const fo3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo3.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});fa.forEach(x=>{x.classList.add('fade');fo3.observe(x)})}}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target;if(e.isIntersecting){if(!vd.src)vd.src=vd.dataset.src;if(!still){if(vd.closest('.paper')&&!vd._seen){vd._seen=1;setTimeout(()=>vd.play().catch(()=>{}),900)}else vd.play().catch(()=>{})}}else vd.pause()}),{rootMargin:'200px'});
  el.querySelectorAll('video[data-auto]').forEach(vd=>{io.observe(vd);if(still)vd.controls=true});
 }
 let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('toast');t.textContent=a.textContent+' is a page still to design.';t.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>t.style.opacity=0,1800)}));
 }
 </script>
 <script>document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script>
+<script>
+/* a YouTube card becomes the player when clicked (public copy only) */
+{const yio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target;yio.unobserve(b);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)}),{rootMargin:'100px'});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('button.ytc[data-yt]').forEach(b=>yio.observe(b))}
+/* autoplaying films load (muted, looping) about a screen before they scroll into view, so they are already running */
+{const go=f=>{if(f.src)return;const id=encodeURIComponent(f.dataset.yta);f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1'};
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);io.unobserve(e.target)}}),{rootMargin:'900px 0px'}):null;
+ const scan=()=>document.querySelectorAll('iframe.yta[data-yta]:not([src])').forEach(f=>io?io.observe(f):go(f));
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
+</script>
 </body>
 </html>

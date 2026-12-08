@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip editor · Doris Quek</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* a cutting table: one strip per place on the new homepage, film above, its in and out marks below */
+:root{--ink:#121212;--mute:#55554f;--rule:#e8e8e3;--hi:#f3ff00;--paper:#fff;--m:clamp(16px,5vw,72px);
+  --serif:"IBM Plex Serif",Georgia,serif;--mono:"IBM Plex Mono",monospace;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.label{font:500 11px/14px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--hi);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.top h1{font:600 20px/1.1 var(--serif);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:500 13px/1 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+button.pri{background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.intro{max-width:70ch;margin:28px 0 8px}
+.intro li{margin:4px 0}
+#msg{font:500 13px/1.4 var(--mono);min-height:20px}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Clip editor <span class="label mute" style="margin-left:8px">new homepage</span></h1>
+  <div class="acts">
+    <button class="pri" id="copy" type="button">Copy settings for Claude</button>
+    <a href="new-home.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-size:13px;font-weight:500">Open new homepage →</a>
+    <button id="clear" type="button">Undo all my changes</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <ol class="intro">
+    <li>The <b>opening cut</b> plays these films one after another under your name, about 5 seconds each. Tick the ones to include, move them up or down, and for each one play it and press <b>Set start</b> and <b>Set end</b> (or keys <b>I</b> and <b>O</b>). With no end set, a film plays 5.2 seconds from its start.</li><li>A film keeps the same part wherever it appears on the page (opening cut, role pictures, selected works).</li>
+    <li>Your choices are saved in this browser straight away, so the <a href="new-home.html">new homepage</a> shows them to you at once.</li>
+    <li>To make them permanent for everyone, press <b>Copy settings for Claude</b> and paste them into the chat.</li>
+  </ol>
+  <p id="msg" aria-live="polite"></p>
+  <h2 class="label" style="margin:32px 0 0">Opening cut</h2>
+  <div id="slots"></div>
+  <h2 class="label" style="margin:40px 0 0">Other films on the page (role pictures)</h2>
+  <div id="extra"></div>
+</main>
+
+<style>
+.slot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;padding:28px 0;border-top:1.5px solid var(--ink)}
+.slot:last-child{border-bottom:1.5px solid var(--ink);margin-bottom:64px}
+.slot.sel{background:linear-gradient(90deg,transparent,rgba(243,255,0,.18))}
+.vid{position:relative;background:#111;aspect-ratio:16/9}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.side h2{font:500 24px/1.2 var(--serif);margin:4px 0 6px}
+.side p{margin:0 0 14px;font-size:14px}
+.side select{width:100%;margin-bottom:16px}
+.bar{position:relative;height:36px;background:#eee;margin:8px 0 4px;cursor:pointer;touch-action:none}
+.bar .sel{position:absolute;top:0;bottom:0;background:var(--hi);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.bar .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e00}
+.times{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row button{flex:1 1 auto}
+.read{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:16px;font:500 13px/1.4 var(--mono)}
+.read input{font:500 13px var(--mono);width:90px;padding:6px 8px;border:1.5px solid var(--ink);min-height:34px}
+.warn{display:block;margin-top:10px;font:500 12px/1.4 var(--mono);background:#ffe1de;padding:6px 8px}
+.off .vid{opacity:.35}
+.ord{display:flex;gap:6px;align-items:center;margin:10px 0 14px}.ord button{min-height:34px;padding:0 10px}
+.ord label{display:flex;gap:8px;align-items:center;font-weight:500;margin-right:auto}.ord input{width:20px;height:20px;accent-color:#121212}
+.chg{display:inline-block;background:var(--hi);padding:1px 6px;margin-left:6px}
+@media (max-width:899px){.slot{grid-template-columns:1fr}}
+</style>
+
+<script src="clips.js"></script>
+<script>
+{
+const VIDS=[["barely-grounded/v00", 0.1], ["barely-grounded/v01", 1.0], ["barely-grounded/v02", 0.7], ["body-architecture/v00", 3.9], ["body-architecture/v01", 2.9], ["body-architecture/v02", 3.5], ["cosmicomic/v00", 0.6], ["cosmicomic/v01", 0.2], ["cosmicomic/v02", 0.1], ["cosmicomic/v21", 1.4], ["hands-together/v00", 5.1], ["keramat/f10", 16.7], ["keramat/v00", 16.5], ["keramat/v12", 7.4], ["new-villages/v01", 10.8], ["paws-eden/v00", 0.1], ["public-plays/hv0", 1.1], ["public-plays/v00", 0.7], ["rezeki/v00", 2.8], ["symphony-pavilion/v00", 4.6], ["symphony-pavilion/v01", 5.8], ["symphony-pavilion/v02", 2.7], ["symphony-pavilion/v03", 4.9], ["unfolding-daylight/v00", 4.4], ["unfolding-daylight/v10", 2.8], ["unreel/v00", 19.5], ["unreel/v10", 7.4], ["wooden-joinery/v00", 1.2], ["wooden-joinery/v01", 4.2]]
+;
+const CAND=[["keramat", "v12", "Taman Keramat, Kuala Lumpur"], ["unreel", "v10", "Pangkor Island, Perak"], ["new-villages", "v01", "Pandamaran, Klang"], ["rezeki", "v00", "Asia MoMA, Taichung"], ["hands-together", "v00", "Moung Ruessei, Cambodia"], ["unreel", "v00", "Pangkor Island, Perak"], ["keramat", "f10", "Taman Keramat, Kuala Lumpur"]];
+const EXTRA=['unfolding-daylight/v10','barely-grounded/v01','body-architecture/v00','wooden-joinery/v01','public-plays/v00'];
+const PLACE=Object.fromEntries(CAND.map(c=>[c[0]+'/'+c[1],c[2]]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dq-clips3',MINW=1280;
+const ALL=[...CAND.map(c=>c[0]+'/'+c[1]),...EXTRA];
+const known=k=>VIDS.some(x=>x[0]===k);
+const clean=s=>{const o={order:[],clips:{}};const ord=Array.isArray(s&&s.order)?s.order.filter(k=>CAND.some(c=>c[0]+'/'+c[1]===k)):[];
+  o.order=[...ord,...CAND.map(c=>c[0]+'/'+c[1]).filter(k=>!ord.includes(k))];
+  const cl=(s&&s.clips)||{};for(const k in cl)if(known(k)){const c=cl[k]||{};const a=Math.max(0,+c.a||0),b=Math.max(0,+c.b||0);if(a||b||c.off)o.clips[k]={a,b,...(c.off?{off:true}:{})}}
+  return o};
+const BASE=clean(window.CLIPS);let S=clean(BASE);
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=clean(l)}catch(e){}
+const same=()=>JSON.stringify(S)===JSON.stringify(BASE);
+const save=()=>{try{if(same())localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg('Could not save in this browser: use Copy settings instead.')}};
+const msg=t=>{$('msg').textContent=t};
+const f1=t=>Math.round(t*10)/10;
+const mmss=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const get=k=>Object.assign({a:0,b:0,off:false},S.clips[k]||{});
+const put=(k,o)=>{const c=Object.assign(get(k),o);if(!c.a&&!c.b&&!c.off)delete S.clips[k];else S.clips[k]={a:c.a,b:c.b,...(c.off?{off:true}:{})};save()};
+
+function card(k,i,inCut){const id=k.replace(/\W/g,'-');return `<section class="slot" id="s-${id}" data-k="${esc(k)}" aria-labelledby="h-${id}">
+   <div class="vid"><video playsinline muted preload="metadata" controls></video></div>
+   <div class="side">
+    <span class="label mute">${inCut?'Clip '+(i+1)+' · ':''}${esc(PLACE[k]||'')}</span>
+    <h2 id="h-${id}">${esc(k)}</h2>
+    ${inCut?`<div class="ord"><label><input type="checkbox" class="inc"> In the opening cut</label><button type="button" data-a="up" aria-label="Move earlier">↑</button><button type="button" data-a="down" aria-label="Move later">↓</button></div>`:''}
+    <div class="bar" title="Click to jump; drag the ends of the yellow part to trim"><div class="sel"></div><div class="ph"></div></div>
+    <div class="times"><span>0:00.0</span><span class="dur">–</span></div>
+    <div class="row">
+      <button type="button" data-a="in">Set start (I)</button>
+      <button type="button" data-a="out">Set end (O)</button>
+      <button type="button" data-a="play" class="pri">Play selection</button>
+      <button type="button" data-a="reset">Reset</button>
+    </div>
+    <div class="read">
+      <label for="a-${id}">Start (s)</label><span><input id="a-${id}" class="ia" type="number" min="0" step="0.1"> <span class="mute st"></span></span>
+      <label for="b-${id}">End (s)</label><span><input id="b-${id}" class="ib" type="number" min="0" step="0.1"> <span class="mute en"></span></span>
+      <span>Plays</span><span class="len"></span>
+    </div>
+    <span class="wv"></span>
+   </div></section>`}
+
+function render(){
+  $('slots').innerHTML=S.order.map((k,i)=>card(k,i,true)).join('');
+  $('extra').innerHTML=EXTRA.map(k=>card(k,0,false)).join('');
+  document.querySelectorAll('.slot').forEach(wire);
+}
+function wire(el){const k=el.dataset.k,inCut=S.order.includes(k);
+  const v=el.querySelector('video'),bar=el.querySelector('.bar'),sel=bar.querySelector('.sel'),ph=bar.querySelector('.ph'),ia=el.querySelector('.ia'),ib=el.querySelector('.ib');
+  let looping=false;
+  v.src='media/'+k+'.mp4';v.poster='media/'+k+'.jpg';
+  const paint=()=>{const c=get(k),d=v.duration||0;const end=c.b||(inCut?Math.min(d||c.a+5.2,c.a+5.2):d);
+    if(d){sel.style.left=(c.a/d*100)+'%';sel.style.width=(Math.max(0,end-c.a)/d*100)+'%';el.querySelector('.dur').textContent=mmss(d)}
+    ia.value=c.a.toFixed(1);ib.value=c.b?c.b.toFixed(1):'';ib.placeholder=inCut?'5.2 s on':'end';
+    el.querySelector('.st').textContent=mmss(c.a);el.querySelector('.en').textContent=c.b?mmss(c.b):(inCut?'5.2 s after start':'to the end');
+    el.querySelector('.len').textContent=d||c.b?mmss(end-c.a)+(inCut&&(end-c.a)>15?' (the cut moves on at 15 s)':''):'–';
+    const inc=el.querySelector('.inc');if(inc){inc.checked=!c.off;el.classList.toggle('off',c.off)}
+    const bk=JSON.stringify(Object.assign({a:0,b:0,off:false},BASE.clips[k]||{}))!==JSON.stringify(c);
+    el.querySelector('h2').innerHTML=esc(k)+(bk?'<span class="chg label">changed</span>':'');
+    const w=v.videoWidth,h=v.videoHeight;el.querySelector('.wv').innerHTML=inCut&&w&&(w<MINW||h>w)?`<span class="warn">${w}×${h}: the opening cut only takes landscape films at least ${MINW} px wide, so this one is skipped there.</span>`:(w?`<span class="label mute" style="display:block;margin-top:10px">${w}×${h}</span>`:'')};
+  el._paint=paint;paint();
+  v.addEventListener('loadedmetadata',()=>{const c=get(k);if(c.b>v.duration)put(k,{b:0});paint()});
+  v.addEventListener('timeupdate',()=>{const d=v.duration||1;ph.style.left=(v.currentTime/d*100)+'%';
+    const c=get(k),end=c.b||(inCut?c.a+5.2:0);if(looping&&end&&v.currentTime>=end)v.currentTime=c.a});
+  v.addEventListener('ended',()=>{if(looping){v.currentTime=get(k).a;v.play().catch(()=>{})}});
+  v.addEventListener('pause',()=>{looping=false});
+  const inT=()=>{const x=f1(v.currentTime),c=get(k);if(c.b&&x>=c.b){msg('Start must be before the end.');return}put(k,{a:x});paint();msg(`${k}: start at ${mmss(x)}`)};
+  const outT=()=>{const x=f1(v.currentTime),c=get(k);if(x<=c.a){msg('End must be after the start.');return}put(k,{b:x});paint();msg(`${k}: end at ${mmss(x)}`)};
+  el._in=inT;el._out=outT;
+  el.querySelector('[data-a=in]').onclick=inT;el.querySelector('[data-a=out]').onclick=outT;
+  el.querySelector('[data-a=play]').onclick=()=>{v.currentTime=get(k).a;v.play().then(()=>{looping=true}).catch(()=>{})};
+  el.querySelector('[data-a=reset]').onclick=()=>{const b=BASE.clips[k];if(b)S.clips[k]=JSON.parse(JSON.stringify(b));else delete S.clips[k];save();paint();msg(`${k}: back to the saved setting`)};
+  ia.addEventListener('change',()=>{const a=f1(Math.max(0,+ia.value||0)),c=get(k);if(c.b&&a>=c.b){msg('Start must be before the end.');paint();return}put(k,{a});paint()});
+  ib.addEventListener('change',()=>{const b=ib.value===''?0:f1(Math.max(0,+ib.value)),c=get(k);if(b&&b<=c.a){msg('End must be after the start.');paint();return}put(k,{b:b&&v.duration?Math.min(b,f1(v.duration)):b});paint()});
+  const inc=el.querySelector('.inc');if(inc)inc.addEventListener('change',()=>{put(k,{off:!inc.checked});paint();msg(`${k}: ${inc.checked?'in':'left out of'} the opening cut`)});
+  const mv=dir=>{const i=S.order.indexOf(k),j=i+dir;if(j<0||j>=S.order.length)return;[S.order[i],S.order[j]]=[S.order[j],S.order[i]];save();render();
+    const n=document.querySelector(`.slot[data-k="${CSS.escape(k)}"] [data-a=${dir<0?'up':'down'}]`);n&&n.focus();msg(`${k}: now clip ${j+1}`)};
+  el.querySelector('[data-a=up]')?.addEventListener('click',()=>mv(-1));el.querySelector('[data-a=down]')?.addEventListener('click',()=>mv(1));
+  let drag=null;
+  const tAt=e=>{const r=bar.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(v.duration||0)};
+  bar.addEventListener('pointerdown',e=>{if(!v.duration)return;const x=tAt(e),c=get(k),end=c.b||(inCut?c.a+5.2:v.duration),near=Math.max(.3,v.duration*.03);
+    drag=Math.abs(x-c.a)<near?'a':Math.abs(x-end)<near?'b':null;if(!drag)v.currentTime=x;bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener('pointermove',e=>{if(!drag)return;const x=f1(tAt(e)),c=get(k),end=c.b||(inCut?c.a+5.2:v.duration);
+    if(drag==='a'&&x<end-.2){S.clips[k]=Object.assign(get(k),{a:x});v.currentTime=x}
+    if(drag==='b'&&x>c.a+.2){S.clips[k]=Object.assign(get(k),{b:x>=v.duration-.05&&!inCut?0:x});v.currentTime=x}
+    paint()});
+  bar.addEventListener('pointerup',()=>{if(drag){put(k,{});paint();msg(`${k}: trimmed`)}drag=null});
+  el.addEventListener('focusin',()=>pick(el));el.addEventListener('pointerdown',()=>pick(el));
+}
+let active=null;
+const pick=el=>{active=el;document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('sel',s===el))};
+document.addEventListener('keydown',e=>{if(!active||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='i'||e.key==='I'){e.preventDefault();active._in()}if(e.key==='o'||e.key==='O'){e.preventDefault();active._out()}});
+$('copy').onclick=async()=>{const txt='DQ clip settings:\nwindow.CLIPS='+JSON.stringify(S,null,1)+';';
+  try{await navigator.clipboard.writeText(txt);msg('Copied. Paste it into the chat with Claude to make it permanent.')}
+  catch(e){msg('Could not copy here: select the text below and copy it.');let pre=$('dump');if(!pre){pre=document.createElement('pre');pre.id='dump';pre.style.cssText='white-space:pre-wrap;font:12px/1.4 var(--mono);background:#f4f3ef;padding:12px';$('msg').after(pre)}pre.textContent=txt}};
+$('clear').onclick=()=>{S=clean(BASE);save();render();msg('All your changes are undone; showing the saved settings.')};
+render();msg(same()?'Showing the saved settings.':'You have changes only you can see so far (saved in this browser).');
+}
+</script>
+</body>
+</html>

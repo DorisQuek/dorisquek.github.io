@@ -929,6 +929,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
+  <a href="new-home.html" class="nhp" style="position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%);writing-mode:vertical-rl;background:#f3ff00;color:#121212;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:14px 9px;border:1.5px solid #121212;border-right:0;text-decoration:none">New homepage →</a>
 
 
   <header class="mast2"><h1 class="nm1" aria-label="Doris Quek">Doris Quek</h1><p class="role rl3">Architect · Educator · Curator</p><p class="role sw"><b>Selected works, 2012–2026</b></p></header>
@@ -966,19 +967,19 @@ const FOC=[
  ['Material & Tectonic','make','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping'],
  ['Space Activation','place','Public-space intervention · Temporary installation · Play & programming']];
 /* every project's year and focuses (same data as archive.html; - = focus does not apply) */
-const A='2026 LLLss|2026 -LLs-|2026 -LLs-|2026 -sL--|2026 ---L-|2026 --sL-|2026 s--L-|2026 ---L-|2026 LL---|2025 -LsLs|2025 sL-sL|2025 L--LL|2025 L----|2024 s--LL|2024 s--LL|2024 L----|2023 LLssL|2023 --Ls-|2023 --L--|2023 -sLs-|2023 -sLs-|2022 --sL-|2022 L--sL|2022 ---L-|2021 --L--|2021 ---L-|2021 -L---|2021 -L---|2021 L--LL|2020 L--LL|2020 -LL--|2020 ---L-|2019 ---L-|2019 ----L|2019 s--sL|2019 s---L|2018 ----L|2017 s-Ls-|2017 ----L|2017 L----|2016 --L--|2016 --L--|2012 Ls-LL'.split('|').map(s=>s.split(' ')).map(([y,f])=>({y:+y,f}));
-const IDS='sungai-lembing new-villages rezeki chung-hwa unfolding-daylight xiao-en cycu-eco-materiality origami creative-archival reimagining-charcoal gap-space hands-together light-up-sinderut barely-grounded symphony-pavilion shoka unreel body-architecture a-room-to tan-kah-kee hainan new-vernacular-ground paws-eden bamboo-joinery project-cosimo paper-reciprocal lukis-siang-malam temu-tamu-timun keramat public-plays pasal-pasar form-play wooden-joinery carpark-intervention pj6-micro-park kongsikl parking-day cosmicomic urban-linear-park latrine tracing-calvino miniature-town sasaran'.split(' ');A.forEach((p,i)=>p.id=IDS[i]);
+const A='2026 LLLss|2026 -LLs-|2026 -LLs-|2026 -sL--|2026 ---L-|2026 --sL-|2026 s--L-|2026 LL---|2025 -LsLs|2025 sL-sL|2025 L--LL|2025 L----|2024 s--LL|2024 s--LL|2024 L----|2023 LLssL|2022 --Ls-|2023 -sLs-|2023 -sLs-|2022 --sL-|2022 L--sL|2022 ---L-|2022 --L--|2020 ---L-|2020 -L---|2020 -L---|2021 L--LL|2020 L--LL|2019 -LL--|2022 ---L-|2018 ---L-|2019 s--sL|2016 s---L|2018 ----L|2017 s-Ls-|2016 ----L|2016 L----|2016 --L--|2016 --L--|2012 Ls-LL'.split('|').map(s=>s.split(' ')).map(([y,f])=>({y:+y,f}));
+const IDS='sungai-lembing new-villages rezeki chung-hwa unfolding-daylight xiao-en cycu-eco-materiality creative-archival reimagining-charcoal gap-space hands-together light-up-sinderut barely-grounded symphony-pavilion shoka unreel body-architecture tan-kah-kee hainan new-vernacular-ground paws-eden bamboo-joinery project-cosimo paper-reciprocal lukis-siang-malam temu-tamu-timun keramat public-plays pasal-pasar form-play wooden-joinery pj6-micro-park kongsikl parking-day cosmicomic urban-linear-park latrine tracing-calvino miniature-town sasaran'.split(' ');A.forEach((p,i)=>p.id=IDS[i]);
 
 /* one column per focus, each opening on its strongest project with photographs, then the rest newest first.
    (Sungai Lembing, New Villages, Re:imagining Charcoal and Rezeki join their columns once their photos are in.) */
 const PICK=[
  [['keramat','Keramat Garden Library',2021],['hands-together','Hands Together',2025],['light-up-sinderut','Light-Up Sinderut',2025]],
- [['sungai-lembing','Revisit Sungai Lembing',2026,'重见林明'],['unreel','Unreel Pangkor Living Museum',2023],['pasal-pasar','Pasal Pasar',2020]],
+ [['sungai-lembing','Revisit Sungai Lembing',2026,'重见林明'],['unreel','Unreel Pangkor Living Museum',2023],['pasal-pasar','Pasal Pasar',2019]],
  [['new-villages','Reflections of New Villages',2026,'映照新村'],['rezeki','Rezeki',2026,'隨遇而生'],['cosmicomic','Cosmicomic Playscape',2017]],
  [['symphony-pavilion','Symphony Pavilion',2024],['reimagining-charcoal','Re:imagining Charcoal',2025,'再造炭想'],['unfolding-daylight','Unfolding Daylight',2026]],
- [['public-plays','Public Plays · Belemang Playscape',2020],['kongsikl','Activating KongsiKL',2019],['carpark-intervention','Carpark Intervention',2019]]];
+ [['public-plays','Public Plays · Belemang Playscape',2020],['kongsikl','Activating KongsiKL',2016],['parking-day','Parking Day · Carpark Intervention',2018]]];
 /* platforms of each selected project, lead platform first (same as the Archive) */
-const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['Independent'],'new-villages':['UCSI','Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['Independent'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['Independent'],'carpark-intervention':['Independent'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
+const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['Independent'],'new-villages':['UCSI','Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['Independent'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['Independent'],'parking-day':['Independent'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
 const PCOL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'},PLAB={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek'};
 window.PLT=PLT;const chipsOf=id=>`<span class="pch" aria-hidden="true">${(PLT[id]||[]).map(x=>`<span style="background:${PCOL[x]}"></span>`).join('')}</span>`;
 /* spread templates: [left, top, width, height] in % of the spread, one per project, varied by focus */
@@ -992,15 +993,15 @@ const SEL=PICK;
 /* projects with a film clip: the clip plays in place of the photograph (add more ids here as clips come in) */
 const GRADED=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands-together','unreel','cosmicomic']);/* videos already graded black and white in the file */
 /* a chosen still for the homepage, when it is not the project's first photo */
-const HIMG={'new-villages':'h00','reimagining-charcoal':'h00','chung-hwa':'q00','paper-reciprocal':'p03'};
+const HIMG={'parking-day':'p01','new-villages':'h00','reimagining-charcoal':'h00','chung-hwa':'q00','paper-reciprocal':'p03'};
 /* projects with no photographs yet: left out of the picture rows until photos come in */
-const NOPIC=new Set(['a-room-to','tracing-calvino','cycu-eco-materiality','origami']);
+const NOPIC=new Set(['cycu-eco-materiality']);
 /* stills kept as uploaded files on Claude (same file sits at media/<id>/<f>.jpg on the public copy) */
-window.IBL={'xiao-en/p00':'19a240774b55ee8542b5c3c843942241','chung-hwa/q00':'3147b677978711522784c4685e002e6b'};
+window.IBL={'xiao-en/p00':'d4ea2cae87a4da0e0658124b46edcbdf','chung-hwa/q00':'fc3b847a8c7c2b0e2731165f752af25d'};
 window.ONCLAUDE=!/github\.io$/.test(location.hostname);
 window.IM=(id,f)=>{const b=window.ONCLAUDE&&window.IBL[id+'/'+f];return b?'/_blob/'+b:`media/${id}/${f}.jpg`};
 /* films kept as uploaded files are served from their own address: id/film -> [film, still] */
-window.VBL={'public-plays/v30':['6e08bdce8ebe97143109d0964883c86f','cee5ee44abef65ed7f6d5ab77b472fc7']};
+window.VBL={'public-plays/v30':['e3ec3e838ae3bc100f89be5277863792','0792f857c157bb58cbaae08f0b0da1c6'],'symphony-pavilion/v13':['aca19abe5b338e6104bf273f3c516ab4','7465713f727b4e34242b946877f3d31b'],'sungai-lembing/v11':['b65cd1a548b5f0f3e6fb8a7c2424c62b','303243c032101abcee22bfdc7a686bbb']};
 window.VS=(id,v,e)=>{const b=window.ONCLAUDE&&window.VBL[id+'/'+v];return b?'/_blob/'+b[e==='mp4'?0:1]:`media/${id}/${v}.${e}`};
 const VID={rezeki:'v00','sungai-lembing':'v11',cosmicomic:'v21','public-plays':'v30','symphony-pavilion':'v13','hands-together':'v00',keramat:'v12',unreel:'v10','unfolding-daylight':'v10'} /* colour originals where the site has them, so hover shows true colour */;
 
@@ -1052,7 +1053,7 @@ once(document.querySelector('.strip'),()=>document.querySelector('.strip').class
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  pk.addEventListener('click',e=>{if(mode==='open')return;e.preventDefault();arc.scrollIntoView({behavior:RM.matches?'auto':'smooth'})})}
 {/* hover a band in the Archive map: its project shows in its platform colour, named under the years */
- const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["CYCU × UCSI Eco-Materiality", "UCSI"], "origami": ["Origami Architecture Workshop", "Grassspace"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "a-room-to": ["A Room to ___", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "Independent"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "Independent"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "carpark-intervention": ["Carpark Intervention", "Independent"], "pj6-micro-park": ["PJ6 Micro Park", "Independent"], "kongsikl": ["Activating KongsiKL", "Independent"], "parking-day": ["Parking Day @ Jalan Sultan", "Independent"], "cosmicomic": ["Cosmicomic Playscape", "Independent"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "Independent"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "Independent"]};window.NM=NM;
+ const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["Eco-Material × Water Workshop", "UCSI"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "UCSI"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "Independent"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "pj6-micro-park": ["PJ6 Micro Park", "Independent"], "kongsikl": ["Activating KongsiKL", "Independent"], "parking-day": ["Parking Day · Carpark Intervention", "Independent"], "cosmicomic": ["Cosmicomic Playscape", "Independent"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "Independent"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "Independent"]};window.NM=NM;
  /* DRAG FOR MORE, endless: each spread and the row of its focus's other projects form one loop that can be dragged
     either way without end (drag, trackpad swipe, or the arrow tab on the right edge); lead projects first, newest first.
     A small nudge the first time a spread comes into view shows that it moves. */
@@ -1153,10 +1154,10 @@ $('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behav
 /* gapless layouts: each spread of three fills its 2:1 frame edge to edge */
 /* per-picture levels, measured from each still: [brightness, contrast, saturation] that bring every picture to the same
    mid-grey and the same spread of tones (and, in colour on hover, the same colour strength) */
-const NORM={"carpark-intervention":[0.8,0.85,1],"cosmicomic":[1.18,0.95,1.4],"hands-together":[0.92,0.92,0.92],"keramat":[0.96,0.97,1.05],"kongsikl":[1.25,1.35,1],"light-up-sinderut":[1.2,1.18,0.82],"new-villages":[1.2,1.15,0.9],"pasal-pasar":[1.25,1,0.88],"public-plays":[0.78,1.45,1.4],"reimagining-charcoal":[1.12,1.1,1.15],"sungai-lembing":[0.85,1.12,1.2],"symphony-pavilion":[1,1,0.86],"unfolding-daylight":[1.22,1.1,0.68],"unreel":[1.02,0.88,0.9]};
+const NORM={"cosmicomic":[1.18,0.95,1.4],"hands-together":[0.92,0.92,0.92],"keramat":[0.96,0.97,1.05],"kongsikl":[1.25,1.35,1],"light-up-sinderut":[1.2,1.18,0.82],"new-villages":[1.2,1.15,0.9],"pasal-pasar":[1.25,1,0.88],"public-plays":[0.78,1.45,1.4],"reimagining-charcoal":[1.12,1.1,1.15],"sungai-lembing":[0.85,1.12,1.2],"symphony-pavilion":[1,1,0.86],"unfolding-daylight":[1.22,1.1,0.68],"unreel":[1.02,0.88,0.9]};
 /* location under each title, after the year (same places as the project pages) */
 const LOC={'sungai-lembing':'Sungai Lembing, Pahang',unreel:'Pangkor Island, Perak','pasal-pasar':'Old Klang Road, Kuala Lumpur','new-villages':'Pandamaran, Klang',rezeki:'Asia MoMA, Taichung',cosmicomic:'George Town, Penang',
- 'symphony-pavilion':'Taiwan','reimagining-charcoal':'Kuala Sepetang, Perak','unfolding-daylight':'',kongsikl:'Taman Goodwood, Kuala Lumpur','carpark-intervention':'','public-plays':'Kampung Belemang, Johor',
+ 'symphony-pavilion':'Taiwan','reimagining-charcoal':'Kuala Sepetang, Perak','unfolding-daylight':'',kongsikl:'Taman Goodwood, Kuala Lumpur','parking-day':'Kuala Lumpur','public-plays':'Kampung Belemang, Johor',
  keramat:'Taman Keramat, Kuala Lumpur','hands-together':'Moung Ruessei, Cambodia','light-up-sinderut':'Kuala Lipis, Pahang'};
 const ZH={'sungai-lembing':'重见林明','new-villages':'映照新村',rezeki:'隨遇而生','reimagining-charcoal':'再造炭想'};
 const INTRO={'sungai-lembing':'Rebuilding a flooded, buried tin mine and its lost library from the memory of the people who worked it.',
@@ -1205,7 +1206,7 @@ const INTRO={'sungai-lembing':'Rebuilding a flooded, buried tin mine and its los
   t.className=t.className.replace(/\b(vd|tint|tx|duo-\w)\b/g,'')+' qt';t.removeAttribute('data-id');t.href=pg?q[0]:'project.html?p='+q[0];t.setAttribute('aria-label',`“${q[1].replace(/<[^>]*>/g,'')}” — ${nm}, ${yr}`);
   t.innerHTML=(q[2]?`<video src="${q[2]}.mp4" poster="${q[2]}.jpg" muted loop playsinline preload="none"></video><span class="qv" aria-hidden="true"></span>`:'')+`<span class="qq">${pg?q[1]:`“${q[1]}”`}</span>${q[3]?`<span class="qs qa">— ${q[3]}</span>`:`<span class="qs">${nm} · ${yr}</span>`}`;if(q[2])t.classList.add('qf')});
  /* hover colour of each picture = its lead platform's colour (as on the Archive) */
- const LP={'sungai-lembing':'#52ff3d',unreel:'#29c5ff','pasal-pasar':'#121212','new-villages':'#ff3426',rezeki:'#29c5ff',cosmicomic:'#121212','reimagining-charcoal':'#29c5ff','symphony-pavilion':'#ff3426','unfolding-daylight':'#ff3426',kongsikl:'#121212','carpark-intervention':'#121212','public-plays':'#29c5ff',keramat:'#29c5ff','hands-together':'#ff3426','light-up-sinderut':'#29c5ff'};
+ const LP={'sungai-lembing':'#52ff3d',unreel:'#29c5ff','pasal-pasar':'#121212','new-villages':'#ff3426',rezeki:'#29c5ff',cosmicomic:'#121212','reimagining-charcoal':'#29c5ff','symphony-pavilion':'#ff3426','unfolding-daylight':'#ff3426',kongsikl:'#121212','parking-day':'#121212','public-plays':'#29c5ff',keramat:'#29c5ff','hands-together':'#ff3426','light-up-sinderut':'#29c5ff'};
  document.querySelectorAll('#stage .tile[data-id]').forEach(t=>{const c=LP[t.dataset.id];if(c){t.style.setProperty('--pc',c);if(c==='#121212')t.classList.add('pk')}});
  const fn=[...document.querySelectorAll('#tabs .fc b')].map(b=>b.textContent);
  document.querySelectorAll('#stage .slide').forEach((sl,k)=>{const h=sl.querySelector('.sh');if(!h)return;
@@ -1215,7 +1216,7 @@ const INTRO={'sungai-lembing':'Rebuilding a flooded, buried tin mine and its los
 </script>
 <script>
 /* REFINEMENTS, 1 Dec 2026: bright pictures get a deeper shade; on phones a picture turns to colour while it is in the middle of the screen */
-(()=>{const LT=['carpark-intervention','hands-together','public-plays','sungai-lembing','symphony-pavilion','unfolding-daylight'],TC=['keramat','pasal-pasar','new-villages','symphony-pavilion'];
+(()=>{const LT=['parking-day','hands-together','public-plays','sungai-lembing','symphony-pavilion','unfolding-daylight'],TC=['keramat','pasal-pasar','new-villages','symphony-pavilion'];
  document.querySelectorAll('#stage .tile[data-id]').forEach(t=>{const id=t.dataset.id;if(LT.includes(id))t.classList.add('lt');if(TC.includes(id))t.classList.add('tc');
   const b=parseFloat(t.style.getPropertyValue('--nb'));if(b>1)t.style.setProperty('--nb',Math.min(b,1.05))});
  const mq=matchMedia('(hover:none),(max-width:1099px)');if(!('IntersectionObserver' in window))return;
@@ -1278,9 +1279,9 @@ else document.body.classList.add('soft');
 /* front page as a still magazine spread: each focus panel takes the place of one small picture in the grid —
    Participatory where Light-Up Sinderut was, Creative Archival for Pasal Pasar, Curatorial for Cosmicomic,
    Material & Tectonic for Activating KongsiKL (in the row below, its triangle pointing up to its own pictures) and
-   Space Activation for Carpark Intervention (its triangle pointing left to Public Plays) */
+   Space Activation for Parking Day · Carpark Intervention (its triangle pointing left to Public Plays) */
 (()=>{const MAP=[['f-part','light-up-sinderut','f-part',''],['f-archive','pasal-pasar','f-archive',''],['f-reimagine','cosmicomic','f-reimagine',''],
-  ['f-make','unfolding-daylight','f-make','half'],['f-place','carpark-intervention','f-place','lf']];
+  ['f-make','unfolding-daylight','f-make','half'],['f-place','parking-day','f-place','lf']];
  const wide=()=>matchMedia('(min-width:1100px)').matches;
  const place=()=>{MAP.forEach(([src,tid,host,dir])=>{const sl=document.getElementById(src),hs=document.getElementById(host);if(!sl||!hs)return;
    const fp=sl.querySelector('.fp')||hs.querySelector(`.fp[data-src="${src}"]`);const t=hs.querySelector(`:scope>.sp .tile.boxcell[data-box="${src}"]`)||hs.querySelector(`:scope>.sp .tile[data-id="${tid}"]`);if(!fp||!t)return;if(dir!=='half'){t.classList.add('boxcell');t.dataset.box=src}else t.dataset.half=src;
