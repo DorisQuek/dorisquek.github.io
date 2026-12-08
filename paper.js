@@ -44,11 +44,11 @@
     });
     /* KongsiKL: pointing at an event type lights up who takes part (the circles fade from one state to the next) and cross-fades to that event */
     [].forEach.call(document.querySelectorAll('#page .prog'),function(sec){
-      var G=p.prog,bs=[].slice.call(sec.querySelectorAll('[data-pi]')),cs=[].slice.call(sec.querySelectorAll('.pgc')),ims=[].slice.call(sec.querySelectorAll('.pgim img')),cps=[].slice.call(sec.querySelectorAll('.pgph figcaption > span')),cur=-1,warm=false;
+      var G=p.prog,bs=[].slice.call(sec.querySelectorAll('[data-pi]')),cs=[].slice.call(sec.querySelectorAll('.pgc')),ims=[].slice.call(sec.querySelectorAll('.pgim img')),cps=[].slice.call(sec.querySelectorAll('.pgcap > span, .pgby > span')),cur=-1,warm=false;
       var set=function(i){if(i===cur)return;cur=i;var it=G.items[i];sec.classList.add('live');
         bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
         cs.forEach(function(c){var k=c.getAttribute('data-k');c.classList.toggle('on',it[5].indexOf(k)>=0);c.classList.toggle('adv',it[6].indexOf(k)>=0)});
-        ims.forEach(function(m,k){m.classList.toggle('on',k===i+1)});cps.forEach(function(c,k){c.classList.toggle('on',k===i+1)})};
+        ims.forEach(function(m,k){m.classList.toggle('on',k===i+1)});cps.forEach(function(c){var k=[].indexOf.call(c.parentNode.children,c);c.classList.toggle('on',k===i+1)})};
       var wake=function(){if(warm)return;warm=true;ims.forEach(function(m){m.loading='eager'})};
       sec.addEventListener('mouseenter',wake);
       bs.forEach(function(b,i){b.addEventListener('mouseenter',function(){set(i)});b.addEventListener('focus',function(){wake();set(i)});b.addEventListener('click',function(){wake();set(i)})});

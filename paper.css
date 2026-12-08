@@ -329,3 +329,35 @@
 .pgc span{font-size:max(9px,2.3cqw)}
 .pgc.i span{font-size:max(8px,1.75cqw)}
 .pgc.m span{font-size:max(11px,2.8cqw)}
+/* pictures set into the text (KongsiKL): a row under the paragraph, click to enlarge */
+.txf{display:grid;gap:10px;margin:22px 0 30px}
+.txf.n2{grid-template-columns:1fr 1fr}.txf.n3{grid-template-columns:repeat(3,1fr)}.txf.n1{grid-template-columns:1fr}
+.txf figure{margin:0}
+.txf button{display:block;width:100%;padding:0;border:0;background:#f4f4f1;cursor:zoom-in}
+.txf img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.txf figcaption{font:11px/1.45 Inter,sans-serif;color:#666;margin-top:6px}
+.txf.n3 img{object-fit:contain;background:#fff}
+@media (max-width:600px){.txf.n3{grid-template-columns:1fr 1fr}.txf.n3 figure:first-child{grid-column:1/-1}}
+/* KongsiKL v2: each event photo full width with its type, date and title on it; the diagram floats over the right of the photo */
+.pgstage{position:relative;background:#1a1a18;overflow:hidden}
+.pgstage .pgim{aspect-ratio:16/9;background:#1a1a18}
+.pgstage .pgim::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%),linear-gradient(to left,rgba(0,0,0,.28),rgba(0,0,0,0) 45%);pointer-events:none}
+.pgcap{position:absolute;left:28px;bottom:24px;right:44%;display:grid;color:#fff;z-index:2}
+.pgcap>span{grid-area:1/1;align-self:end;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.pgcap>span.on{opacity:1;transform:none}
+.pgcap i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.pgcap b{display:block;font:400 clamp(18px,2.1vw,28px)/1.2 'IBM Plex Serif',serif}
+.pgstage .pgdia{position:absolute;right:18px;top:18px;width:min(40%,420px);aspect-ratio:1;background:rgba(255,255,255,.9);border-radius:50%;z-index:2;backdrop-filter:blur(4px)}
+.pgstage .pgdia .pgring{width:58%}
+.pgstage .pgdia .pgc{scale:.94}
+.pgfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:10px}
+.pgby{display:grid;flex:1;min-width:0}
+.pgby>span{grid-area:1/1;font:12px/1.5 Inter,sans-serif;color:#555;opacity:0;transition:opacity .45s}
+.pgby>span.on{opacity:1}
+.pgfoot .pglg{flex:none;grid-row:auto;grid-column:auto}
+@media (max-width:760px){
+ .pgcap{left:14px;bottom:12px;right:14px}
+ .pgstage{overflow:visible;background:none}
+ .pgstage .pgdia{position:relative;right:auto;top:auto;width:100%;margin-top:12px;background:none;backdrop-filter:none}
+ .pgfoot{flex-direction:column;gap:8px}
+}
