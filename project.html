@@ -841,7 +841,7 @@ const MOVED={'a-room-to':'invisible-city','carpark-intervention':'parking-day'};
 const id=(i=>MOVED[i]||i)(new URLSearchParams(location.search).get('p')||location.hash.slice(1));
 const p=BYID[id];
 /* PAGE MODES (trial): some projects are told by what came out of them (outcomes), some by the range of work (gallery) */
-/* every project page now uses the catalogue layout first made for Cosmicomic Playscape */
+/* every project page now uses the catalogue layout first made for Cosmicomic Toyscape */
 if(p)p.mode='outcomes';
 /* AUTO STORY: a project with process stages but no written story is laid out like Reflections of New Villages:
    the text first, then one section per stage (its heading, its photos as one strip, a clip), the timeline on the left */

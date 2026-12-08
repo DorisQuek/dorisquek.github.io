@@ -105,7 +105,7 @@ window.LESS=[
  p3:'The readers’ diaries, booklets and photographs were shown in an exhibition in October 2016, with a postcard poster designed by KJ. '+T('venue and dates'),
  hero:'q00',gal:['q01','q02','q03','q04','q05','q06','q07','q08','q09','q10','q11','q12'],dia:['d00','d01','d02','d03','d04','d05'],
  credits:[['With','Little Planet Project Lab · Booku'],['Photos','Lim Huei Min · Low Pey Sien '+T('confirm')],['Poster','KJ (Ho Kae Jing) '+T('confirm')]],
- thread:[['cosmicomic','Cosmicomic Playscape'],['project-cosimo','Project Cosimo'],['invisible-city','Invisible City · A Room to ___']]},
+ thread:[['cosmicomic','Cosmicomic Toyscape'],['project-cosimo','Project Cosimo'],['invisible-city','Invisible City · A Room to ___']]},
 // ── Selected (full case studies) ──
 {id:'sungai-lembing',sel:1,n:'Revisit Sungai Lembing',zh:'重见林明',y:'2026 – Jun 2027',place:'Sungai Lembing, Pahang',fmt:'Exhibition · Digital',plat:['Grassspace','Colllab'],role:'Curatorial lead and research team',partners:'新新村 (organiser) · Antara Fields · Sungai Lembing Museum',
  quote:'For whom are the archives?',
