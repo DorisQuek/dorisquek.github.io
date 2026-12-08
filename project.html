@@ -937,6 +937,20 @@ else{
   <figure class="pgdia" aria-hidden="true"><span class="pgring"></span>${C.map((c,j)=>`<span class="pgc ${c[4]}" data-k="${c[0]}" style="left:${c[2]}%;top:${c[3]}%;--j:${j}"><span>${esc(c[1])}</span></span>`).join('')}</figure></div>
   <div class="pgfoot"><div class="pgby"><span class="on"></span>${G.items.map(x=>`<span>${x[4]?esc(x[4]):''}</span>`).join('')}</div>
   <ul class="pglg"><li><i class="on"></i>Active participation</li><li><i class="adv"></i>Advisor or sponsor</li><li><i></i>Not involved</li></ul></div></section>`};
+ /* Urban Linear Park: the axonometric through the day (p.ulpT) and the linear path with its seven spatial experiences (p.ulpX); handlers in paper.js */
+ const ULP=()=>{let h='';const T=p.ulpT,X=p.ulpX;
+  if(T){const F=T.groups.flatMap((g,gi)=>g[2].map(f=>[...f,gi])),lab=f=>[f[1],f[2]].filter(Boolean).join(' · ');
+   h+=`<section class="ulpt" aria-label="${esc(T.lab)}"><div class="ulhd"><span class="label">${esc(T.lab)}</span><p>${esc(T.p)}</p></div>
+   <figure class="ulst">${F.map((f,i)=>`<img ${i?'data-src':'src'}="${src(p,f[0])}" alt="${esc(T.groups[f[4]][0]+', '+(f[3]||T.groups[f[4]][1])+', '+lab(f))}"${i?'':' class="on"'} decoding="async">`).join('')}
+   <button type="button" class="ulpp" aria-label="Pause"><span></span></button></figure>
+   <div class="ulbar"><p class="ultm" aria-live="polite"><b>${esc(lab(F[0]))}</b><span>${esc(T.groups[0][0]+' · '+(F[0][3]||T.groups[0][1]))}</span></p>
+   <div class="ulgs">${T.groups.map((g,gi)=>`<div class="ulg" style="flex:${g[2].length}"><span>${esc(g[0])}<i> · ${esc(g[1])}</i></span><div class="ulk">${F.map((f,i)=>f[4]===gi?`<button type="button" data-ti="${i}" aria-label="${esc(g[0]+', '+lab(f))}" aria-pressed="${i?'false':'true'}"${i?'':' class="on"'}><i></i></button>`:'').join('')}</div></div>`).join('')}</div></div></section>`}
+  if(X){const L=(i)=>((35+200*(6-i))/1444*100).toFixed(2);
+   h+=`<section class="ulpx" aria-label="${esc(X.lab)}"><div class="ulhd"><span class="label">${esc(X.lab)}</span><p>${esc(X.p)}</p></div>
+   <div class="ulmap"><img src="${src(p,X.map)}" alt="${esc(p.n+': the seven modules along the linear path, 07 to 01')}" loading="lazy">${X.items.map((x,i)=>`<button type="button" data-xi="${i}" style="left:${L(i)}%" aria-label="${esc(x[0]+' '+x[1]+': '+x[2])}" aria-pressed="${i?'false':'true'}"${i?'':' class="on"'}></button>`).join('')}</div>
+   <div class="ulsx"><div class="ulsxi">${X.items.map((x,i)=>`<img src="${src(p,x[3])}" alt="${esc(x[0]+' '+x[1]+', plan: '+x[2])}" loading="lazy"${i?'':' class="on"'}>`).join('')}</div>
+   <div class="ulsxt">${X.items.map((x,i)=>`<p${i?'':' class="on"'}><i>${esc(x[0]+' · '+x[1])}</i><b>${esc(x[2])}</b><span>${x[4]}</span></p>`).join('')}</div></div></section>`}
+  return h};
  /* p.diaIn: drawings and photos set into the text, after the opening paragraph (p1) or the rest (p2); they enlarge like the drawings */
  const TXF=w=>{const I=p.diaIn&&p.diaIn[w];if(!I||!I.length)return '';return `<div class="txf n${I.length}">${I.map(k=>`<figure><button type="button" data-d="${k}" aria-label="Enlarge: ${esc((p.diaCaps||[])[k]||'picture')}"><img src="${src(p,p.dia[k])}" alt="" loading="lazy"></button>${(p.diaCaps||[])[k]?`<figcaption>${esc(p.diaCaps[k])}</figcaption>`:''}</figure>`).join('')}</div>`};
  const CAP=x=>{const c=(p.clips||[]).map(y=>Array.isArray(y)?y:[y,'']).find(y=>y[0]===x);return c?c[1]:''};
@@ -976,7 +990,7 @@ else{
  if(p.mode==='outcomes'){const L=(p.list&&p.list.items)||[],made=p._synth==='steps'||p._synth==='story'?[]:(p.steps||[]).flatMap(s=>(Array.isArray(s[3])?s[3]:[]).map(x=>[x,s[1]+' · '+s[0]]));
   h+=S('The project','',`<div class="om"><nav class="omi" aria-label="${esc(p.list?p.list.lab:'Works')}"><span class="label">${esc(p.list?p.list.lab:'Works')}</span><ol>${L.map((s,k)=>`<li><a href="#w${k}" data-wk="${k}"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b></a></li>`).join('')}</ol></nav>
    <div class="omb">${p.lede?`<figure class="ofl"><video data-auto muted loop playsinline preload="none"${PO(p.id,p.lede)} data-src="${U(p.id,p.lede,'mp4')}"></video><figcaption>A group of readers</figcaption></figure>`:''}<p class="lede">${p.p1}</p>${TXF('p1')}${p.introVid?`<figure class="tfilm oiv"><video data-auto muted loop playsinline preload="none"${PO(p.id,p.introVid)} data-src="${U(p.id,p.introVid,'mp4')}"></video></figure>`:''}${p.id==='cosmicomic'?BOOK():''}${(()=>{/* the text after the lede: one column at reading width; when it runs long it splits into two columns side by side */const ps=[p.p2,p.p3,...(p._synth==='story'?[]:(p.more||[]))].filter(Boolean),n=ps.join(' ').replace(/<[^>]+>/g,'').length;return ps.length?`<div class="otx${n>1400&&ps.length>1?' two':''}">${ps.map(x=>`<p>${x}</p>`).join('')}</div>`:''})()}${TXF('p2')}
-   ${ZPLAN()}${NARR()}${CARTS()}${PROG()}${JOINTS2()}${L.map((s,k)=>{const m=s[2]||{},cl=[].concat(m.clip||[]),ys=[].concat(m.yt||[]),yl=[].concat(m.ytl||[]),ims=[].concat(m.img||[]),D=(m.html?m.html:m.pp?`<p>${m.pp}</p>`:s[1]?`<p>${s[1]}</p>`:'')+(m.by?`<p class="owby"><span>Made by</span> ${m.by}</p>`:'');
+   ${ULP()}${ZPLAN()}${NARR()}${CARTS()}${PROG()}${JOINTS2()}${L.map((s,k)=>{const m=s[2]||{},cl=[].concat(m.clip||[]),ys=[].concat(m.yt||[]),yl=[].concat(m.ytl||[]),ims=[].concat(m.img||[]),D=(m.html?m.html:m.pp?`<p>${m.pp}</p>`:s[1]?`<p>${s[1]}</p>`:'')+(m.by?`<p class="owby"><span>Made by</span> ${m.by}</p>`:'');
     /* a work with no clip of its own takes the project's clips whose caption names it ("Body Memory · …") */
     if(!cl.length)(p.clips||[]).forEach(c=>{const a=Array.isArray(c)?c:[c,''];if(String(a[1]||'').startsWith(s[0]+' ·'))cl.push(a[0])});
     const film=(i,solo)=>`<figure class="owf${solo?' solo':''}">${yt(ys[i],yl[i]||'')}<figcaption>${esc(yl[i]||'Film')}</figcaption></figure>`;
