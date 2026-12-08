@@ -124,3 +124,13 @@
   #page article.ow:has(> .mclip.oim) .pp-nav{position:absolute;right:8px;bottom:8px;margin:0;height:auto;
     background:rgba(255,255,255,.92);padding:4px 6px;border-radius:16px}
 }
+
+/* ---------- gallery works: all pictures at once, at their own shape, captioned ---------- */
+#page article.ow.grid:has(> .oths){display:block!important;margin-right:0!important;background:none!important;padding-bottom:24px}
+#page article.ow.grid > .oths{display:block!important;columns:4 200px;column-gap:14px;contain:none!important;margin:18px 0 0!important}
+#page article.ow.grid > .oths > *{break-inside:avoid;margin:0 0 16px!important;display:block!important}
+#page article.ow.grid .pp-gi{margin:0 0 16px}
+#page article.ow.grid .oth{width:100%!important;padding:0;border:0;background:none;cursor:zoom-in}
+#page article.ow.grid .oth img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain}
+#page article.ow.grid .pp-gi figcaption{font:400 10.5px/1.4 Inter,sans-serif;color:#777;margin-top:6px}
+@media (max-width:760px){#page article.ow.grid > .oths{columns:2;column-gap:10px}}
