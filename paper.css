@@ -1,0 +1,173 @@
+/* Paper layer (design/paper-feel, 8 Dec 2026): a printed-portfolio feel without paper textures.
+   A · mounted plates: photos sit inside a white margin with a hairline edge, numbered like catalogue plates.
+   C · print grid: running heads, folios and hairline rules (crop marks removed 8 Dec).
+   Plus paper-like motion: a plate lifts a little under the pointer; sections settle in as you arrive.
+   Loaded last on index.html and project.html; remove the <link> to switch it off. */
+
+:root{--pm:7px;--hair:.5px solid #cfcfca;--crop:#8d8d88;--lift:0 14px 26px -16px rgba(0,0,0,.32)}
+@media (max-width:760px){:root{--pm:5px}}
+
+/* ---------- project pages ---------- */
+
+/* running head: the breadcrumb set like the top line of a printed page */
+#page .crumb{font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;font-size:9.5px;
+  padding-bottom:8px;border-bottom:var(--hair)}
+
+
+/* photo strip: each photo is a mounted plate with its number underneath */
+.gstrip{padding:6px 0 4px}
+.gstrip .gtrack button{position:relative;background:#fff!important;padding:var(--pm) var(--pm) calc(var(--pm) + 18px)!important;
+  box-shadow:0 0 0 .5px #cfcfca;transition:transform .35s cubic-bezier(.3,.7,.3,1),box-shadow .35s}
+.gstrip .gtrack button::after{content:attr(aria-label);position:absolute;left:var(--pm);bottom:calc(var(--pm) - 1px);
+  font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--crop)}
+@media (hover:hover){
+  .gstrip:not(.drag) .gtrack button:hover{transform:translateY(-3px);box-shadow:0 0 0 .5px #bdbdb7,var(--lift)}
+}
+
+/* sections are spreads: a hairline instead of the heavy rule (page numbers removed 8 Dec) */
+#page section.s{position:relative;border-top:var(--hair)!important}
+
+/* the closing line reads like the last page */
+#page .pn{border-top:var(--hair)!important;position:relative}
+#page .pn::before{content:"— end —";position:absolute;left:50%;top:-6px;transform:translateX(-50%);padding:0 10px;background:#fff;
+  font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--crop)}
+
+/* sections settle into place as the page opens, like turning to it */
+@media (prefers-reduced-motion:no-preference){
+  #page > *{animation:pp-in .7s cubic-bezier(.3,.7,.3,1) both}
+  #page > :nth-child(2){animation-delay:.06s}#page > :nth-child(3){animation-delay:.12s}
+  #page > :nth-child(4){animation-delay:.18s}#page > :nth-child(n+5){animation-delay:.24s}
+  @keyframes pp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- margin notes (idea 2) ---------- */
+/* small notes in the outer margin beside the opening text, like a monograph's side notes */
+.pp-note{font:400 11px/1.5 Inter,sans-serif;color:var(--mute);border-top:var(--hair);padding-top:8px;margin:0 0 18px}
+.pp-note p{margin:0 0 8px}
+.pp-note span{display:block;font:400 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--crop)}
+.pp-q p{font:italic 400 15px/1.4 "IBM Plex Serif",Georgia,serif;color:var(--ink)}
+@media (min-width:1100px){
+  #page .omb{position:relative}
+  .pp-note{float:right;clear:right;width:132px;margin:4px -152px 24px 0}
+}
+
+/* ---------- spreads (idea 4) ---------- */
+/* each step of the process is laid out as an open spread: words and film on the left page,
+   photographs on the right, a fold line between them and the spread's number at its foot */
+@media (min-width:1100px){
+  #page article.ow:has(> .oths){position:relative;display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;
+    margin-right:-152px;padding-bottom:34px;border-top:var(--hair)!important;
+    background:linear-gradient(#e2e2dd,#e2e2dd) center top/.5px 100% no-repeat}
+  #page article.ow:has(> .oths) > *{grid-column:1}
+  #page article.ow:has(> .oths) > .owh{grid-row:1;order:0}
+  #page article.ow:has(> .oths) > p{order:1}   /* one row per paragraph, in reading order */
+  #page article.ow:has(> .oths) > .mclip{order:2;float:none;width:100%;margin:10px 0 0}
+  #page article.ow:has(> .oths) > .oths{grid-column:2;grid-row:1 / span 8;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  /* a second clip leads the right page at full width, so it reads as film rather than a thumbnail */
+  #page article.ow:has(> .oths) > .oths > .othv{grid-column:1 / -1}
+  #page article.ow:has(> .oths) > .oths > .othv video{width:100%;height:auto;display:block}
+  #page article.ow > .oths > .othv figcaption{font-size:10.5px;color:#777;margin-top:5px}
+}
+@media (min-width:1100px){
+  /* a right page with few photographs lets them grow to fill it */
+  #page article.ow > .oths:not(:has(> :nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page article.ow > .oths:not(:has(> :nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+  #page article.ow > .oths:not(:has(> :nth-child(5))) img{aspect-ratio:4/3;height:auto;object-fit:cover;width:100%}
+}
+
+/* ---------- homepage: colophon, the last page of the book ---------- */
+.pp-lbl{font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--crop);margin:0 0 14px}
+.pp-colo{max-width:520px;margin:64px auto 40px;padding:18px 16px 0;border-top:var(--hair);text-align:center}
+.pp-colo p:not(.pp-lbl){font:400 12px/1.6 Inter,sans-serif;color:#666;margin:0}
+.pp-colo em{font-style:italic}
+
+/* ---------- photo sliders: one photo at a time, ‹ › to move, swipe on phones ---------- */
+#page article.ow > .oths:has(> .pp-car){display:block!important}
+#page article.ow > .oths > .othv{margin-bottom:12px}
+.pp-car{position:relative}
+.pp-trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:3px}
+.pp-trk::-webkit-scrollbar{display:none}
+.pp-trk > .oth{flex:0 0 100%;width:100%!important;padding:0;border:0;background:none;scroll-snap-align:start;cursor:zoom-in}
+.pp-trk > .oth img{width:100%;height:auto;aspect-ratio:4/3!important;object-fit:cover}
+.pp-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px;
+  font:400 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--crop)}
+.pp-nav button{width:30px;height:30px;border:.5px solid #cfcfca;border-radius:50%;background:#fff;color:#121212;
+  font:400 16px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.pp-nav button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.pp-nav button:not(:disabled):hover{border-color:#121212}}
+@media (prefers-reduced-motion:reduce){.pp-trk{scroll-behavior:auto}}
+
+/* ---------- spreads end level: the right page is as tall as the left, never taller ----------
+   The right page takes its height from the left (size containment), and its clips and photo slider share that
+   height, cropped to fit. So the last picture on each side, and the caption line under it, end on the same line. */
+@media (min-width:1100px){
+  #page article.ow:has(> .oths) > .oths{contain:size;align-self:stretch;display:flex!important;flex-direction:column;gap:14px;min-height:0}
+  #page article.ow:has(> .oths) > .oths > *{flex:1 1 0;min-height:0;margin:0!important;display:flex;flex-direction:column}
+  #page article.ow:has(> .oths) > .oths > .othv video{flex:1 1 0;min-height:0;height:100%!important;width:100%;object-fit:cover}
+  #page article.ow:has(> .oths) > .oths > .othv figcaption{flex:none}
+  #page article.ow:has(> .oths) > .oths > button.oth{width:100%;padding:0;border:0;background:none}
+  #page article.ow:has(> .oths) > .oths > button.oth img{height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+  #page article.ow:has(> .oths) .pp-trk{flex:1 1 0;min-height:0}
+  #page article.ow:has(> .oths) .pp-trk > .oth img{height:100%!important;aspect-ratio:auto!important}
+  /* the slider's arrows sit on a line the height of a caption, so it ends level with a captioned clip opposite */
+  #page article.ow:has(> .oths) .pp-nav{flex:none;margin-top:6px;height:16px}
+  #page article.ow:has(> .oths) .pp-nav button{width:22px;height:22px;font-size:14px}
+  /* a page with only one photo opposite gets a single picture filling it */
+  #page article.ow:has(> .oths) > .oths > .oth:only-child{flex:1 1 0}
+}
+@media (min-width:1100px){
+  /* when the left picture has no caption, the arrows sit on the photo so both pictures still end level */
+  #page article.ow:has(> .mclip.oim) .pp-car{position:relative}
+  #page article.ow:has(> .mclip.oim) .pp-nav{position:absolute;right:8px;bottom:8px;margin:0;height:auto;
+    background:rgba(255,255,255,.92);padding:4px 6px;border-radius:16px}
+}
+
+/* ---------- gallery works: all pictures at once, at their own shape, captioned ---------- */
+/* gallery works (grid:n): the words and poster side by side, then n lead photos in one row and the drawings in an even grid;
+   no captions on the page, the caption shows when a picture is enlarged */
+#page article.ow.grid{padding-bottom:24px}
+#page article.ow.grid:has(> .oths){display:block!important;background:none!important}
+#page article.ow.grid > *{grid-column:auto!important;grid-row:auto!important}
+#page article.ow.grid > .gtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+#page article.ow.grid > .gtop > .mclip{order:2;float:none;width:100%;margin:0}
+#page article.ow.grid > .oths{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin:22px 0 0!important;contain:none!important}
+#page article.ow.grid > .oths > .oth{grid-column:span 3;width:100%!important;padding:0;border:0;background:#f4f4f1;cursor:zoom-in;margin:0!important}
+#page article.ow.grid > .oths > .oth.lead{grid-column:span 4}
+#page article.ow.grid > .oths > .oth img{width:100%;height:auto!important;aspect-ratio:1;object-fit:contain;display:block}
+#page article.ow.grid > .oths > .oth.lead img{aspect-ratio:3/2;object-fit:cover}
+@media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr;row-gap:12px}
+  #page article.ow.grid > .oths{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #page article.ow.grid > .oths > .oth.lead{grid-column:span 6}}
+/* fit: pages of writing shown whole in the slider, never cropped */
+#page article.ow.fit .pp-trk > .oth img{object-fit:contain!important;background:#f4f4f1}
+/* col: the films run down the right page in a column that scrolls */
+#page article.ow.col > .oths{display:flex!important;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:thin}
+#page article.ow.col > .oths > *{flex:none!important;display:block!important;margin:0!important}
+#page article.ow.col > .oths .yta,#page article.ow.col > .oths .ytc{width:100%}
+#page article.ow.col > .oths > .othv video{height:auto!important;aspect-ratio:16/9;object-fit:cover;background:#121212}
+#page article.ow.col > .oths figcaption{font:400 10.5px/1.4 Inter,sans-serif;color:#777;margin-top:5px}
+@media (max-width:1099px){#page article.ow.col > .oths{max-height:none;overflow:visible;margin-top:14px}}
+/* big: the work's film shown across both pages, under the spread */
+#page article.ow.big > .owbig{margin:28px 0 0}
+#page article.ow.big > .owbig .yta,#page article.ow.big > .owbig .ytc{width:100%;aspect-ratio:16/9}
+@media (min-width:1100px){#page article.ow.big:has(> .oths) > .owbig{grid-column:1 / -1;grid-row:20;order:9}}
+/* the lightbox caption: what the picture is, then the count */
+.lbx .ct{font:400 12px/1.4 Inter,sans-serif!important;color:#444!important;max-width:80vw;text-align:center}
+/* posters (col, big, fit works) shown whole, never cropped */
+#page article.ow:is(.col,.big,.fit) > .mclip.oim img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+/* a film set into the opening text, between the first paragraph and the rest */
+#page .omb > .tfilm.oiv{margin:6px 0 26px;max-width:none}
+#page .omb > .tfilm.oiv video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#121212}
+/* poster-led works: the poster carries the name, so the heading and number are kept for screen readers only */
+#page article.ow:is(.col,.big,.fit,.grid) > .owh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+#page article.ow:is(.col,.big,.fit,.grid){padding-top:22px}
+/* gallery top: the line of words across, then the poster and the stall map side by side */
+#page article.ow.grid > .gtop{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important;align-items:center}
+#page article.ow.grid > .gtop > p{grid-column:1 / -1;margin:0 0 14px}
+#page article.ow.grid > .gtop > .mclip{order:0!important}
+#page article.ow.grid > .gtop > .gside{padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+#page article.ow.grid > .gtop > .gside img{width:100%;height:auto;display:block}
+@media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr!important}}
