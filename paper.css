@@ -68,3 +68,38 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
   #page > :nth-child(4){animation-delay:.18s}#page > :nth-child(n+5){animation-delay:.24s}
   @keyframes pp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
+
+/* ---------- margin notes (idea 2) ---------- */
+/* small notes in the outer margin beside the opening text, like a monograph's side notes */
+.pp-note{font:400 11px/1.5 Inter,sans-serif;color:var(--mute);border-top:var(--hair);padding-top:8px;margin:0 0 18px}
+.pp-note p{margin:0 0 8px}
+.pp-note span{display:block;font:400 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--crop)}
+.pp-q p{font:italic 400 15px/1.4 "IBM Plex Serif",Georgia,serif;color:var(--ink)}
+@media (min-width:1100px){
+  #page .omb{position:relative}
+  .pp-note{float:right;clear:right;width:132px;margin:4px -152px 24px 0}
+}
+
+/* ---------- spreads (idea 4) ---------- */
+/* each step of the process is laid out as an open spread: words and film on the left page,
+   photographs on the right, a fold line between them and the spread's number at its foot */
+@media (min-width:1100px){
+  #page .omb{counter-reset:spread}
+  #page article.ow:has(> .oths){counter-increment:spread;position:relative;display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;
+    margin-right:-152px;padding-bottom:34px;border-top:var(--hair)!important;
+    background:linear-gradient(#e2e2dd,#e2e2dd) center top/.5px 100% no-repeat}
+  #page article.ow:has(> .oths) > *{grid-column:1}
+  #page article.ow:has(> .oths) > .owh{grid-row:1}
+  #page article.ow:has(> .oths) > p{grid-row:2}
+  #page article.ow:has(> .oths) > .mclip{grid-row:3;float:none;width:100%;margin:10px 0 0}
+  #page article.ow:has(> .oths) > .oths{grid-column:2;grid-row:1 / span 4;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #page article.ow:has(> .oths)::after{content:"spread " counter(spread) " / " attr(data-of);position:absolute;right:0;bottom:8px;
+    font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--crop)}
+}
+@media (min-width:1100px){
+  /* a right page with few photographs lets them grow to fill it */
+  #page article.ow > .oths:not(:has(> :nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page article.ow > .oths:not(:has(> :nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+  #page article.ow > .oths:not(:has(> :nth-child(5))) img{aspect-ratio:4/3;height:auto;object-fit:cover;width:100%}
+}
