@@ -273,3 +273,30 @@
   if(!document.getElementById('page'))return;
   if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
 })();
+/* === wix-d === drawing sets (p.wxd): two frames open on hover, focus or tap; more frames step on by themselves while in view, like the old GIFs (with reduced motion they wait for a tap) */
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var init=function(f){
+    if(f._wx)return;f._wx=1;
+    var ims=[].slice.call(f.querySelectorAll('.wxd-st img')),cur=0,m=f.getAttribute('data-m'),seen=false;
+    var set=function(i){cur=i;ims.forEach(function(x,k){x.classList.toggle('on',k===i)})};
+    var warm=function(){ims.forEach(function(x){x.loading='eager'})};
+    if(m==='tap'){
+      if(matchMedia('(hover:hover)').matches){f.addEventListener('mouseenter',function(){warm();set(1)});f.addEventListener('mouseleave',function(){set(0)})}
+      f.addEventListener('focus',warm);
+      f.addEventListener('click',function(){warm();set(cur?0:1)});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(cur?0:1)}});
+    }else{
+      var step=function(){set((cur+1)%ims.length)};
+      f.addEventListener('click',function(){warm();step()});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();step()}});
+      if(!calm&&'IntersectionObserver' in window){
+        new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)warm()})},{rootMargin:'200px 0px'}).observe(f);
+        setInterval(function(){if(seen&&!document.hidden)step()},1100);
+      }
+    }
+  };
+  var run=function(){var fs=document.querySelectorAll('#page .wxd .wxd-f[data-m]');[].forEach.call(fs,init);return fs.length};
+  if(!document.getElementById('page'))return;
+  if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
+})();

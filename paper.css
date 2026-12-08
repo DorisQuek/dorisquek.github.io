@@ -462,3 +462,21 @@
  #page .ulst img,#page .ulsxi img,#page .ulsxt p,#page .ulmap button{transition:none}
  #page .ulpt.run .ulk button.on i::after{animation:none}
 }
+/* === wix-d === drawing sets from the old pages (p.wxd): Hainan exploded house, Tan Kah Kee cabinets, New Vernacular Ground bench and cabinet */
+#page .wxd{margin:56px 0 0;padding-top:20px;border-top:var(--hair)}
+#page .wxd .wxd-hd{max-width:560px;margin:0 0 24px}
+#page .wxd .wxd-hd p{font:400 13px/1.6 Inter,sans-serif;color:#555;margin:8px 0 0}
+#page .wxd .wxd-g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:28px 24px;align-items:end}
+#page .wxd .wxd-f{margin:0;outline-offset:4px}
+#page .wxd .wxd-f[data-m]{cursor:pointer}
+#page .wxd .wxd-st{position:relative}
+#page .wxd .wxd-st img{display:block;width:100%;height:auto;opacity:0;transition:opacity .45s ease}
+#page .wxd .wxd-st img:not(:first-child){position:absolute;inset:0}
+#page .wxd .wxd-st img.on{opacity:1}
+#page .wxd figcaption{font:400 12px/1.5 Inter,sans-serif;color:#555;margin-top:8px}
+#page .wxd .wxd-hint{display:block;font:400 10.5px/1.5 "IBM Plex Mono",monospace;color:#999;text-transform:uppercase;letter-spacing:.04em}
+#page .wxd .wxd-hint::before{content:"Point to open"}
+@media (hover:none){#page .wxd .wxd-hint::before{content:"Tap to open"}}
+@media (max-width:900px){#page .wxd .wxd-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#page .wxd .wxd-g{gap:22px 14px}#page .wxd .wxd-g[style*="--c:2"]{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#page .wxd .wxd-st img{transition:none}}
