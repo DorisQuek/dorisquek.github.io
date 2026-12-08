@@ -514,3 +514,8 @@
  #page .dws img{animation:none}
  #page .dwf .dws img{transform:translateX(calc(-100% * var(--s) / var(--n)))}
 }
+
+/* === wix-c === */
+/* four drawings set into the text (Body Architecture, Project Cosimo) */
+.txf.n4{grid-template-columns:repeat(4,1fr)}.txf.n4 img{object-fit:contain;background:#fff}
+@media (max-width:600px){.txf.n4{grid-template-columns:1fr 1fr}}
