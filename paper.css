@@ -282,3 +282,50 @@
 .jrow .jv:hover figcaption,.jrow .jv:focus figcaption{opacity:1}
 @media (max-width:900px){.jrow{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:500px){.jrow .jv figcaption{padding:5px;gap:1px}.jrow .jv figcaption b{font-size:8px;margin-bottom:2px}.jrow .jv figcaption span{font-size:9px;line-height:1.2}}
+
+/* KongsiKL: event types along the top, the partnership diagram and the event photo below; everything fades from one state to the next */
+.prog{margin:64px 0 72px}
+.prog .pghd p{font:15px/1.6 'IBM Plex Serif',serif;margin:10px 0 0;max-width:560px}
+.pgtabs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 22px;border-bottom:1px solid #e4e4e0;padding-bottom:12px}
+.pgtabs button{font:500 12px/1 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;background:none;border:0;padding:6px 2px;color:#8a8a86;cursor:pointer;position:relative;transition:color .3s}
+.pgtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;background:#121212;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.pgtabs button:hover,.pgtabs button.on{color:#121212}
+.pgtabs button.on::after{transform:scaleX(1)}
+.pgbody{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;gap:10px 36px;align-items:start}
+.pgdia{position:relative;margin:0;aspect-ratio:1;container-type:inline-size;grid-row:1}
+.pgring{position:absolute;left:50%;top:50%;width:61%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#ececea}
+.pgc{position:absolute;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;background:#b9b9b6;color:#fff;border:1px solid transparent;
+ transition:background-color .55s ease,color .55s ease,border-color .55s ease,transform .55s ease;transition-delay:calc(var(--j)*12ms)}
+.pgc span{font:500 2.1cqw/1.1 Inter,sans-serif;padding:0 6%}
+.pgc.o{width:14.5%}.pgc.i{width:10.5%}.pgc.i span{font-size:1.65cqw}
+.pgc.m{width:19%;background:#6d6d6a}.pgc.m span{font-size:2.6cqw}
+.pgc.on{background:#5cb4f0;transform:translate(-50%,-50%) scale(1.06)}
+.pgc.adv{background:#fff;border-color:#5cb4f0;color:#3d9ee0}
+.pglg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:11px/1.4 Inter,sans-serif;color:#666;grid-row:2;grid-column:1}
+.pglg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b9b9b6;margin-right:6px;vertical-align:-1px}
+.pglg i.on{background:#5cb4f0}.pglg i.adv{background:#fff;border:1px solid #5cb4f0;box-sizing:border-box}
+.pgph{margin:0;grid-row:1/3;grid-column:2}
+.pgim{position:relative;aspect-ratio:16/10;background:#f1f1ee;overflow:hidden}
+.pgim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .7s ease,transform 1.2s ease}
+.pgim img.on{opacity:1;transform:none}
+.pgph figcaption{position:relative;min-height:5.5em;margin-top:10px}
+.pgph figcaption>span{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease;font:12px/1.5 Inter,sans-serif;color:#555}
+.pgph figcaption>span.on{opacity:1;transform:none}
+.pgph figcaption b{display:block;font:15px/1.4 'IBM Plex Serif',serif;color:#121212;font-weight:400}
+.pgph figcaption i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#888}
+.pgph figcaption em{display:block;font-style:normal}
+@media (max-width:760px){
+ .pgbody{grid-template-columns:1fr;gap:14px}
+ .pgdia,.pglg,.pgph{grid-column:1;grid-row:auto}
+ .pgtabs{gap:4px 14px}
+}
+@media (prefers-reduced-motion:reduce){.pgc,.pgim img,.pgph figcaption>span{transition:none}}
+/* KongsiKL diagram: wider, labels never below a readable size */
+@media (min-width:1100px){#page .prog{margin-right:-152px}}
+@media (min-width:761px){.pgbody{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+/* captions stack in one grid cell, so the box is as tall as the longest */
+.pgph figcaption{display:grid;min-height:0}
+.pgph figcaption>span{position:static;grid-area:1/1}
+.pgc span{font-size:max(9px,2.3cqw)}
+.pgc.i span{font-size:max(8px,1.75cqw)}
+.pgc.m span{font-size:max(11px,2.8cqw)}
