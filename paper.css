@@ -361,3 +361,8 @@
  .pgstage .pgdia{position:relative;right:auto;top:auto;width:100%;margin-top:12px;background:none;backdrop-filter:none}
  .pgfoot{flex-direction:column;gap:8px}
 }
+
+/* === lukis-siang-malam === */
+/* the drawings in three columns, read down each column as on the Wix page; the films' captions are their headings */
+.pp-lsm #page .wall{columns:3 220px}
+.pp-lsm #page article.ow .owf figcaption{display:none}
