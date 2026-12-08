@@ -174,3 +174,47 @@
     mo.observe(document.getElementById('page')||document.body,{childList:true,subtree:true});
   }
 })();
+
+/* === forest-school === */
+/* Walking in (Forest School): the drawing's layers move at different rates as the page scrolls past a pinned stage,
+   so the reader walks from the whole site into the building, then through the eye-level views, one short passage at each step.
+   Reduced motion or no script: nothing here runs and the layers stay stacked as one drawing. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cl=function(x){return x<0?0:x>1?1:x};
+  var ez=function(x){x=cl(x);return x*x*(3-2*x)};
+  var init=function(sec){
+    if(sec.classList.contains('go'))return;
+    var L=[].slice.call(sec.querySelectorAll('.fsw-l')),T=[].slice.call(sec.querySelectorAll('.fsw-t')),
+        V=[].slice.call(sec.querySelectorAll('.fsw-v')),bar=sec.querySelector('.fsw-bar'),n=T.length,
+        first=V.length?+V[0].dataset.v:n,ticking=false,live=false,cur=-1;
+    sec.classList.add('go');
+    var bleed=function(){var r=sec.parentElement.getBoundingClientRect(),cw=document.documentElement.clientWidth;
+      sec.style.setProperty('--fsx',(-r.left)+'px');sec.style.setProperty('--fsw',cw+'px')};
+    var tf=function(el,s,y,o){el.style.transform='translate3d(0,'+y.toFixed(2)+'%,0) scale('+s.toFixed(4)+')';el.style.opacity=o.toFixed(3)};
+    var draw=function(){ticking=false;
+      var r=sec.getBoundingClientRect(),vh=innerHeight,P=cl(-r.top/Math.max(1,r.height-vh)),s=P*n,
+          k=innerWidth<761?.75:1;
+      /* 0–1 the building alone; 1–2 the forest grows in; 2–3 the people; 3–first the camera moves in */
+      var a0=ez((s-.8)/.7),a1=ez((s-1)/.7),a2=ez((s-1.2)/.7),ap=ez((s-1.95)/.7),z=ez((s-2.75)/(first-2.75-.35))*k,g=.93+.07*ez(s/1.2);
+      if(L[0])tf(L[0],g*(1+.22*z),(1-a0)*5,a0);
+      if(L[1])tf(L[1],g*(1+.5*z),(1-a1)*7,a1);
+      if(L[2])tf(L[2],g*(1+1.15*z),0,1);
+      if(L[3])tf(L[3],g*(1+1.15*z),(1-ap)*1.5,ap);
+      if(L[4])tf(L[4],g*(1+2.6*z),(1-a2)*16,a2*(1-cl(z*1.4)));
+      V.forEach(function(f){var i=+f.dataset.v,v=ez((s-(i-.4))/.5);f.style.opacity=v.toFixed(3);
+        f.style.transform='scale('+(1.06-.06*ez((s-(i-.4))/1.2)).toFixed(4)+')'});
+      var on=Math.min(n-1,Math.floor(s+.15));
+      if(on!==cur){T.forEach(function(t,i){t.classList.toggle('on',i===on)});cur=on}
+      if(bar)bar.style.setProperty('--p',P.toFixed(4));
+    };
+    var ask=function(){if(live&&!ticking){ticking=true;requestAnimationFrame(draw)}};
+    new IntersectionObserver(function(es){live=es[0].isIntersecting;if(live){bleed();ask()}},{rootMargin:'50% 0px'}).observe(sec);
+    addEventListener('scroll',ask,{passive:true});
+    addEventListener('resize',function(){bleed();ask()},{passive:true});
+    bleed();live=true;draw();
+  };
+  var find=function(){var s=document.querySelector('#page .fsw');if(s){init(s);return true}return false};
+  if(!find()){var pg=document.getElementById('page');if(!pg)return;
+    var mo=new MutationObserver(function(){if(find())mo.disconnect()});mo.observe(pg,{childList:true,subtree:true})}
+})();
