@@ -519,3 +519,7 @@
 /* four drawings set into the text (Body Architecture, Project Cosimo) */
 .txf.n4{grid-template-columns:repeat(4,1fr)}.txf.n4 img{object-fit:contain;background:#fff}
 @media (max-width:600px){.txf.n4{grid-template-columns:1fr 1fr}}
+
+/* each work keeps its own floats without clearing the margin note beside the text (long credit lists left gaps) */
+#page .ow{display:flow-root}
+#page .ow::after{display:none}
