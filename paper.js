@@ -53,6 +53,25 @@
       t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(function(){cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));upd()},120)},{passive:true});
       upd();
     });
+    /* level the two pages: when only one side has a caption line under its last picture, even it out
+       so the pictures themselves end on the same line */
+    var level=function(){
+      var wide=matchMedia('(min-width:1100px)').matches;
+      [].forEach.call(document.querySelectorAll('#page article.ow'),function(a){
+        var o=a.querySelector(':scope > .oths'),m=a.querySelector(':scope > .mclip');if(!o||!m)return;
+        var last=o.lastElementChild;if(!last)return;
+        var cap=last.querySelector(':scope > figcaption, :scope > .pp-nav');
+        last.style.paddingBottom='';if(cap){cap.style.position='';cap.style.top='';cap.style.left='';cap.style.right=''}
+        if(!wide)return;
+        var lm=m.querySelector('video,img'),rm=last.querySelector('.pp-trk')||last.querySelector('video,img');if(!lm||!rm)return;
+        var d=Math.round(rm.getBoundingClientRect().bottom-lm.getBoundingClientRect().bottom);
+        if(d>1)last.style.paddingBottom=d+'px';
+        else if(d<-1&&cap){last.style.position='relative';cap.style.position='absolute';cap.style.top='100%';cap.style.left='0';cap.style.right='0'}
+      });
+    };
+    level();
+    if(window.ResizeObserver){var lt;new ResizeObserver(function(){clearTimeout(lt);lt=setTimeout(level,80)}).observe(document.querySelector('#page .omb')||document.body)}
+    addEventListener('resize',function(){clearTimeout(lt);lt=setTimeout(level,80)});
     return true;
   };
   if(!place()){
