@@ -20,14 +20,15 @@
   var cr=[].concat(p.credits||[]).map(function(c){return [c[0],c[1],1]});
   if(!cr.length&&p.credit)String(p.credit).split(/<b>/).forEach(function(seg){var m=seg.split('</b>');if(m.length>1)cr.push([m[0],m[1]]);else if(seg.trim())cr.push(['With',seg,1])});
   /* in a credits list "With" means organisations; in a one-line credit after the hosts it introduces the people */
-  var ORG=function(c){var l=String(c[0]).trim();return /^(partners?|supported by|hosted by|venue( sponsor)?|sponsors?|course|client|organi[sz]ers?|in collaboration)/i.test(l)||(c[2]&&/^with$/i.test(l))};
+  var ORG=function(c){var l=String(c[0]).trim();return /^(partners?|supported by|hosted by|venue( sponsor)?|sponsors?|course|client|design|curation|installation|materials|initiator|collaborators|community|event by|organi[sz]ed by|organi[sz]ers?|in collaboration)/i.test(l)||(c[2]&&/^with$/i.test(l))};
   var bits=function(v,ppl){var d=document.createElement('div');d.innerHTML=String(v||'').replace(/<span class="tbc">[\s\S]*?<\/span>/g,'');
     var t=d.textContent,out=[],cur='',dep=0;
-    for(var i=0;i<t.length;i++){var ch=t[i];if(ch==='(')dep++;if(ch===')')dep=Math.max(0,dep-1);if(!dep&&/[·,;]/.test(ch)){out.push(cur);cur=''}else cur+=ch}out.push(cur);
+    for(var i=0;i<t.length;i++){var ch=t[i];if(ch==='(')dep++;if(ch===')')dep=Math.max(0,dep-1);if(!dep&&(ppl?/[·,;]/:/[·;]/).test(ch)){out.push(cur);cur=''}else cur+=ch}out.push(cur);
     if(ppl)out=[].concat.apply([],out.map(function(x){return x.split(/\s+and\s+/)}));
     return out.map(function(x){return x.replace(/^\s*(led by|with)\s+/i,'').replace(/[\s.]+$/,'').trim()}).filter(function(x){return x&&!/^doris quek/i.test(x)})};
   var orgs=bits(p.partners),ppl=[];
-  cr.forEach(function(c){if(ORG(c))orgs.push.apply(orgs,bits(c[1]));else ppl.push.apply(ppl,bits(c[1],1))});
+  var SKIP=/^(dates|mine plans|exhibition)$/i;
+  cr.forEach(function(c){if(SKIP.test(String(c[0]).trim())||/^photographer$/i.test(String(c[1]).trim()))return;if(ORG(c))orgs.push.apply(orgs,bits(c[1]));else ppl.push.apply(ppl,bits(c[1],1))});
   /* the same name twice (spacing, a note in brackets, or "Krew-krew Kongsi" beside "KakiKongsi") shows once */
   var key=function(x){return x.replace(/\([^)]*\)/g,'').replace(/[^a-z0-9\u3400-\u9fff]/gi,'').toLowerCase()};
   var uniq=function(a){var s={};return a.filter(function(x){var k=key(x);if(!k||s[k])return false;s[k]=1;return true})};
