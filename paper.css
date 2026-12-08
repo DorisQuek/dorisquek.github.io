@@ -462,3 +462,8 @@
  #page .ulst img,#page .ulsxi img,#page .ulsxt p,#page .ulmap button{transition:none}
  #page .ulpt.run .ulk button.on i::after{animation:none}
 }
+
+/* === wix-c === */
+/* four drawings set into the text (Body Architecture, Project Cosimo) */
+.txf.n4{grid-template-columns:repeat(4,1fr)}.txf.n4 img{object-fit:contain;background:#fff}
+@media (max-width:600px){.txf.n4{grid-template-columns:1fr 1fr}}
