@@ -34,9 +34,6 @@
       q.innerHTML='<p>“'+esc(quote.replace(/^[“"]|[”"]$/g,''))+'”</p>';
       two.parentNode.insertBefore(q,two);
     }
-    /* spreads: each knows how many there are, for its "spread 1 / 3" folio */
-    var sp=[].filter.call(document.querySelectorAll('#page article.ow'),function(a){return a.querySelector(':scope > .oths')});
-    sp.forEach(function(a){a.setAttribute('data-of',sp.length)});
     return true;
   };
   if(!place()){
@@ -46,30 +43,14 @@
 })();
 
 /* Paper layer, homepage (design/paper-feel, 8 Dec 2026).
-   A contents page under the title, a half-title pause before each focus, and a colophon at the end.
-   Names and lines come from the focus panels the page already builds; nothing new is written. */
+   A colophon at the end (contents page and half-titles removed 8 Dec at Doris's request). */
 (function(){
   var stage=document.getElementById('stage');
   if(!stage)return;
-  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var two=function(i){return (i<9?'0':'')+(i+1)};
   var build=function(){
     var slides=[].slice.call(stage.querySelectorAll(':scope > .slide'));
     if(slides.length<5||!slides.every(function(s){return s.querySelector('.fpn b')}))return false;
-    if(document.querySelector('.pp-toc'))return true;
-    var items=slides.map(function(s,i){
-      var name=s.querySelector('.fpn b').textContent.trim();
-      var line=(s.querySelector('.fpd')||{}).textContent||'';
-      s.setAttribute('data-ht',name);
-      return '<li><a href="#'+s.id+'"><span class="n">'+esc(name)+'</span>'+(line?'<em>'+esc(line.trim())+'</em>':'')
-        +'<i aria-hidden="true"></i><span class="f">'+two(i)+'</span></a></li>';
-    });
-    var mast=document.querySelector('header.mast2');
-    if(mast){
-      var toc=document.createElement('nav');toc.className='pp-toc';toc.setAttribute('aria-label','Contents');
-      toc.innerHTML='<p class="pp-lbl">Contents</p><ol>'+items.join('')+'<li class="ar"><a href="#arc"><span class="n">Archive</span><i aria-hidden="true"></i><span class="f">'+two(slides.length)+'</span></a></li></ol>';
-      mast.parentNode.insertBefore(toc,mast.nextSibling);
-    }
+    if(document.querySelector('.pp-colo'))return true;
     var foot=document.querySelector('footer.g');
     if(foot){
       var d=new Date(document.lastModified);

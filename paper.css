@@ -1,28 +1,11 @@
 /* Paper layer (design/paper-feel, 8 Dec 2026): a printed-portfolio feel without paper textures.
    A · mounted plates: photos sit inside a white margin with a hairline edge, numbered like catalogue plates.
-   C · print grid: running heads, folios and crop marks, hairline rules.
+   C · print grid: running heads, folios and hairline rules (crop marks removed 8 Dec).
    Plus paper-like motion: a plate lifts a little under the pointer; sections settle in as you arrive.
    Loaded last on index.html and project.html; remove the <link> to switch it off. */
 
 :root{--pm:7px;--hair:.5px solid #cfcfca;--crop:#8d8d88;--lift:0 14px 26px -16px rgba(0,0,0,.32)}
 @media (max-width:760px){:root{--pm:5px}}
-
-/* ---------- homepage ---------- */
-
-/* title block reads as the portfolio's title page: crop marks and a running rule */
-header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;border-bottom:var(--hair);
-  background-image:
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop)),
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop));
-  background-size:10px .5px,.5px 10px,10px .5px,.5px 10px;
-  background-position:0 0,0 0,100% 0,100% 0;background-repeat:no-repeat}
-
-/* each focus is one sheet: numbered with a folio */
-#stage{counter-reset:folio}
-#stage .slide{counter-increment:folio}
-#stage aside.fp .fpn{position:relative}
-#stage aside.fp .fpn::after{content:"— " counter(folio,decimal-leading-zero) " —";position:absolute;right:0;bottom:-2px;
-  font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--crop)}
 
 /* ---------- project pages ---------- */
 
@@ -30,15 +13,6 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
 #page .crumb{font-family:"IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;font-size:9.5px;
   padding-bottom:8px;border-bottom:var(--hair)}
 
-/* title block with crop marks */
-#page header.head{padding:22px 16px 30px!important;margin-top:14px}
-#page header.head{background-image:
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop)),
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop)),
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop)),
-    linear-gradient(var(--crop),var(--crop)),linear-gradient(var(--crop),var(--crop));
-  background-size:10px .5px,.5px 10px,10px .5px,.5px 10px,10px .5px,.5px 10px,10px .5px,.5px 10px;
-  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
 
 /* photo strip: each photo is a mounted plate with its number underneath */
 .gstrip{padding:6px 0 4px}
@@ -50,11 +24,8 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
   .gstrip:not(.drag) .gtrack button:hover{transform:translateY(-3px);box-shadow:0 0 0 .5px #bdbdb7,var(--lift)}
 }
 
-/* sections are spreads: a hairline instead of the heavy rule, and a folio at the right */
-#page{counter-reset:folio}
-#page section.s{position:relative;border-top:var(--hair)!important;counter-increment:folio}
-#page section.s::before{content:counter(folio,decimal-leading-zero);position:absolute;right:0;top:10px;
-  font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--crop)}
+/* sections are spreads: a hairline instead of the heavy rule (page numbers removed 8 Dec) */
+#page section.s{position:relative;border-top:var(--hair)!important}
 
 /* the closing line reads like the last page */
 #page .pn{border-top:var(--hair)!important;position:relative}
@@ -84,8 +55,7 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
 /* each step of the process is laid out as an open spread: words and film on the left page,
    photographs on the right, a fold line between them and the spread's number at its foot */
 @media (min-width:1100px){
-  #page .omb{counter-reset:spread}
-  #page article.ow:has(> .oths){counter-increment:spread;position:relative;display:grid;
+  #page article.ow:has(> .oths){position:relative;display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;
     margin-right:-152px;padding-bottom:34px;border-top:var(--hair)!important;
     background:linear-gradient(#e2e2dd,#e2e2dd) center top/.5px 100% no-repeat}
@@ -94,8 +64,6 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
   #page article.ow:has(> .oths) > p{grid-row:2}
   #page article.ow:has(> .oths) > .mclip{grid-row:3;float:none;width:100%;margin:10px 0 0}
   #page article.ow:has(> .oths) > .oths{grid-column:2;grid-row:1 / span 4;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
-  #page article.ow:has(> .oths)::after{content:"spread " counter(spread) " / " attr(data-of);position:absolute;right:0;bottom:8px;
-    font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--crop)}
 }
 @media (min-width:1100px){
   /* a right page with few photographs lets them grow to fill it */
@@ -104,36 +72,8 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
   #page article.ow > .oths:not(:has(> :nth-child(5))) img{aspect-ratio:4/3;height:auto;object-fit:cover;width:100%}
 }
 
-/* ---------- homepage: contents, half-titles, colophon ---------- */
+/* ---------- homepage: colophon, the last page of the book ---------- */
 .pp-lbl{font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--crop);margin:0 0 14px}
-.pp-toc{padding:26px 16px 30px;border-bottom:var(--hair);margin-bottom:28px}
-.pp-toc ol{list-style:none;margin:0;padding:0;max-width:760px}
-.pp-toc a{display:flex;align-items:baseline;gap:12px;padding:7px 0;color:inherit;text-decoration:none}
-.pp-toc .n{font:400 21px/1.2 "IBM Plex Serif",Georgia,serif;white-space:nowrap}
-.pp-toc em{font:400 12px/1.3 Inter,sans-serif;font-style:normal;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pp-toc i{flex:1 1 24px;min-width:24px;align-self:flex-end;margin-bottom:6px;
-  background:radial-gradient(circle,#9a9a95 .7px,transparent 1px) 0 100%/6px 2px repeat-x;height:2px}
-.pp-toc .f{font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--crop)}
-.pp-toc .ar{margin-top:6px;border-top:var(--hair);padding-top:4px}
-.pp-toc .ar .n{font-size:16px}
-@media (hover:hover){.pp-toc a:hover .n{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}}
-@media (max-width:760px){.pp-toc{padding:20px 0 22px}.pp-toc .n{font-size:18px}.pp-toc em{display:none}}
-
-/* half-title: a quiet pause before each focus, with only its number and name */
-#stage .slide[data-ht]{margin-top:26vh!important}
-#stage .slide[data-ht]::before{content:counter(folio,decimal-leading-zero) "\A" attr(data-ht);white-space:pre;
-  position:absolute;left:0;right:0;bottom:100%;height:26vh;display:flex;align-items:center;justify-content:center;text-align:center;
-  font:400 13px/1.9 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#555;pointer-events:none;
-  background:linear-gradient(#cfcfca,#cfcfca) 50% 22%/.5px 28px no-repeat}
-#stage .slide[data-ht]:first-child{margin-top:18vh!important}
-#stage .slide[data-ht]:first-child::before{height:18vh}
-@media (max-width:1099px){
-  /* phones already show the focus name above each set, so the pause keeps only its number */
-  #stage .slide[data-ht],#stage .slide[data-ht]:first-child{margin-top:84px!important}
-  #stage .slide[data-ht]::before,#stage .slide[data-ht]:first-child::before{content:counter(folio,decimal-leading-zero);height:84px;font-size:11px}
-}
-
-/* colophon: the last page of the book */
 .pp-colo{max-width:520px;margin:64px auto 40px;padding:18px 16px 0;border-top:var(--hair);text-align:center}
 .pp-colo p:not(.pp-lbl){font:400 12px/1.6 Inter,sans-serif;color:#666;margin:0}
 .pp-colo em{font-style:italic}
