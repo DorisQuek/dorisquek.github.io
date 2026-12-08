@@ -185,3 +185,11 @@
 #page .carts .cview figcaption b{font:500 13px/1.55 Inter,sans-serif;color:#121212;margin-right:8px}
 @media (max-width:760px){#page .carts .crow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:30%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   #page .carts .cart{scroll-snap-align:start}#page .carts .cart img{height:70px}}
+/* a comic, page by page in reading order */
+#page ol.comic{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+#page ol.comic li{display:flex;flex-direction:column;gap:6px}
+#page ol.comic button{padding:0;border:.5px solid #e2e2dd;background:#fff;cursor:zoom-in;display:block}
+#page ol.comic img{width:100%;aspect-ratio:1131/1600;object-fit:contain;display:block}
+#page ol.comic span{font:400 10.5px/1 "IBM Plex Mono",monospace;color:#888}
+@media (hover:hover){#page ol.comic button:hover{border-color:#121212}}
+@media (max-width:760px){#page ol.comic{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
