@@ -39,6 +39,7 @@ Doris Quek's portfolio site. This repo is now the main copy, live at https://dor
 On "check the site": serve locally (`python3 -m http.server 8000`) and check every page and `project.html?p=<id>` for script errors, missing media (every reference in more.js / less.js / index VIDS must exist under `media/`), the mobile layout at 390 px, and leftovers (tbc text, "add email", links to the old Wix site). Use a fresh reviewer agent if available. Save the report to `00 Master/_Reports/<YYMMDD> Site check.md` on the SSD. Start it with PASS or NOT READY.
 
 ## Open task from the move (8 Dec 2026)
-516 uploaded media files (≈460 MB) that exist only in the artifact are not in `media/` yet. Fix it with an artifact ZIP export (artifact › ⋯ › Export › ZIP):
-    python3 tools/sync-media-from-export.py ~/Downloads/<export>.zip
-It matches files by checksum against `tools/blob-manifest.json` and writes them to `media/<id>/<file>`. Until that is done, project pages with those photos show gaps when served from here.
+516 uploaded media files (≈460 MB) that exist only in the artifact are not in `media/` yet. The artifact is too large for claude.ai's ZIP export, so take them from the SSD:
+    python3 tools/sync-media-from-export.py "/Volumes/DorisQ ssd/DQ Archive/00 Master/06 Working Files"
+then, for any still missing, the same command on "/Volumes/DorisQ ssd/DQ Archive/00 Master" and on the project folders.
+It matches files by checksum against `tools/blob-manifest.json` (names don't matter) and writes them to `media/<id>/<file>`. It only reads the SSD. List what is still missing at the end; those can be fetched from the artifact in a Claude chat. Until this is done, project pages with those photos show gaps when served from here.

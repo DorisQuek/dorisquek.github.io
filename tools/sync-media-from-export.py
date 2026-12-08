@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Copy uploaded media (window.BLOB in more.js) from an artifact ZIP export into media/<id>/<file>.
+"""Copy uploaded media (window.BLOB in more.js) into media/<id>/<file>, from a folder (e.g. on the SSD) or a ZIP.
 
-Usage:  python3 tools/sync-media-from-export.py ~/Downloads/<export>.zip   (or an unzipped folder)
+Usage:  python3 tools/sync-media-from-export.py "<folder or .zip>"
 
 Files are matched by sha256 against tools/blob-manifest.json, so names inside the export don't matter.
 Only missing or different files are written. Nothing is deleted.
@@ -37,7 +37,9 @@ if zipfile.is_zipfile(src):
             if not info.is_dir(): handle(z.read(info))
 else:
     for d, _, files in os.walk(src):
-        for n in files: handle(open(os.path.join(d, n), 'rb').read())
+        for n in files:
+            if n.startswith('.') or not n.lower().endswith(('.jpg', '.jpeg', '.mp4', '.png', '.webp')): continue
+            handle(open(os.path.join(d, n), 'rb').read())
 
 missing = [k for k, m in man.items() if k not in found and need(k, m['sha256'])]
 print(f'written {written}, matched {len(found)} of {len(man)}, still missing {len(missing)}')
