@@ -171,3 +171,8 @@
 #page article.ow.grid > .gtop > .gside{padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 #page article.ow.grid > .gtop > .gside img{width:100%;height:auto;display:block}
 @media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr!important}}
+
+/* === lukis-siang-malam === */
+/* the drawings in three columns, read down each column as on the Wix page; the films' captions are their headings */
+.pp-lsm #page .wall{columns:3 220px}
+.pp-lsm #page article.ow .owf figcaption{display:none}

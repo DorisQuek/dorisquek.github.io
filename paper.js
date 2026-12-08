@@ -105,3 +105,21 @@
     mo.observe(stage,{childList:true,subtree:true});
   }
 })();
+
+/* === lukis-siang-malam === */
+/* As on Doris's Wix page: the 28 drawings come before the credits. Marks the page so paper.css can set them in three columns. */
+(function(){
+  if(new URLSearchParams(location.search).get('p')!=='lukis-siang-malam')return;
+  document.documentElement.classList.add('pp-lsm');
+  var move=function(){
+    var w=document.querySelector('#page .wall');if(!w)return false;
+    var ws=w.closest('section');
+    var cr=[].filter.call(document.querySelectorAll('#page section.s'),function(s){var h=s.querySelector('h2');return h&&/^Credits/.test(h.textContent)})[0];
+    if(ws&&cr&&ws.compareDocumentPosition(cr)&Node.DOCUMENT_POSITION_PRECEDING)cr.parentNode.insertBefore(ws,cr);
+    return true;
+  };
+  if(!move()){
+    var mo=new MutationObserver(function(){if(move())mo.disconnect()});
+    mo.observe(document.getElementById('page')||document.body,{childList:true,subtree:true});
+  }
+})();
