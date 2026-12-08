@@ -34,6 +34,14 @@
       q.innerHTML='<p>“'+esc(quote.replace(/^[“"]|[”"]$/g,''))+'”</p>';
       two.parentNode.insertBefore(q,two);
     }
+    /* the park's carts: pointing at a cart (or tapping, or tabbing to it) shows the park set up for it; only that picture loads */
+    [].forEach.call(document.querySelectorAll('#page .carts'),function(sec){
+      var C=p.carts,v=sec.querySelector('.cview img'),cap=sec.querySelector('.cview figcaption'),bs=[].slice.call(sec.querySelectorAll('.cart')),cur=-1;
+      var U=function(f,e){return 'media/'+p.id+'/'+f+'.'+e};
+      var set=function(i){if(i===cur)return;cur=i;var c=C.items[i];bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+        v.src=U(c[1],'jpg');v.alt=p.n+': '+c[2];cap.querySelector('b').textContent=c[2];cap.querySelector('span').textContent=c[3]+'. '+c[4]};
+      bs.forEach(function(b,i){b.addEventListener('mouseenter',function(){set(i)});b.addEventListener('focus',function(){set(i)});b.addEventListener('click',function(){set(i)})});
+    });
     /* photo sliders: a stage's photos show one at a time, large, with ‹ › and a count, instead of a wall of thumbnails */
     [].forEach.call(document.querySelectorAll('#page article.ow > .oths'),function(o){
       var ph=[].slice.call(o.querySelectorAll(':scope > button.oth'));

@@ -16,6 +16,13 @@ window.LESS=[
  p1:'A second test of the park idea, this time built. With Epic Communities, the team designed a pilot micro park in PJ6: a small, triangular site serving residents of every age, so it had to hold many programmes at once.',
  p2:'Epic Communities’ interviews shortlisted the programmes: a children’s section and reading area with the Selangor Public Library Corporation, WiFi, a community garden for urban farming, a recycling and upcycling corner, and an outdoor badminton court. These were built as six modular park facilities, each with its own function, so residents can rearrange them as their use of the park changes.',
  hero:'p01',gal:['p00','p02','p03','p04','p05'],dia:['d00','d01','d02'],
+ carts:{lab:'Six arrangements',base:'r00',baseCap:'The empty site. Choose a cart to set the park up for it.',items:[
+  ['k01','r01','Outdoor workshop','Module 1 study pod and seating · Module 2 seating and storage','Room for workshops, including art and craft sessions that make more noise.'],
+  ['k02','r02','Outdoor theatre','Modules 1, 2 and 3 · projector screen and sound','Screening nights, stage performances and outdoor talks.'],
+  ['k03','r03','Sports area','Modules 1, 2 and 3 · mixed court','A mixed court for half-court basketball, badminton and volleyball, with seats for matches between the blocks.'],
+  ['k04','r04','Community farm','Module 4 tool store and sorting table','Vegetable and fruit tree zones with water and irrigation, and a covered area for planting.'],
+  ['k05','r05','Recycle station','Recycle and upcycle station','A worktop for upcycling workshops and a second-hand market; it takes plastic, tin, paper, glass, electronics, toys and clothes.'],
+  ['k06','r06','Cafe','Warung','A kopi stall for residents to rent or run, beside the gathering space.']]},
  credit:'<b>With</b> Epic Communities · PJ Kita · Perbadanan Perpustakaan Awam Selangor'},
 {id:'parking-day',n:'Parking Day · Carpark Intervention',y:'2018–19',place:'Lorong Panggong, off Jalan Sultan, Kuala Lumpur',fmt:'Installation · Guerrilla urbanism',plat:['Independent'],role:T('your role'),partners:'Think City · Tetawowe Atelier · Purple Cane Tea House',
  p1:'During the World Urban Forum 2018 in Kuala Lumpur, five or six parking bays in the old town were given back to people for a day. The pilot, developed with Think City, Tetawowe Atelier and Purple Cane Tea House, asked what a street could hold if it were not reserved for cars.',
