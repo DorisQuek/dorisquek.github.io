@@ -248,3 +248,12 @@
 /* a cover that is a drawing, not a photo: shown whole on white */
 .ph.fit{background:#fff}
 .ph.fit img.main{object-fit:contain;max-height:60vh;background:#fff}
+
+/* Bamboo Joinery: six joints as photos, a 3 × 2 grid with the names on the right, as on the old page */
+.joints.c3{grid-template-columns:repeat(3,1fr) minmax(0,1.25fr)}
+.joints.c3 .jtx{grid-column:4;grid-row:1/3;padding:0 0 0 24px}
+.joints .jv img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
+@media (max-width:760px){
+ .joints.c3{grid-template-columns:1fr 1fr}
+ .joints.c3 .jtx{grid-column:1/-1;grid-row:auto;padding:0}
+}
