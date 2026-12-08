@@ -462,3 +462,8 @@
  #page .ulst img,#page .ulsxi img,#page .ulsxt p,#page .ulmap button{transition:none}
  #page .ulpt.run .ulk button.on i::after{animation:none}
 }
+
+/* === wix-a === Temu Tamu Timun: seven photos set into the text, one wide then rows of three (two on phones) */
+#page .txf.wixa-tt{grid-template-columns:repeat(3,1fr)}
+#page .txf.wixa-tt figure:first-child{grid-column:1/-1}
+@media (max-width:600px){#page .txf.wixa-tt{grid-template-columns:1fr 1fr}}
