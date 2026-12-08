@@ -99,3 +99,28 @@
 .pp-nav button:disabled{opacity:.3;cursor:default}
 @media (hover:hover){.pp-nav button:not(:disabled):hover{border-color:#121212}}
 @media (prefers-reduced-motion:reduce){.pp-trk{scroll-behavior:auto}}
+
+/* ---------- spreads end level: the right page is as tall as the left, never taller ----------
+   The right page takes its height from the left (size containment), and its clips and photo slider share that
+   height, cropped to fit. So the last picture on each side, and the caption line under it, end on the same line. */
+@media (min-width:1100px){
+  #page article.ow:has(> .oths) > .oths{contain:size;align-self:stretch;display:flex!important;flex-direction:column;gap:14px;min-height:0}
+  #page article.ow:has(> .oths) > .oths > *{flex:1 1 0;min-height:0;margin:0!important;display:flex;flex-direction:column}
+  #page article.ow:has(> .oths) > .oths > .othv video{flex:1 1 0;min-height:0;height:100%!important;width:100%;object-fit:cover}
+  #page article.ow:has(> .oths) > .oths > .othv figcaption{flex:none}
+  #page article.ow:has(> .oths) > .oths > button.oth{width:100%;padding:0;border:0;background:none}
+  #page article.ow:has(> .oths) > .oths > button.oth img{height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+  #page article.ow:has(> .oths) .pp-trk{flex:1 1 0;min-height:0}
+  #page article.ow:has(> .oths) .pp-trk > .oth img{height:100%!important;aspect-ratio:auto!important}
+  /* the slider's arrows sit on a line the height of a caption, so it ends level with a captioned clip opposite */
+  #page article.ow:has(> .oths) .pp-nav{flex:none;margin-top:6px;height:16px}
+  #page article.ow:has(> .oths) .pp-nav button{width:22px;height:22px;font-size:14px}
+  /* a page with only one photo opposite gets a single picture filling it */
+  #page article.ow:has(> .oths) > .oths > .oth:only-child{flex:1 1 0}
+}
+@media (min-width:1100px){
+  /* when the left picture has no caption, the arrows sit on the photo so both pictures still end level */
+  #page article.ow:has(> .mclip.oim) .pp-car{position:relative}
+  #page article.ow:has(> .mclip.oim) .pp-nav{position:absolute;right:8px;bottom:8px;margin:0;height:auto;
+    background:rgba(255,255,255,.92);padding:4px 6px;border-radius:16px}
+}
