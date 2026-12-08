@@ -245,3 +245,6 @@
  .joints .jtx{grid-column:1/-1;grid-row:auto;padding:0}
  .ow.asm .asmw{grid-template-columns:1fr}
 }
+/* a cover that is a drawing, not a photo: shown whole on white */
+.ph.fit{background:#fff}
+.ph.fit img.main{object-fit:contain;max-height:60vh;background:#fff}
