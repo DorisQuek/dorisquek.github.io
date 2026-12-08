@@ -218,3 +218,58 @@
   if(!find()){var pg=document.getElementById('page');if(!pg)return;
     var mo=new MutationObserver(function(){if(find())mo.disconnect()});mo.observe(pg,{childList:true,subtree:true})}
 })();
+
+/* === urban-linear-park === */
+/* 1. The park through the day: the frames of the axonometrics cross-fade one after another while the drawing is on screen.
+      The tick under a frame fills while it shows; a tick jumps to its frame and pauses; the round button plays or pauses.
+      Only the first frame loads with the page, the rest once the drawing comes near. Still frames for reduced motion.
+   2. The linear path: pointing at (or tapping) a module on the path shows its spatial-experience plan and its quality. */
+(function(){
+  var DUR=2600,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var initT=function(sec){
+    if(sec._ul)return;sec._ul=1;
+    var ims=[].slice.call(sec.querySelectorAll('.ulst img')),ts=[].slice.call(sec.querySelectorAll('[data-ti]')),
+        pp=sec.querySelector('.ulpp'),tm=sec.querySelector('.ultm'),cur=0,playing=!still,seen=false,loaded=false,timer=0;
+    sec.style.setProperty('--uld',DUR+'ms');
+    var load=function(){if(loaded)return;loaded=true;ims.forEach(function(m){var s=m.getAttribute('data-src');if(s){m.src=s;m.removeAttribute('data-src')}})};
+    var show=function(i){
+      cur=(i+ims.length)%ims.length;
+      ims.forEach(function(m,k){m.classList.toggle('on',k===cur)});
+      ts.forEach(function(b,k){var on=k===cur;b.classList.remove('on');b.setAttribute('aria-pressed',on)});
+      void sec.offsetWidth;ts[cur].classList.add('on');   /* re-adding restarts the fill */
+      var b=ts[cur].getAttribute('aria-label').split(', ');
+      tm.querySelector('b').textContent=b.slice(1).join(', ');
+      tm.querySelector('span').textContent=(ims[cur].alt.split(', ').slice(0,2).join(' · '));
+    };
+    var tick=function(){clearTimeout(timer);if(!playing||!seen||document.hidden)return;
+      timer=setTimeout(function(){var n=ims[(cur+1)%ims.length];
+        if(n.getAttribute('data-src')||!n.complete){timer=setTimeout(tick,300);return}   /* wait for the next frame to arrive */
+        show(cur+1);tick()},DUR)};
+    var setPlay=function(on){playing=on;sec.classList.toggle('run',on&&seen);pp.classList.toggle('paused',!on);pp.setAttribute('aria-label',on?'Pause':'Play');
+      if(on){show(cur)}tick()};
+    pp.addEventListener('click',function(){setPlay(!playing)});
+    ts.forEach(function(b,i){b.addEventListener('click',function(){load();show(i);setPlay(false)})});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load()})},{rootMargin:'600px 0px'}).observe(sec);
+      new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;sec.classList.toggle('run',playing&&seen);tick()})},{threshold:.35}).observe(sec.querySelector('.ulst'));
+    }else{load();seen=true}
+    document.addEventListener('visibilitychange',tick);
+    setPlay(playing);
+  };
+  var initX=function(sec){
+    if(sec._ul)return;sec._ul=1;
+    var bs=[].slice.call(sec.querySelectorAll('[data-xi]')),ims=[].slice.call(sec.querySelectorAll('.ulsxi img')),ps=[].slice.call(sec.querySelectorAll('.ulsxt p')),cur=0;
+    var set=function(i){if(i===cur)return;cur=i;
+      bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+      ims.forEach(function(m,k){m.classList.toggle('on',k===i)});ps.forEach(function(q,k){q.classList.toggle('on',k===i)})};
+    var warm=function(){ims.forEach(function(m){m.loading='eager'})};
+    sec.addEventListener('mouseenter',warm);sec.addEventListener('touchstart',warm,{passive:true});
+    bs.forEach(function(b,i){b.addEventListener('mouseenter',function(){set(i)});b.addEventListener('focus',function(){warm();set(i)});b.addEventListener('click',function(){warm();set(i)})});
+  };
+  var run=function(){
+    var t=document.querySelectorAll('#page .ulpt'),x=document.querySelectorAll('#page .ulpx');
+    [].forEach.call(t,initT);[].forEach.call(x,initX);return t.length||x.length;
+  };
+  if(!document.getElementById('page'))return;
+  if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
+})();
