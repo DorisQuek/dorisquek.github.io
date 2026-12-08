@@ -34,15 +34,6 @@
       q.innerHTML='<p>“'+esc(quote.replace(/^[“"]|[”"]$/g,''))+'”</p>';
       two.parentNode.insertBefore(q,two);
     }
-    /* gallery works (grid:1): every picture shown at once, each with its caption (artist · stall) */
-    [].forEach.call(document.querySelectorAll('#page article.ow.grid'),function(a){
-      var it=(p.list&&p.list.items||[])[+a.dataset.wk],caps=(it&&it[2]&&it[2].caps)||[];
-      [].forEach.call(a.querySelectorAll(':scope > .oths > button.oth'),function(b,j){
-        if(!caps[j]||b.parentNode.tagName==='FIGURE')return;
-        var f=document.createElement('figure');f.className='pp-gi';b.parentNode.insertBefore(f,b);f.appendChild(b);
-        var c=document.createElement('figcaption');c.textContent=caps[j];f.appendChild(c);
-      });
-    });
     /* photo sliders: a stage's photos show one at a time, large, with ‹ › and a count, instead of a wall of thumbnails */
     [].forEach.call(document.querySelectorAll('#page article.ow > .oths'),function(o){
       var ph=[].slice.call(o.querySelectorAll(':scope > button.oth'));
@@ -67,7 +58,7 @@
     var level=function(){
       var wide=matchMedia('(min-width:1100px)').matches;
       [].forEach.call(document.querySelectorAll('#page article.ow'),function(a){
-        var o=a.querySelector(':scope > .oths'),m=a.querySelector(':scope > .mclip');if(!o||!m)return;
+        var o=a.querySelector(':scope > .oths'),m=a.querySelector(':scope > .mclip');if(!o||!m||a.classList.contains('col'))return;
         var last=o.lastElementChild;if(!last)return;
         var cap=last.querySelector(':scope > figcaption, :scope > .pp-nav');
         last.style.paddingBottom='';if(cap){cap.style.position='';cap.style.top='';cap.style.left='';cap.style.right=''}

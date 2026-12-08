@@ -126,11 +126,35 @@
 }
 
 /* ---------- gallery works: all pictures at once, at their own shape, captioned ---------- */
-#page article.ow.grid:has(> .oths){display:block!important;margin-right:0!important;background:none!important;padding-bottom:24px}
-#page article.ow.grid > .oths{display:block!important;columns:4 200px;column-gap:14px;contain:none!important;margin:18px 0 0!important}
-#page article.ow.grid > .oths > *{break-inside:avoid;margin:0 0 16px!important;display:block!important}
-#page article.ow.grid .pp-gi{margin:0 0 16px}
-#page article.ow.grid .oth{width:100%!important;padding:0;border:0;background:none;cursor:zoom-in}
-#page article.ow.grid .oth img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain}
-#page article.ow.grid .pp-gi figcaption{font:400 10.5px/1.4 Inter,sans-serif;color:#777;margin-top:6px}
-@media (max-width:760px){#page article.ow.grid > .oths{columns:2;column-gap:10px}}
+/* gallery works (grid:n): the words and poster side by side, then n lead photos in one row and the drawings in an even grid;
+   no captions on the page, the caption shows when a picture is enlarged */
+#page article.ow.grid{padding-bottom:24px}
+#page article.ow.grid:has(> .oths){display:block!important;background:none!important}
+#page article.ow.grid > *{grid-column:auto!important;grid-row:auto!important}
+#page article.ow.grid > .gtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+#page article.ow.grid > .gtop > .mclip{order:2;float:none;width:100%;margin:0}
+#page article.ow.grid > .oths{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin:22px 0 0!important;contain:none!important}
+#page article.ow.grid > .oths > .oth{grid-column:span 3;width:100%!important;padding:0;border:0;background:#f4f4f1;cursor:zoom-in;margin:0!important}
+#page article.ow.grid > .oths > .oth.lead{grid-column:span 4}
+#page article.ow.grid > .oths > .oth img{width:100%;height:auto!important;aspect-ratio:1;object-fit:contain;display:block}
+#page article.ow.grid > .oths > .oth.lead img{aspect-ratio:3/2;object-fit:cover}
+@media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr;row-gap:12px}
+  #page article.ow.grid > .oths{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #page article.ow.grid > .oths > .oth.lead{grid-column:span 6}}
+/* fit: pages of writing shown whole in the slider, never cropped */
+#page article.ow.fit .pp-trk > .oth img{object-fit:contain!important;background:#f4f4f1}
+/* col: the films run down the right page in a column that scrolls */
+#page article.ow.col > .oths{display:flex!important;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:thin}
+#page article.ow.col > .oths > *{flex:none!important;display:block!important;margin:0!important}
+#page article.ow.col > .oths .yta,#page article.ow.col > .oths .ytc{width:100%}
+#page article.ow.col > .oths > .othv video{height:auto!important;aspect-ratio:16/9;object-fit:cover;background:#121212}
+#page article.ow.col > .oths figcaption{font:400 10.5px/1.4 Inter,sans-serif;color:#777;margin-top:5px}
+@media (max-width:1099px){#page article.ow.col > .oths{max-height:none;overflow:visible;margin-top:14px}}
+/* big: the work's film shown across both pages, under the spread */
+#page article.ow.big > .owbig{margin:28px 0 0}
+#page article.ow.big > .owbig .yta,#page article.ow.big > .owbig .ytc{width:100%;aspect-ratio:16/9}
+@media (min-width:1100px){#page article.ow.big:has(> .oths) > .owbig{grid-column:1 / -1;grid-row:20;order:9}}
+/* the lightbox caption: what the picture is, then the count */
+.lbx .ct{font:400 12px/1.4 Inter,sans-serif!important;color:#444!important;max-width:80vw;text-align:center}
+/* posters (col, big, fit works) shown whole, never cropped */
+#page article.ow:is(.col,.big,.fit) > .mclip.oim img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
