@@ -248,6 +248,21 @@
 /* a cover that is a drawing, not a photo: shown whole on white */
 .ph.fit{background:#fff}
 .ph.fit img.main{object-fit:contain;max-height:60vh;background:#fff}
+/* Wooden Joinery: compact joint grid; names only on hover, on white */
+.joints{gap:4px}
+.joints .jtx{padding-right:24px}
+.joints .jv{position:relative;outline:none}
+.joints .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;opacity:0;transition:opacity .25s;color:#121212}
+.joints .jv figcaption b{font:500 11px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.joints .jv figcaption span{font:13px/1.35 'IBM Plex Serif',serif}
+.joints .jv:hover figcaption,.joints .jv:focus-visible figcaption,.joints .jv:focus figcaption{opacity:1}
+/* drawings that come apart and fit back together: --dx/--dy is how far piece A must move against piece B to close the joint; --ex/--ey a short pull apart along the same line */
+.dan{position:relative;display:block;aspect-ratio:1;width:100%}
+.dan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:4.2s ease-in-out var(--dl,0s) infinite both}
+.dan .da{animation-name:dja}.dan .db{animation-name:djb}
+@keyframes dja{0%,100%{transform:translate(calc(var(--ex)*-1),calc(var(--ey)*-1))}42%,68%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5))}}
+@keyframes djb{0%,100%{transform:translate(var(--ex),var(--ey))}42%,68%{transform:translate(calc(var(--dx)*-.5),calc(var(--dy)*-.5))}}
+@media (prefers-reduced-motion:reduce){.dan img{animation:none}}
 
 /* Bamboo Joinery: six joints as photos, a 3 × 2 grid with the names on the right, as on the old page */
 .joints.c3{grid-template-columns:repeat(3,1fr) minmax(0,1.25fr)}
