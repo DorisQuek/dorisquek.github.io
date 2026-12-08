@@ -24,14 +24,6 @@ header.mast2{position:relative;padding:22px 16px 18px!important;margin-top:10px;
 #stage aside.fp .fpn::after{content:"— " counter(folio,decimal-leading-zero) " —";position:absolute;right:0;bottom:-2px;
   font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--crop)}
 
-/* photo tiles become mounted plates: white margin, hairline edge, the picture set inside */
-#stage .tile{background:#fff!important;box-shadow:0 0 0 .5px #cfcfca;transition:transform .35s cubic-bezier(.3,.7,.3,1),box-shadow .35s}
-#stage .tile img,#stage .tile video{inset:var(--pm)!important;width:calc(100% - 2*var(--pm))!important;height:calc(100% - 2*var(--pm))!important}
-#stage .tile .cap,#stage .tile .tl2{margin:0 var(--pm) var(--pm)}
-@media (hover:hover){
-  #stage .tile:hover{transform:translateY(-3px);box-shadow:0 0 0 .5px #bdbdb7,var(--lift)}
-}
-
 /* ---------- project pages ---------- */
 
 /* running head: the breadcrumb set like the top line of a printed page */
