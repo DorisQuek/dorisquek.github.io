@@ -272,3 +272,13 @@
  .joints.c3{grid-template-columns:1fr 1fr}
  .joints.c3 .jtx{grid-column:1/-1;grid-row:auto;padding:0}
 }
+/* Wooden Joinery cover: the eight joint films in one row, names on hover (same card as .joints) */
+.jrow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:24px}
+.jrow .jv{position:relative;margin:0;outline:none}
+.jrow .jv video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
+.jrow .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px;opacity:0;transition:opacity .25s;color:#121212}
+.jrow .jv figcaption b{font:500 10px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.jrow .jv figcaption span{font:12px/1.3 'IBM Plex Serif',serif}
+.jrow .jv:hover figcaption,.jrow .jv:focus figcaption{opacity:1}
+@media (max-width:900px){.jrow{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:500px){.jrow .jv figcaption{padding:5px;gap:1px}.jrow .jv figcaption b{font-size:8px;margin-bottom:2px}.jrow .jv figcaption span{font-size:9px;line-height:1.2}}

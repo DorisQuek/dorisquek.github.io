@@ -773,7 +773,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
 </style>
-<link rel="stylesheet" href="paper.css?v=25">
+<link rel="stylesheet" href="paper.css?v=26">
 </head>
 <body>
 <div class="wrap">
@@ -866,7 +866,8 @@ else{
  const quote='';/* no quotes on project pages */
  const fmHtml=FOC.map(([n,k],i)=>{const c=f[i];if(c==='-')return '';return `<a class="fr${c==='L'?' L':''}" href="research.html#${k}" title="${n}: ${c==='L'?'main focus':c==='s'?'supporting focus':'not a focus'}"><span>${n}</span><i class="${c==='L'?'':c==='s'?'s':'n'}"></i></a>`}).join('');
 
- const photo=ph.length?`<div class="ph${p.phFit?' fit':''}" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
+ /* p.joints.top: the cover is a row of the joint films, running; names only on hover */
+ const photo=p.joints&&p.joints.top?`<div class="jrow" aria-label="${esc(p.joints.lab)}">${p.joints.items.map(x=>`<figure class="jv" tabindex="0"><video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}${x[2]?': '+esc(x[2].join(', ')):''}"></video><figcaption><b>${esc(x[1])}</b>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</div>`:ph.length?`<div class="ph${p.phFit?' fit':''}" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
   :`<div class="ph empty"><span>${esc(p.photoNote||'Photos to supply')}</span></div>`;
 
  /* credits only: year, place, format and role already show in the header and text */
@@ -925,7 +926,7 @@ else{
  /* p.narr: the zones drawn one by one in axonometric, set out across the page with their words beside them, as on the old page */
  const NARR=()=>{const N=p.narr;if(!N)return '';return `<section class="narr" aria-label="${esc(N.lab)}"><div class="nhd" data-sp="glide"><span class="label">${esc(N.lab)}</span><p>${esc(N.p)}</p></div>${N.items.map((it,i)=>`<figure class="nax" style="--x:${it[3][0]}%;--y:${it[3][1]}%;--w:${it[3][2]}%"><img src="${U(p.id,it[0],'png')}" alt="${esc(it[1])}, axonometric" loading="lazy"></figure><div class="nlb" data-sp="float" style="--x:${it[4][0]}%;--y:${it[4][1]}%;--w:${it[4][2]}%;--d:${150+i*120}ms"><b>${esc(it[1])}</b><span>${esc(it[2])}</span></div>`).join('')}</section>`};
  /* p.joints: the students' joints turning on loop, four beside the names and four in a row below, as on the old page */
- const JOINTS=()=>{const J=p.joints;if(!J)return '';return `<section class="joints" aria-label="${esc(J.lab)}"><div class="jtx" data-sp="glide"><span class="label">${esc(J.lab)}</span>${J.p?`<p>${esc(J.p)}</p>`:''}<ol>${J.items.map(x=>`<li>${esc(x[1])}</li>`).join('')}</ol></div>${J.items.map((x,i)=>`<figure class="jv" tabindex="0" data-sp="fade" style="--d:${i*90}ms"><video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}${x[2]?': '+esc(x[2].join(', ')):''}"></video><figcaption><b>${esc(x[1])}</b>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</section>`};
+ const JOINTS=()=>{const J=p.joints;if(!J||J.top)return '';return `<section class="joints" aria-label="${esc(J.lab)}"><div class="jtx" data-sp="glide"><span class="label">${esc(J.lab)}</span>${J.p?`<p>${esc(J.p)}</p>`:''}<ol>${J.items.map(x=>`<li>${esc(x[1])}</li>`).join('')}</ol></div>${J.items.map((x,i)=>`<figure class="jv" tabindex="0" data-sp="fade" style="--d:${i*90}ms"><video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}${x[2]?': '+esc(x[2].join(', ')):''}"></video><figcaption><b>${esc(x[1])}</b>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</section>`};
  const CAP=x=>{const c=(p.clips||[]).map(y=>Array.isArray(y)?y:[y,'']).find(y=>y[0]===x);return c?c[1]:''};
  const CLIP=(x,cap,cls)=>`<figure class="mclip ${cls||''}"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
  /* a book that turns its own pages: each spread pairs a story title with its toy */
