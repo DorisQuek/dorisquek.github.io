@@ -246,6 +246,14 @@ window.MORE=[
   ['Chinese family letters','A lit timber booth for the 嘉庚信局 remittance office, with letters home on display and a desk to write one.',{img:['z03','q16']}],
   ['Street view','Windows open onto old street scenes, so the exhibition looks out onto the city of his time.',{img:['q15','z04']}]]},
  steps:[['Jul 2023','Made in the factory','Cabinets, window frames and screens built and tested before site',['s00','s01']],['Aug 2023','Installation','Drawers, arches and turned-timber screens fitted on site',['s02','s03']]],
+ zplan:{base:'m00',lab:'The plan',sec:'g00',zones:[['m01','Entrance and lobby'],['m02','History timeline'],['m03','Gathering hall'],['m04','Education'],['m05','Business'],['m06','Tan Kah Kee’s study'],['m07','Chinese family letters'],['m08','Wartime stories'],['m09','Street view'],['m10','Tan Kah Kee memorial']]},
+ narr:{lab:'Space narrative',p:'Each zone has its own narrative: it tells its own part of the story and speaks to the others at the same time.',items:[
+  /* [drawing, title, line, drawing left/top/width %, label left/top/width %] — placed as on the old page */
+  ['x02','Education','The core of the exhibition, surrounded by every other zone.',[58.8,0.6,40.3],[78.4,34.3,20.3]],
+  ['x01','Gathering hall','A rest point in the exhibition, with seats for visitors to talk and enjoy the space.',[4.2,19.2,35.6],[4.2,43.8,27.4]],
+  ['x03','Wartime stories','A zigzag partition wall makes a winding route through the hard stories of the war.',[35.6,33.1,40.3],[67.4,53.3,20.3]],
+  ['x05','History timeline','A timeline wall shows the times changing from one period of his history to the next.',[0,58.5,40.3],[0,87.3,27.4]],
+  ['x04','Tan Kah Kee’s study','A study room that recreates the interior of his own.',[59.7,64.2,40.3],[82.1,96.6,17.9]]]},
  gal:['h00','q00','q01','q02','q03','q04','q05','q06','q07','q08','q09','q10','q11','q12','q13','q14','q15','q16','q17'],dia:['e05','e00','e01','e02','e03','e04'],
  clips:[['c01','Lighting the timeline wall, pre-final'],['c02','Through the arched window']],
  credits:[['Client','Xiamen University Malaysia'],['Design','Grassspace Design'],['Curator',T('name')],['Team',T('names')],['Photos','Waleed Photography '+T('confirm credit and web use')]],

@@ -42,6 +42,20 @@
         v.src=U(c[1],'jpg');v.alt=p.n+': '+c[2];cap.querySelector('b').textContent=c[2];cap.querySelector('span').textContent=c[3]+'. '+c[4]};
       bs.forEach(function(b,i){b.addEventListener('mouseenter',function(){set(i)});b.addEventListener('focus',function(){set(i)});b.addEventListener('click',function(){set(i)})});
     });
+    /* the plan and its zones: the zones run on by themselves, one after another, until a visitor points at one */
+    [].forEach.call(document.querySelectorAll('#page .kplan'),function(z){
+      var Z=p.zplan,im=z.querySelector('.zpi img'),bs=[].slice.call(z.querySelectorAll('[data-zi]')),cur=0,hold=false;
+      Z.zones.forEach(function(x){var i=new Image();i.src='media/'+p.id+'/'+x[0]+'.jpg'});
+      var set=function(i){cur=i;im.src='media/'+p.id+'/'+Z.zones[i][0]+'.jpg';bs.forEach(function(b,k){b.classList.toggle('on',k===i)})};
+      bs.forEach(function(b,i){b.addEventListener('mouseenter',function(){hold=true;set(i)});b.addEventListener('focus',function(){hold=true;set(i)});b.addEventListener('click',function(){hold=true;set(i)})});
+      z.querySelector('.zpl').addEventListener('mouseleave',function(){hold=false});
+      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){var r=z.getBoundingClientRect();if(hold||r.bottom<0||r.top>innerHeight)return;set((cur+1)%bs.length)},2200);
+    });
+    /* words and drawings spill in as they come into view: the labels float up, the lists glide in from the side */
+    (function(){var els=document.querySelectorAll('#page [data-sp]');if(!els.length)return;
+      if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});return}
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+      [].forEach.call(els,function(e){io.observe(e)})})();
     /* photo sliders: a stage's photos show one at a time, large, with ‹ › and a count, instead of a wall of thumbnails */
     [].forEach.call(document.querySelectorAll('#page article.ow > .oths'),function(o){
       var ph=[].slice.call(o.querySelectorAll(':scope > button.oth'));
