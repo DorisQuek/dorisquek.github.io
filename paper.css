@@ -480,3 +480,8 @@
 @media (max-width:900px){#page .wxd .wxd-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){#page .wxd .wxd-g{gap:22px 14px}#page .wxd .wxd-g[style*="--c:2"]{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#page .wxd .wxd-st img{transition:none}}
+
+/* === wix-a === Temu Tamu Timun: seven photos set into the text, one wide then rows of three (two on phones) */
+#page .txf.wixa-tt{grid-template-columns:repeat(3,1fr)}
+#page .txf.wixa-tt figure:first-child{grid-column:1/-1}
+@media (max-width:600px){#page .txf.wixa-tt{grid-template-columns:1fr 1fr}}

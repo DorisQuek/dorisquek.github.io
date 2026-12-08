@@ -300,3 +300,11 @@
   if(!document.getElementById('page'))return;
   if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(document.getElementById('page'),{childList:true,subtree:true})}
 })();
+
+/* === wix-a === Temu Tamu Timun: the seven market-exhibition photos set into the text (as on the old site): one wide, then rows of three */
+(function(){
+  if(new URLSearchParams(location.search).get('p')!=='temu-tamu-timun')return;
+  var pg=document.getElementById('page');if(!pg)return;
+  var run=function(){var t=pg.querySelector('.txf.n7');if(t)t.classList.add('wixa-tt');return !!t};
+  if(!run()){var mo=new MutationObserver(function(){if(run())mo.disconnect()});mo.observe(pg,{childList:true,subtree:true})}
+})();
