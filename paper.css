@@ -485,3 +485,32 @@
 #page .txf.wixa-tt{grid-template-columns:repeat(3,1fr)}
 #page .txf.wixa-tt figure:first-child{grid-column:1/-1}
 @media (max-width:600px){#page .txf.wixa-tt{grid-template-columns:1fr 1fr}}
+
+/* === wix-e === */
+/* Paw's Eden: the dog wheelchair block (project.html DOGW) */
+#page .dogw{margin:34px 0 40px}
+#page .dogw > .label{display:block;margin:0 0 14px}
+#page .dogw figure{margin:0}
+#page .dogw img{display:block}
+#page .dwp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#page .dwp img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f4f4f1}
+#page .dwr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+#page .dogw figcaption{font:400 11px/1.5 Inter,sans-serif;color:#777;margin-top:8px}
+#page .dogw figcaption b{font:500 11px/1.5 'IBM Plex Mono',monospace;color:#121212;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+#page .dws{display:block;position:relative;overflow:hidden;width:100%;background:#fff}
+#page .dws img{position:absolute;left:0;top:0;height:100%;max-width:none;animation:dwStrip var(--d) steps(var(--n),jump-none) infinite}
+#page .dwf .dws img{animation-name:dwBuild}
+@keyframes dwStrip{from{transform:translateX(0)}to{transform:translateX(calc(-100% * var(--s) / var(--n)))}}
+@keyframes dwBuild{0%{transform:translateX(0)}78%,100%{transform:translateX(calc(-100% * var(--s) / var(--n)))}}
+#page .dwb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:14px;align-items:center}
+#page .dwb .dwc{width:100%;height:auto;border:.5px solid #e2e2dd}
+#page .dwd{display:flex;flex-direction:column;align-items:center;gap:8px}
+#page .dwd .dws{width:auto;height:clamp(60px,8vw,96px);max-width:100%}
+#page .dwb figcaption{grid-column:1/-1;margin-top:0}
+@media (max-width:760px){
+ #page .dwr{grid-template-columns:1fr;gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+ #page .dws img{animation:none}
+ #page .dwf .dws img{transform:translateX(calc(-100% * var(--s) / var(--n)))}
+}
