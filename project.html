@@ -999,8 +999,9 @@ else{
     const more=[...cl.slice(1).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${p._own&&CAP(x)?`<figcaption>${esc(CAP(x))}</figcaption>`:''}</figure>`),...(m.more||[]).map(x=>`<figure class="othv"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video></figure>`),...(ims.length>1||(ims.length&&(cl.length||ys.length||m.grid))?ims.map((x,j)=>(j===0&&!cl.length&&!ys.length&&!m.grid)?'':`<button type="button" class="oth" data-ok="${k}" data-oj="${j}" aria-label="Enlarge photo ${j+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`):[])];
     return `<article class="ow${m.fit?' fit':''}" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3>${m.st?`<p class="owq">${m.st}</p>`:''}${b}${more.filter(Boolean).length?`<div class="oths">${more.join('')}</div>`:''}</article>`}).join('')}${filmIn||''}${filmRest||''}
    </div></div>`,'proj omode');
-  const FX=`<dl class="facts">${facts.map(([a,b])=>`<div${String(b||'').length>220?' class="wl"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
-  h+=made.length?S('How they were made','',`<div class="full mksec" id="made">${MADE()}</div><div class="full mkfx">${FX}</div>`,'wide mkw'):S('Credits','',`<div class="full">${FX}</div>`)}
+  /* partners and credits now sit in the note beside the opening text (paper.js); only recognition stays down here */
+  const fr=facts.filter(x=>x[0]==='Recognition'),FX=fr.length?`<dl class="facts">${fr.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:'';
+  h+=made.length?S('How they were made','',`<div class="full mksec" id="made">${MADE()}</div>${FX?`<div class="full mkfx">${FX}</div>`:''}`,'wide mkw'):FX?S('Recognition','',`<div class="full">${FX}</div>`):''}
  /* GALLERY: the brief stays pinned on the left like a wall label; the work runs beside it in a rhythm of sizes, moving images among the still ones */
  else if(p.mode==='gallery'){const G=(p.gal||[]).slice(),C=(p.clips||[]).map(x=>Array.isArray(x)?x[0]:x),F=(p.vid||[]).map(x=>Array.isArray(x)?x[0]:x);
   const IM=(x,k)=>`<button type="button" class="gi" data-gk="${k}" aria-label="Enlarge work ${k+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`;
@@ -1249,6 +1250,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=24"></script>
+<script src="paper.js?v=25"></script>
 </body>
 </html>
