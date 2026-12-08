@@ -23,7 +23,7 @@ Doris Quek's portfolio site. This repo is now the main copy, live at https://dor
 - Placeholders still to fill: `<span class="tbc">` (blue to-confirm text) and the `T('...')` helper.
 
 ## Design (keep consistent)
-- Type: page titles Fraunces; section labels and quotes IBM Plex Mono; small text Inter.
+- Type: page titles IBM Plex Serif; section labels and quotes IBM Plex Mono; small text Inter. (No page loads Fraunces.)
 - Platform colours: Grassspace green `#52ff3d`, UCSI red `#ff3426`, Colllab blue `#29c5ff`, Doris Quek `#121212`; neon yellow `#f3ff00` highlighter behind the focus dots.
 - Five focuses: Creative Archival · Curatorial Design · Material & Tectonic · Space Activation · Participatory (main = filled dot, supporting = open circle).
 - Grassspace photos are always in full colour.
