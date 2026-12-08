@@ -34,6 +34,25 @@
       q.innerHTML='<p>“'+esc(quote.replace(/^[“"]|[”"]$/g,''))+'”</p>';
       two.parentNode.insertBefore(q,two);
     }
+    /* photo sliders: a stage's photos show one at a time, large, with ‹ › and a count, instead of a wall of thumbnails */
+    [].forEach.call(document.querySelectorAll('#page article.ow > .oths'),function(o){
+      var ph=[].slice.call(o.querySelectorAll(':scope > button.oth'));
+      if(ph.length<2||o.querySelector('.pp-car'))return;
+      var c=document.createElement('div');c.className='pp-car';
+      var t=document.createElement('div');t.className='pp-trk';t.tabIndex=0;t.setAttribute('aria-label','Photos, scroll sideways');
+      ph.forEach(function(b){t.appendChild(b)});
+      var nav=document.createElement('div');nav.className='pp-nav';
+      nav.innerHTML='<button type="button" class="pv" aria-label="Previous photo">‹</button><span class="ct">1 / '+ph.length+'</span><button type="button" class="nx" aria-label="Next photo">›</button>';
+      c.appendChild(t);c.appendChild(nav);o.appendChild(c);
+      var ct=nav.querySelector('.ct'),pv=nav.querySelector('.pv'),nx=nav.querySelector('.nx');
+      var cur=0;   /* the photo showing; kept here so quick clicks don't depend on a scroll still under way */
+      var upd=function(){ct.textContent=(cur+1)+' / '+ph.length;pv.disabled=cur<=0;nx.disabled=cur>=ph.length-1};
+      var go=function(d){cur=Math.max(0,Math.min(ph.length-1,cur+d));upd();t.scrollTo({left:cur*t.clientWidth,behavior:'smooth'})};
+      pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
+      t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+      t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(function(){cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));upd()},120)},{passive:true});
+      upd();
+    });
     return true;
   };
   if(!place()){
