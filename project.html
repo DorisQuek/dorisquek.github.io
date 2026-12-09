@@ -847,6 +847,13 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
+/* Talks (Duologue): title and speakers left, film right */
+.tkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:22px 0;border-top:.5px solid #cfcfca;align-items:start}
+.tkl span{display:block;font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-bottom:10px}.tkl h3{margin:0 0 14px;font:500 22px/1.2 "IBM Plex Serif",serif}
+.tkl ul{list-style:none;margin:0;padding:0}.tkl li{margin:0 0 8px;font-size:14px}.tkl li b{display:block;font-weight:500}.tkl li em{font-style:normal;color:#55554f;font-size:13px}
+.tkv{position:relative;aspect-ratio:16/9;background:#10152f;overflow:hidden}.tkv img,.tkv video,.tkv iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.tkp{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}.tkp i{font-style:normal;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px;color:#121212}
+@media (max-width:760px){.tkr{grid-template-columns:1fr;gap:12px}}
 /* Method list and XL to XS scale rows (Reel Life) */
 .mth{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
 .mth li{border-top:1px solid #121212;padding-top:10px}.mth span{display:block;font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-bottom:8px}
@@ -865,7 +872,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209i">
+<link rel="stylesheet" href="paper.css?v=261209j">
 </head>
 <body>
 <div class="wrap">
@@ -883,10 +890,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209i"></script>
-<script src="less.js?v=261209i"></script>
-<script src="extra.js?v=261209i"></script>
-<script src="dims.js?v=261209i"></script>
+<script src="more.js?v=261209j"></script>
+<script src="less.js?v=261209j"></script>
+<script src="extra.js?v=261209j"></script>
+<script src="dims.js?v=261209j"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -926,7 +933,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209i`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209j`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1167,6 +1174,8 @@ else{
  if(false&&D.stats)h+=S('The build','',`<div class="kst">${D.heads?`<h3 class="hd">${esc(D.heads.build)}</h3>`:''}${D.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,'kit');
 
  if(p.case&&p.case.items&&p.case.items.length)h+=S(esc(p.case.lab||'Why it matters'),'',`<div class="full rows case">${p.case.items.map((s,k)=>`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>`).join('')}</div>`);
+ /* TALKS: each talk as a row, its title and speakers on the left, the film on the right (a short clip if there is one, else the poster that opens the talk) */
+ if(p.talks)h+=S(esc(p.talksLab||'Talks'),'click to play',p.talks.map(([id,t,sp,po,clip],i)=>`<div class="full tkr"><div class="tkl"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(t)}</h3><ul>${sp.map(([w,o])=>`<li><b>${esc(w)}</b>${o?`<em>${esc(o)}</em>`:''}</li>`).join('')}</ul></div><div class="tkv">${clip?`<video data-auto muted loop playsinline preload="none" ${PO(p.id,clip)} data-src="${U(p.id,clip,'mp4')}"></video>`:`<img src="${U(p.id,po,'jpg')}" alt="" loading="lazy">`}<button type="button" class="tkp" data-tk="${id}" aria-label="Play: ${esc(t)}"><i aria-hidden="true">▶</i></button></div></div>`).join(''),'talks');
  /* METHOD: how an archive project is made, then its drawings scale by scale (XL to XS) */
  if(p.method||p.scales)h+=S('Method',p.scales?'XL to XS · click to enlarge':'',`${p.method?`<ol class="full mth">${p.method.map((m,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><b>${esc(m[0])}</b>${m[1]?`<em>${esc(m[1])}</em>`:''}</li>`).join('')}</ol>`:''}${(p.scales||[]).map(([k,n,d,it])=>`<div class="full scl"><div class="sk"><b>${k}</b><span>${esc(n)}</span><p>${esc(d)}</p></div><div class="sf">${it.map(([f,e,c])=>`<figure><button type="button" class="zim" data-full="${U(p.id,f,e)}"><img src="${U(p.id,f,e)}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('')}`,'mtd');
  if(CLB&&p.proc)h+=S('Process','on Colllab',`<a class="full clbar" href="${CLB}" target="_blank" rel="noopener noreferrer"><ol>${p.proc.map((x,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${esc(x)}</li>`).join('')}</ol><b>Full process on Colllab ↗</b></a>`,'clp');
@@ -1215,6 +1224,9 @@ else{
  const close=()=>{lb.classList.remove('on');if(last)last.focus()};
  lb.querySelector('.x').onclick=close;lb.querySelector('.l').onclick=()=>show(lk-1);lb.querySelector('.r').onclick=()=>show(lk+1);
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+
+ /* Talks: the play button swaps the poster or clip for the talk itself (privacy-enhanced, no related videos at the end) */
+ el.querySelectorAll('.tkp').forEach(b=>b.onclick=()=>{if(ONC){open('https://www.youtube.com/watch?v='+b.dataset.tk);return}const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.tk}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;const v=b.parentNode;v.innerHTML='';v.appendChild(f)});
  /* Method drawings (XL to XS): click one to see the whole row large */
  el.querySelectorAll('.scl').forEach(row=>{const bs=[...row.querySelectorAll('.zim')];bs.forEach((b,k)=>b.onclick=()=>open(bs.map(x=>x.dataset.full),k,b,bs.map(x=>x.querySelector('img').alt)))});
  /* the photos run as one endless strip: drag (or swipe, or scroll sideways) and it glides on with the throw; a click
@@ -1419,6 +1431,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209i"></script>
+<script src="paper.js?v=261209j"></script>
 </body>
 </html>
