@@ -1385,6 +1385,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=28"></script>
+<script src="paper.js?v=29"></script>
 </body>
 </html>
