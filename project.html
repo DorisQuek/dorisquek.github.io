@@ -848,7 +848,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209a">
+<link rel="stylesheet" href="paper.css?v=261209b">
 </head>
 <body>
 <div class="wrap">
@@ -866,9 +866,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209a"></script>
-<script src="less.js?v=261209a"></script>
-<script src="extra.js?v=261209a"></script>
+<script src="more.js?v=261209b"></script>
+<script src="less.js?v=261209b"></script>
+<script src="extra.js?v=261209b"></script>
+<script src="dims.js?v=261209b"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -944,7 +945,7 @@ else{
  const fmHtml=FOC.map(([n,k],i)=>{const c=f[i];if(c==='-')return '';return `<a class="fr${c==='L'?' L':''}" href="research.html#${k}" title="${n}: ${c==='L'?'main focus':c==='s'?'supporting focus':'not a focus'}"><span>${n}</span><i class="${c==='L'?'':c==='s'?'s':'n'}"></i></a>`}).join('');
 
  /* p.joints.top: the cover is a row of the joint films, running; names only on hover */
- const photo=p.joints&&p.joints.top?`<div class="jrow" aria-label="${esc(p.joints.lab)}">${p.joints.items.map(x=>`<figure class="jv" tabindex="0"><video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}${x[2]?': '+esc(x[2].join(', ')):''}"></video><figcaption><b>${esc(x[1])}</b>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</div>`:ph.length?`<div class="ph${p.phFit?' fit':''}" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
+ const photo=p.joints&&p.joints.top?`<div class="jrow" aria-label="${esc(p.joints.lab)}">${p.joints.items.map(x=>`<figure class="jv" tabindex="0"><video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}${x[2]?': '+esc(x[2].join(', ')):''}"></video><figcaption><b>${esc(x[1])}</b>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</div>`:ph.length?`<div class="ph${p.phFit?' fit':''}" id="ph"><img class="main" id="pm" src="${src(p,ph[0])}" alt="${esc(p.n)}">${ph.length>1?`<button type="button" class="nb l" aria-label="Previous photo">‹</button><button type="button" class="nb r" aria-label="Next photo">›</button>`:''}<span class="ct" id="pc">1 / ${ph.length}</span></div>${ph.length>1?`<div class="th" aria-label="All photos">${ph.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}" aria-current="${k?'false':'true'}"><img ${ph.length>1?'data-src':'src'}="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`
   :`<div class="ph empty"><span>${esc(p.photoNote||'Photos to supply')}</span></div>`;
 
  /* credits only: year, place, format and role already show in the header and text */
@@ -967,7 +968,7 @@ else{
  if(D.siteVid)h+=`<section class="sitehero" aria-label="The site"><video data-auto muted loop playsinline preload="none" ${PO(p.id,D.siteVid)} data-src="${U(p.id,D.siteVid,'mp4')}"></video><div class="ov"><span class="lb">The site</span>${D.heads?`<h2 class="hd">${esc(D.heads.site)}</h2>`:''}${D.issue?`<p class="iss">${esc(D.issue)}</p>`:''}</div></section>`;
  const FVV=(p.vid||[]).map(x=>Array.isArray(x)?x:[x,'']),FV=FVV.map(x=>x[0]),FE=(p.ytv||[]).map(x=>Array.isArray(x)?x:[x,'']);
  /* the project's film sits inside the article, after the text (no separate Film section) */
- const filmIn=FV.length?`<figure class="tfilm"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,FILMCUT[p.id]||FV[0],'jpg')}" src="${U(p.id,FILMCUT[p.id]||FV[0],'mp4')}"></video></figure>`:FE.length?`<figure class="tfilm emb">${yt(FE[0][0],FE[0][1])}</figure>`:'';
+ const filmIn=FV.length?`<figure class="tfilm"><video data-auto muted loop playsinline preload="none" poster="${U(p.id,FILMCUT[p.id]||FV[0],'jpg')}" data-src="${U(p.id,FILMCUT[p.id]||FV[0],'mp4')}"></video></figure>`:FE.length?`<figure class="tfilm emb">${yt(FE[0][0],FE[0][1])}</figure>`:'';
  /* every other film of the project also sits in the article, after the first: with sound and controls, loaded only when played */
  {const FVV2=(p.vid||[]).map(x=>Array.isArray(x)?x:[x,'']),big=FV.length?(FILMCUT[p.id]||FV[0]):null;
   var filmRest=[...FVV2.filter(x=>x[0]!==big).map(x=>`<figure class="tfilm more"><video data-auto controls muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}"></video>${x[1]?`<figcaption>${esc(x[1])}</figcaption>`:''}</figure>`),...(FV.length?FE:FE.slice(1)).map(x=>`<figure class="tfilm more emb">${yt(x[0],x[1])}</figure>`)].join('')}
@@ -985,7 +986,7 @@ else{
  const capOf=b=>b.cap?`<figcaption><span class="en">${esc(b.cap)}</span>${b.capz?`<span class="zh" lang="zh-Hans">${esc(b.capz)}</span>`:''}</figcaption>`:'';
  const fig=b=>{const W=/\bwide\b/.test(b.l||'')?' wide':'';
   if(b.v)return `<figure class="sfig sv${W}"><video data-auto muted loop playsinline preload="none" ${PO(p.id,b.v)} data-src="${U(p.id,b.v,'mp4')}"></video>${capOf(b)}</figure>`;
-  if(b.film)return `<figure class="sfig sv wide"><video autoplay muted loop playsinline preload="auto" poster="${U(p.id,b.film,'jpg')}" src="${U(p.id,b.film,'mp4')}"></video>${capOf(b)}</figure>`;
+  if(b.film)return `<figure class="sfig sv wide"><video data-auto muted loop playsinline preload="none" poster="${U(p.id,b.film,'jpg')}" data-src="${U(p.id,b.film,'mp4')}"></video>${capOf(b)}</figure>`;
   if(b.img)return `<figure class="sfig ${b.img.length>1?'two':'one'}${W}">${b.img.map(x=>`<button type="button" class="sim" data-sim="${x}" aria-label="Enlarge photo"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}${capOf(b)}</figure>`;return ''};
  const stFig=b=>{
   if(b.sp){const m=b.sp,pz=[].concat(m.pz||[]);return [].concat(m.p||[]).map((x,i)=>BL(x,pz[i],'p')).join('')+fig(Object.assign({},m,{l:''}))}
@@ -1191,12 +1192,15 @@ else{
  if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
   const strip=document.createElement('div');strip.className='gstrip';strip.setAttribute('aria-label','Photos: drag to browse, click to enlarge');
   const tr=document.createElement('div');tr.className='gtrack';strip.appendChild(tr);
-  const urls=ph.map(x=>src(p,x));const NI=urls.length+(p.galv?1:0);for(let r=0;r<3;r++)urls.forEach((u,k)=>{if(p.galv&&k===1){const g=document.createElement('div');g.className='gv';g.innerHTML=`<video autoplay muted loop playsinline preload="auto" ${PO(p.id,p.galv)} src="${U(p.id,p.galv,'mp4')}"></video>`;g.querySelector('video').addEventListener('loadedmetadata',()=>measure());tr.appendChild(g)}const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label','Photo '+(k+1));if(r)b.tabIndex=-1;b.innerHTML=`<img src="${u}" alt="${r||k?'':esc(p.n)}" draggable="false">`;tr.appendChild(b)});
+  const urls=ph.map(x=>src(p,x));const NI=urls.length+(p.galv?1:0);for(let r=0;r<3;r++)urls.forEach((u,k)=>{if(p.galv&&k===1){const g=document.createElement('div');g.className='gv';g.innerHTML=`<video muted loop playsinline preload="none" ${PO(p.id,p.galv)} data-src="${U(p.id,p.galv,'mp4')}"></video>`;g.querySelector('video').addEventListener('loadedmetadata',()=>measure());tr.appendChild(g)}const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label','Photo '+(k+1));if(r)b.tabIndex=-1;const R=(window.DIMS||{})[p.id+'/'+ph[k]];b.innerHTML=R?`<img data-src="${u}" style="aspect-ratio:${R}" alt="${r||k?'':esc(p.n)}" draggable="false">`:`<img src="${u}" alt="${r||k?'':esc(p.n)}" draggable="false">`;tr.appendChild(b)});
   host.replaceWith(strip);if(thumbs)thumbs.remove();
   let x=0,W=0,v=0,drag=null,moved=false,raf=0;
   const measure=()=>{const n=NI,bs=tr.children;W=bs[n].offsetLeft-bs[0].offsetLeft;if(W>0&&!x)x=-W;put()};
   const wrap=()=>{if(W>0){while(x>-W*.5)x-=W;while(x<-W*1.5)x+=W}};
-  const put=()=>{wrap();tr.style.transform=`translateX(${x}px)`};
+  /* only the photos within about a screen either side of view are fetched; the rest wait as placeholders of the right shape */
+  const near=()=>{const sw=strip.clientWidth||innerWidth;for(const i of tr.querySelectorAll('img[data-src]')){const l=i.parentNode.offsetLeft+x;if(l<sw*1.5&&l+i.parentNode.offsetWidth>-sw*.5){i.src=i.dataset.src;i.removeAttribute('data-src')}}
+   for(const v of tr.querySelectorAll('.gv video')){const l=v.parentNode.offsetLeft+x,on=l<sw&&l+v.parentNode.offsetWidth>0;if(on){if(!v.src)v.src=v.dataset.src;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()}};
+  const put=()=>{wrap();tr.style.transform=`translateX(${x}px)`;near()};
   tr.querySelectorAll('img').forEach(i=>i.addEventListener('load',measure));addEventListener('resize',measure);setTimeout(measure,300);
   const coast=()=>{cancelAnimationFrame(raf);let t0=performance.now();const f=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;x+=v*dt;v*=Math.pow(.05,dt);put();if(Math.abs(v)>10)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
   strip.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelAnimationFrame(raf);drag={x0:e.clientX,s:x,lx:e.clientX,lt:performance.now()};moved=false;v=0;});
@@ -1344,14 +1348,14 @@ else{
   bs.forEach((b,j)=>b.onclick=e=>{if(mv>6){mv=0;return}open(bs.map(x=>x.querySelector('img').src),j,b)})});
  el.querySelectorAll('[data-car]').forEach(cr=>{const it=[...cr.querySelectorAll('.cari')],tb=[...cr.querySelectorAll('[data-ci]')],cc=cr.querySelector('.carc');let k=0;
   const live=i=>it[i].querySelectorAll('iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src')});
-  const go=i=>{k=(i+it.length)%it.length;it.forEach((x,j)=>x.hidden=j!==k);tb.forEach((x,j)=>x.toggleAttribute('aria-current',j===k));tb[k].scrollIntoView({block:'nearest',inline:'nearest'});cc.textContent=`${k+1} / ${it.length}`;live(k)};
+  const pre=j=>it[(j+it.length)%it.length].querySelectorAll('img[loading="lazy"]').forEach(x=>x.loading='eager');const go=i=>{k=(i+it.length)%it.length;pre(k+1);it.forEach((x,j)=>x.hidden=j!==k);tb.forEach((x,j)=>x.toggleAttribute('aria-current',j===k));tb[k].scrollIntoView({block:'nearest',inline:'nearest'});cc.textContent=`${k+1} / ${it.length}`;live(k)};
   tb.forEach((x,j)=>x.onclick=()=>go(j));cr.querySelectorAll('[data-cs]').forEach(x=>x.onclick=()=>go(k+ +x.dataset.cs));
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){live(k);o.disconnect()}},{rootMargin:'300px'}).observe(cr);
   it.forEach(x=>{const u=[...x.querySelectorAll('.carb img')].map(i=>i.src);x.querySelectorAll('.carb').forEach(b=>b.onclick=e=>{e.stopPropagation();open(u,+b.dataset.j,b)})})});
  el.querySelectorAll('.mtl .oth').forEach(b=>b.onclick=e=>{e.stopPropagation();const st=p.steps[+b.dataset.mi]||[],im=Array.isArray(st[3])?st[3]:[];open(im.map(x=>src(p,x)),+(b.dataset.mj||0),b)});
  {const g=el.querySelector('.mtg');if(g){const links=[...g.querySelectorAll('.mtn a')],rs=[...g.querySelectorAll('.mtr')];
   links.forEach(a=>a.onclick=e=>{e.preventDefault();const t=g.querySelector('#m'+a.dataset.mk);t&&t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
-  const up=()=>{let cur=rs[0];rs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)cur=x});links.forEach(a=>a.classList.toggle('on',cur&&a.dataset.mk===cur.dataset.mk))};addEventListener('scroll',up,{passive:true});up()}}
+  const up=()=>{let cur=rs[0];rs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)cur=x});links.forEach(a=>a.classList.toggle('on',cur&&a.dataset.mk===cur.dataset.mk))};{let uq=0;addEventListener('scroll',()=>{if(!uq){uq=1;requestAnimationFrame(()=>{uq=0;up()})}},{passive:true})}up()}}
  el.querySelectorAll('.om .made .oth').forEach(b=>b.onclick=e=>{e.stopPropagation();const st=p.steps[+b.dataset.mi]||[],im=Array.isArray(st[3])?st[3]:[];open(im.map(x=>src(p,x)),+(b.dataset.mj||0),b)});
  el.querySelectorAll('.om .ow:not(.made) .oth').forEach(b=>b.onclick=()=>{const it=(p.list&&p.list.items[+b.dataset.ok])||[],ims=[...(p.list.flow?[].concat((it[2]||{}).dg||[]):[]),...[].concat((it[2]||{}).img||[])];open(ims.map(x=>src(p,x)),+b.dataset.oj,b,(it[2]||{}).caps)});
  el.querySelectorAll('.gm .gi').forEach(b=>b.onclick=()=>open((p.gal||[]).map(x=>src(p,x)),+b.dataset.gk,b));
@@ -1364,7 +1368,7 @@ else{
    fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,800);if(window.ResizeObserver)new ResizeObserver(fit).observe(om)}}
  {const om=el.querySelector('.om');if(om){const links=[...om.querySelectorAll('.omi a')],arts=[...om.querySelectorAll('.ow')];
   links.forEach(a=>a.onclick=e=>{e.preventDefault();const t=om.querySelector('#'+(a.dataset.wk==='made'?'made':'w'+a.dataset.wk));t&&t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
-  const up=()=>{let cur=arts[0];arts.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)cur=x});links.forEach(a=>a.classList.toggle('on',cur&&a.dataset.wk===cur.dataset.wk))};addEventListener('scroll',up,{passive:true});up()}}
+  const up=()=>{let cur=arts[0];arts.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)cur=x});links.forEach(a=>a.classList.toggle('on',cur&&a.dataset.wk===cur.dataset.wk))};{let uq=0;addEventListener('scroll',()=>{if(!uq){uq=1;requestAnimationFrame(()=>{uq=0;up()})}},{passive:true})}up()}}
  /* one gentle arrival for each work and row */
  {const fa=el.querySelectorAll('.om .ow,.gm .gr');if(!still){const fo3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo3.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});fa.forEach(x=>{x.classList.add('fade');fo3.observe(x)})}}
  const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target;if(e.isIntersecting){if(!vd.src)vd.src=vd.dataset.src;if(!still){if(vd.closest('.paper')&&!vd._seen){vd._seen=1;setTimeout(()=>vd.play().catch(()=>{}),900)}else vd.play().catch(()=>{})}}else vd.pause()}),{rootMargin:'200px'});
@@ -1385,6 +1389,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209a"></script>
+<script src="paper.js?v=261209b"></script>
 </body>
 </html>

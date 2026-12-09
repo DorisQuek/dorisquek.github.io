@@ -918,7 +918,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
 .mast2 h1.nm1{font-size:46px!important;line-height:48px!important;letter-spacing:-.02em!important}
 @media (max-width:1099px){.mast2{padding:36px 0 30px!important}.mast2 h1.nm1{font-size:34px!important;line-height:37px!important}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209a">
+<link rel="stylesheet" href="paper.css?v=261209b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neutral-sl" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.14 0 0 0 0  0 0.98 0 0 0  0 0 1.18 0 0  0 0 0 1 0"/></filter><filter id="duo-C" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.063 0.565 0.886"/><feFuncG type="table" tableValues="0.149 0.690 0.933"/><feFuncB type="table" tableValues="0.345 0.631 0.800"/></feComponentTransfer></filter><filter id="duo-U" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.361 0.753 0.949"/><feFuncG type="table" tableValues="0.102 0.541 0.902"/><feFuncB type="table" tableValues="0.078 0.494 0.831"/></feComponentTransfer></filter><filter id="duo-G" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.075 0.561 0.933"/><feFuncG type="table" tableValues="0.251 0.710 0.941"/><feFuncB type="table" tableValues="0.165 0.604 0.824"/></feComponentTransfer></filter><filter id="duo-I" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.175"/><feFuncG type="linear" slope="1.35" intercept="-.175"/><feFuncB type="linear" slope="1.35" intercept="-.175"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.094 0.549 0.933"/><feFuncG type="table" tableValues="0.094 0.545 0.929"/><feFuncB type="table" tableValues="0.086 0.518 0.898"/></feComponentTransfer></filter></svg>
@@ -1354,7 +1354,8 @@ else document.body.classList.add('soft');
  const order=r=>{const n=r.Q.length,seq=r.Q.map((_,k)=>r.Q[(r.s+k)%n]);seq.forEach(id=>{const li=r.LI[id];if(li){r.ol.appendChild(li);li.querySelector('.fy').textContent=li.dataset.y}});
   Object.keys(r.LI).filter(id=>!r.Q.includes(id)).forEach(id=>r.LI[id].remove());tidy(r.fp,r.sl);r.ol.scrollTop=0};
  const payload=async(r,id)=>{if(r.P[id])return r.P[id];const p=await build(id,r.yr(id));if(p)r.P[id]=p;else r.Q=r.Q.filter(x=>x!==id);return p};
- const step=async()=>{if(!wide()||document.hidden)return;for(const r of ROT){if(r.Q.length<2)continue;r.s=(r.s+1)%r.Q.length;
+ const onScr=el=>{const q=el.getBoundingClientRect();return q.bottom>-200&&q.top<innerHeight+200};
+ const step=async()=>{if(!wide()||document.hidden)return;for(const r of ROT){if(r.Q.length<2||!onScr(r.sl))continue;/* only groups on screen change, so hidden ones don't keep downloading video */r.s=(r.s+1)%r.Q.length;
    let a,pa=null;for(let g=0;g<r.Q.length&&!pa;g++){r.s=r.s%r.Q.length;a=r.Q[r.s];pa=await payload(r,a)}
    let b,pb=null;if(r.small)for(let g=0;g<r.Q.length&&!pb;g++){b=r.Q[(r.s+1)%r.Q.length];if(b===a)break;pb=await payload(r,b)}
    if(pa)put(r.big,pa);if(r.small&&pb&&b!==a)put(r.small,pb);order(r);
@@ -1376,7 +1377,7 @@ else document.body.classList.add('soft');
   if(!('IntersectionObserver' in window)){els.forEach(run);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});els.forEach(el=>io.observe(el))};
  setTimeout(arm,800)})();
 </script>
-<script src="paper.js?v=261209a"></script>
+<script src="paper.js?v=261209b"></script>
 <script>/* phones: the Scroll hint steps aside once the visitor has started scrolling, so it never sits on a heading */
 (function(){var pk=document.getElementById('peek');if(!pk)return;var f=function(){pk.classList.toggle('away',scrollY>60)};addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>
