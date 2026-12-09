@@ -192,7 +192,9 @@ window.LESS=[
  hero:'p02',gal:['l01','l02','l03','l04','l05','l06','l07','l08'],galWas:['p01','p02','p03','p04','p05','p06','p07','p08','p09'],dia:['d00','d01','d02'],loop:'v10',
  clips:[['c01','Along the river to the log stacks'],['c02','Pressing the charcoal mix into a mould, London'],['c03','Shaping a hand-pressed block, London'],['c04','A block in the compression test']]},
 
-{id:'reel-life',keepSteps:1,proc:['Six trades', 'Anchovy', 'Boat making', 'XL to XS'],colllab:'reel-life',n:'Reel Life Archival',zh:'沿海档案',y:'2023 – 26',place:'Pangkor Island, Perak · Kuala Sepetang, Perak',fmt:'Digital archive · Fieldwork',plat:['Colllab'],role:'Curator',partners:'UCSI SABE (Architecture Design Studio 3 · Interior Architecture Design 5) · Kim Guan Fishery · Hoo Huat Boat Builder',
+{id:'reel-life',keepSteps:1,
+ /* which stages used which method (a method can serve several): 01 photo/video, 02 interviews, 03 ethnography, 04 measured drawings, 05 spatial visualisation, 06 materiality */
+ methodStage:[[0,1,2],[0,1,2],[0,2],[1,2],[1],[1,2]],proc:['Six trades', 'Anchovy', 'Boat making', 'XL to XS'],colllab:'reel-life',n:'Reel Life Archival',zh:'沿海档案',y:'2023 – 26',place:'Pangkor Island, Perak · Kuala Sepetang, Perak',fmt:'Digital archive · Fieldwork',plat:['Colllab'],role:'Curator',partners:'UCSI SABE (Architecture Design Studio 3 · Interior Architecture Design 5) · Kim Guan Fishery · Hoo Huat Boat Builder',
  quote:'“Until now, we are the third generation, and we are lacking people who want to help continue the industry.” Yu Lai, master boatbuilder',
  p1:'Reel Life Archival documents Malaysia’s coastal industries and the labour, trade and ecology behind them, through interviews, photography, mapping, film and measured drawings. The name holds three reels at once: the fishing reel, the film reel and real life.',
  p2:'It began on Pangkor in 2023, where young people are leaving the trades the island grew on. It led to the Unreel Pangkor living museums, and the method has since moved to the charcoal kilns of Kuala Sepetang.',
