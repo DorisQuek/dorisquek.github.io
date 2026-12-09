@@ -706,6 +706,7 @@ section.s.mkw>.mkfx{grid-column:1/-1;margin-top:28px}
 .txt .pstg .a{display:block;font:400 10px/1.4 "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:4px}
 .txt .pstg b{display:block;font:600 17px/1.35 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin-bottom:4px}
 .txt .pstg p{font:400 14.5px/1.6 "IBM Plex Serif","Noto Sans TC",Georgia,serif;margin:0;max-width:none}
+.txt .pstg p.sx{margin-top:8px;font-size:13.5px;color:var(--ink2,#444)}
 .txt .pin{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin:0 0 12px}
 .txt .pin img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .35s}
 .txt .pin .k{position:absolute;right:8px;bottom:8px;font:400 10px/1 "IBM Plex Mono",monospace;color:#fff;background:rgba(0,0,0,.55);padding:4px 6px}
@@ -898,7 +899,7 @@ else{
   var filmRest=[...FVV2.filter(x=>x[0]!==big).map(x=>`<figure class="tfilm more"><video data-auto controls muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}"></video>${x[1]?`<figcaption>${esc(x[1])}</figcaption>`:''}</figure>`),...(FV.length?FE:FE.slice(1)).map(x=>`<figure class="tfilm more emb">${yt(x[0],x[1])}</figure>`)].join('')}
  /* PROCESS IN THE ARTICLE: the stages follow the text in the same column; each stage keeps its own photos */
  const PP=photos(p).filter(x=>x!==ph[0]),stSet=(s,i)=>Array.isArray(s[3])?s[3]:s[3]==='-'?[]:[s[3]||(PP.length?PP[i%PP.length]:'')].filter(Boolean);
- const procIn=(p.steps&&p.steps.length)?`<div class="pstgs"><h3 class="ph3">Process<small>${p.steps.length} stages</small></h3>${p.steps.map((s,i)=>{const st=stSet(s,i);return `<div class="pstg${st.length?'':' np'}" data-si="${i}">${st.length?`<button type="button" class="pin" data-pin="${i}" aria-label="Enlarge: ${esc(s[1])}"><img src="${src(p,st[0])}" alt="" loading="lazy">${st.length>1?`<span class="k">1 / ${st.length}</span>`:''}</button>`:''}<div class="pt"><span class="a">${s[0]}</span><b>${s[1]}</b>${s[2]?`<p>${s[2]}</p>`:''}</div></div>`}).join('')}</div>`:'';
+ const procIn=(p.steps&&p.steps.length)?`<div class="pstgs"><h3 class="ph3">Process<small>${p.steps.length} stages</small></h3>${p.steps.map((s,i)=>{const st=stSet(s,i);return `<div class="pstg${st.length?'':' np'}" data-si="${i}">${st.length?`<button type="button" class="pin" data-pin="${i}" aria-label="Enlarge: ${esc(s[1])}"><img src="${src(p,st[0])}" alt="" loading="lazy">${st.length>1?`<span class="k">1 / ${st.length}</span>`:''}</button>`:''}<div class="pt"><span class="a">${s[0]}</span><b>${s[1]}</b>${s[2]?`<p>${s[2]}</p>`:''}${s[4]&&s[4].p?[].concat(s[4].p).map(x=>`<p class="sx">${x}</p>`).join(''):''}</div></div>`}).join('')}</div>`:'';
  /* STORY: when a project has p.story, the page is one article: subheads, paragraphs, and the process told in the text,
     with its clips (first choice) and photos (second) set between the paragraphs */
  /* BILINGUAL: a story block may carry Chinese beside its English (zh, hz, capz, tz, pz). Paragraphs and headings run as
@@ -975,7 +976,7 @@ else{
    const vid=ci<C.length&&k%2===0?C[ci++]:null;
    const fig=vid?`<figure class="mfi ${side}"><video data-auto muted loop playsinline preload="none"${PO(p.id,vid[0])} data-src="${U(p.id,vid[0],'mp4')}"></video>${vid[1]?`<figcaption>${esc(vid[1])}</figcaption>`:''}</figure>`:im.length?`<figure class="mfi ${side}"><button type="button" class="oth" data-mi="${k}" aria-label="Enlarge photo"><img src="${src(p,im[0])}" alt="" loading="lazy"></button></figure>`:'';
    const thumbs=im.slice(vid?0:1,vid?3:4).map((x,j)=>`<button type="button" class="oth" data-mi="${k}" data-mj="${j+(vid?0:1)}" aria-label="Enlarge photo"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('');
-   return `<div class="mst">${fig}<p><span class="d">${s[0]}</span> <b>${s[1]}.</b> ${s[2]||''}.</p>${thumbs?`<div class="mth">${thumbs}</div>`:''}</div>`}).join('')};
+   return `<div class="mst">${fig}<p><span class="d">${s[0]}</span> <b>${s[1]}.</b> ${s[2]||''}.</p>${s[4]&&s[4].p?[].concat(s[4].p).map(x=>`<p class="msx">${x}</p>`).join(''):''}${thumbs?`<div class="mth">${thumbs}</div>`:''}</div>`}).join('')};
  /* OUTCOMES: a catalogue. The works come first, each with its moving image set into its words; a contents list stays in view on the left; how they were made follows as one strip */
  /* CATALOGUE ENTRIES: a project's own list of works when it has one; otherwise its written story by section, its process stages,
     or its captioned clips; named for its main focus (Participatory process, Curatorial medium, …) */
