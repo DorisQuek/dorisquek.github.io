@@ -925,6 +925,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .mtl .mtg.many{overflow:hidden}
 .xlt{max-width:68ch;margin:0 0 26px;font:400 16px/1.6 "IBM Plex Serif",serif}
 @media (max-width:760px){.rlx .rltop{grid-template-columns:1fr;gap:18px}.rl6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gban{margin:0;background:#141631}.gban img{display:block;width:100%;height:auto}
 /* go to the project's own site: a small pulsing dot draws the eye */
 .gos{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:22px}
 .gosite{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #121212;font:500 13px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#121212;text-decoration:none;background:#fff}
@@ -946,7 +947,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209r">
+<link rel="stylesheet" href="paper.css?v=261209s">
 </head>
 <body>
 <div class="wrap">
@@ -964,10 +965,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209r"></script>
-<script src="less.js?v=261209r"></script>
-<script src="extra.js?v=261209r"></script>
-<script src="dims.js?v=261209r"></script>
+<script src="more.js?v=261209s"></script>
+<script src="less.js?v=261209s"></script>
+<script src="extra.js?v=261209s"></script>
+<script src="dims.js?v=261209s"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1007,7 +1008,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209r`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209s`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1376,7 +1377,9 @@ else{
  el.querySelectorAll('.scl').forEach(row=>{const bs=[...row.querySelectorAll('.zim')];bs.forEach((b,k)=>b.onclick=()=>open(bs.map(x=>x.dataset.full),k,b,bs.map(x=>x.querySelector('img').alt)))});
  /* the photos run as one endless strip: drag (or swipe, or scroll sideways) and it glides on with the throw; a click
     without dragging opens that photo large */
- if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
+ /* a page with a banner shows that one still image across the top instead of the photo strip (Duologue: the eight speakers) */
+ if(p.banner&&el.querySelector('#ph')){const host=el.querySelector('#ph');host.innerHTML=`<figure class="gban"><img src="${U(p.id,p.banner[0],'jpg')}" alt="${esc(p.banner[1]||'')}"></figure>`;const th=el.querySelector('.th');if(th)th.remove()}
+ else if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
   const strip=document.createElement('div');strip.className='gstrip';strip.setAttribute('aria-label','Photos: drag to browse, click to enlarge');
   const tr=document.createElement('div');tr.className='gtrack';strip.appendChild(tr);
   const urls=ph.map(x=>src(p,x));const NI=urls.length+(p.galv?1:0);for(let r=0;r<3;r++)urls.forEach((u,k)=>{if(p.galv&&k===1){const g=document.createElement('div');g.className='gv';g.innerHTML=`<video muted loop playsinline preload="none" ${PO(p.id,p.galv)} data-src="${U(p.id,p.galv,'mp4')}"></video>`;g.querySelector('video').addEventListener('loadedmetadata',()=>measure());tr.appendChild(g)}const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label','Photo '+(k+1));if(r)b.tabIndex=-1;const R=(window.DIMS||{})[p.id+'/'+ph[k]];b.innerHTML=R?`<img data-src="${u}" style="aspect-ratio:${R}" alt="${r||k?'':esc(p.n)}" draggable="false">`:`<img src="${u}" alt="${r||k?'':esc(p.n)}" draggable="false">`;tr.appendChild(b)});
@@ -1576,6 +1579,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209r"></script>
+<script src="paper.js?v=261209s"></script>
 </body>
 </html>
