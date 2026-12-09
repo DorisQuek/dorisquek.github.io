@@ -14,15 +14,8 @@
   padding-bottom:8px;border-bottom:var(--hair)}
 
 
-/* photo strip: each photo is a mounted plate with its number underneath */
-.gstrip{padding:6px 0 4px}
-.gstrip .gtrack button{position:relative;background:#fff!important;padding:var(--pm) var(--pm) calc(var(--pm) + 18px)!important;
-  box-shadow:0 0 0 .5px #cfcfca;transition:transform .35s cubic-bezier(.3,.7,.3,1),box-shadow .35s}
-.gstrip .gtrack button::after{content:attr(aria-label);position:absolute;left:var(--pm);bottom:calc(var(--pm) - 1px);
-  font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--crop)}
-@media (hover:hover){
-  .gstrip:not(.drag) .gtrack button:hover{transform:translateY(-3px);box-shadow:0 0 0 .5px #bdbdb7,var(--lift)}
-}
+/* photo strip: plain photos side by side, no frame and no numbers (Doris, 9 Dec 2026) */
+.gstrip .gtrack button{background:none!important;padding:0!important;box-shadow:none}
 
 /* sections are spreads: a hairline instead of the heavy rule (page numbers removed 8 Dec) */
 #page section.s{position:relative;border-top:var(--hair)!important}
