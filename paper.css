@@ -531,3 +531,6 @@
 #page .bapair figcaption b{font:500 11px/1.55 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#121212;margin-right:6px}
 @media (max-width:760px){#page .bapair .barow{grid-template-columns:1fr;gap:20px}}
 @media (prefers-reduced-motion:reduce){#page .carts .wxb-seq,#page .carts .wxb-seq img{transition:none}}
+/* long credit lists fold (9 Dec 2026) */
+.pp-note details.ppcr{margin:0 0 6px}.pp-note details.ppcr summary{list-style:none;cursor:pointer}.pp-note details.ppcr summary::-webkit-details-marker{display:none}
+.pp-note details.ppcr summary b{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:2px}.pp-note details.ppcr[open] summary b{display:none}.pp-note details.ppcr p{margin:0}
