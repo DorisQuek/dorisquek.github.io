@@ -104,13 +104,13 @@
       t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(function(){cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));upd()},120)},{passive:true});
       upd();
     });
-    /* sliders and carousels: a lazy picture off to the side waits until it is on screen, so sliding sideways showed blank frames.
-       Once a slider comes near the screen, fetch all its pictures */
-    (function(){var ts=document.querySelectorAll('#page .pp-trk,#page .ctyr,#page .carw,#page .zpl');if(!ts.length)return;
-      var go=function(t){[].forEach.call(t.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';if(!i.complete){var u=i.src;i.removeAttribute('src');i.src=u}})};
-      if(!('IntersectionObserver' in window)){[].forEach.call(ts,go);return}
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{rootMargin:'800px 0px'});
-      [].forEach.call(ts,function(t){io.observe(t)})})();
+    /* sliders: a lazy picture off to the side waits until it is on screen, so sliding sideways showed blank frames.
+       Fetch only the pictures within about two frames of where the visitor is, and only once the slider is near the screen */
+    (function(){var ts=document.querySelectorAll('#page .pp-trk,#page .ctyr');if(!ts.length||!('IntersectionObserver' in window))return;
+      var near=function(t){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.loading='eager';io.unobserve(e.target)}})},{root:t,rootMargin:'0px 200% 0px 200%'});
+        [].forEach.call(t.querySelectorAll('img[loading="lazy"]'),function(i){io.observe(i)})};
+      var out=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near(e.target);out.unobserve(e.target)}})},{rootMargin:'600px 0px'});
+      [].forEach.call(ts,function(t){out.observe(t)})})();
     /* level the two pages: when only one side has a caption line under its last picture, even it out
        so the pictures themselves end on the same line */
     var level=function(){
