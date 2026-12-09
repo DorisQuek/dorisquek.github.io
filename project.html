@@ -892,7 +892,8 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .rzp,.rzm span{font:400 13px/1 Inter,sans-serif}
 .rzp{display:flex;flex-wrap:wrap;gap:6px}
 .rzp span,.rzm span{display:inline-block;padding:6px 9px;border:.5px solid #121212;background:#fff;white-space:nowrap}
-.rzp span{transition:opacity .6s .9s,border-color .6s .9s}.rzp span:not(.used){opacity:.35;border-style:dashed}
+.rzp span{transition:opacity .6s .9s,border-color .6s .9s}.rzp span:not(.used):not(.ed){opacity:.35;border-style:dashed}
+.rzp span.ed{border-style:double;border-width:3px}.rzp span.ed small{margin-left:6px;font:400 10px/1 "IBM Plex Mono",monospace;text-transform:uppercase;color:#55554f}
 .rzm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .rzm div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid #121212;padding-top:10px}
 .rzm b{font:500 14px/1.3 "IBM Plex Serif",serif;min-height:2.6em}
@@ -927,7 +928,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209m">
+<link rel="stylesheet" href="paper.css?v=261209n">
 </head>
 <body>
 <div class="wrap">
@@ -945,10 +946,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209m"></script>
-<script src="less.js?v=261209m"></script>
-<script src="extra.js?v=261209m"></script>
-<script src="dims.js?v=261209m"></script>
+<script src="more.js?v=261209n"></script>
+<script src="less.js?v=261209n"></script>
+<script src="extra.js?v=261209n"></script>
+<script src="dims.js?v=261209n"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -988,7 +989,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209m`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209n`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1232,7 +1233,7 @@ else{
  if(p.texts)h+=S('Six texts',esc(p.textsBy||''),`<ol class="full rzt">${p.texts.map(([t,z,w,x],i)=>{const ps=x.split(/\n\n/);return `<li><details><summary><span>${String(i+1).padStart(2,'0')}</span><b>${esc(t)}<i lang="zh-Hant">${esc(z)}</i></b><em>${esc(w)}</em><p>${esc(ps[0].split(/(?<=\.)\s/)[0])}</p><u>Read the text</u></summary>${ps.map(q=>`<p>${esc(q)}</p>`).join('')}</details></li>`}).join('')}</ol>${p.book?`<p class="full mlab">${esc(p.book.lab)}</p><div class="full rzb">${Array.from({length:p.book.n},(_,k)=>{const f=p.book.pre+String(k+1).padStart(2,'0');return `<button type="button" data-full="${U(p.id,f,'jpg')}"><img src="${U(p.id,f,'jpg')}" alt="Booklet page ${k+1}" loading="lazy"></button>`}).join('')}</div>`:''}`,'rzx');
  if(p.teams&&p.works){const tm=p.teams,al=tm.alias||{},key=n=>(al[n]||n).toLowerCase(),inPool=new Set(tm.pool.map(key));
   h+=S('Who made which work','',`<figure class="full rzd"><button type="button" class="zim" data-full="${U(p.id,tm.dia[0],tm.dia[1])}"><img src="${U(p.id,tm.dia[0],tm.dia[1])}" alt="${esc(tm.dia[2])}" loading="lazy"></button><figcaption>${esc(tm.dia[2])}. The final teams were shuffled from this, with new members joining.</figcaption></figure>
-  <div class="full rzs"><p class="mlab">The first list · ${tm.pool.length} names</p><div class="rzp">${tm.pool.map(n=>`<span data-k="${esc(key(n))}">${esc(n)}</span>`).join('')}</div>
+  <div class="full rzs"><p class="mlab">The first list · ${tm.pool.length} names</p><div class="rzp">${tm.pool.map(n=>(tm.editors||[]).includes(n)?`<span class="ed" data-k="${esc(key(n))}">${esc(n)}<small>editor</small></span>`:`<span data-k="${esc(key(n))}">${esc(n)}</span>`).join('')}</div>
   <p class="mlab">The six teams <button type="button" class="rzgo">Shuffle again ↻</button><small><i class="nw"></i> new member</small></p>
   <div class="rzm">${p.works.map(([t,,,,,a])=>`<div><b>${esc(t)}</b>${a.split(' · ').map(n=>`<span data-k="${esc(key(n))}"${inPool.has(key(n))?'':' class="nw"'}>${esc(n)}</span>`).join('')}</div>`).join('')}</div></div>`,'rzw');
   h+=S('Six works','one for each text · Asia MoMA, Taichung',`<div class="full rzg">${p.works.map(([t,z,f,v,d,a,w,m],k)=>`<article><div class="m">${v?`<video data-auto muted loop playsinline preload="none" poster="${U(p.id,f,'jpg')}" src="${U(p.id,f,'mp4')}"></video>`:`<img src="${U(p.id,f,'jpg')}" alt="${esc(t)}" loading="lazy">`}</div><p class="no">${String(k+1).padStart(2,'0')}</p><h3>${esc(t)} <span lang="zh-Hant">${esc(z)}</span></h3><p>${esc(d)}</p><dl>${m?`<dt>Medium</dt><dd>${esc(m)}</dd>`:''}<dt>Artists</dt><dd>${esc(a)}</dd><dt>With</dt><dd>${esc(w)}</dd></dl></article>`).join('')}</div>`,'rzk')}
@@ -1508,6 +1509,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209m"></script>
+<script src="paper.js?v=261209n"></script>
 </body>
 </html>
