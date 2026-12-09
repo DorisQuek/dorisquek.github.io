@@ -961,6 +961,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 .rlvt figure{margin:0}.rlvt video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}.rlvt figcaption{font-size:12px;color:#55554f;margin-top:6px}
 .rlvt{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;margin-top:28px!important}
 @media (max-width:760px){.otc{grid-template-columns:1fr 1fr}}
+.rlx.fit .rlst img{object-fit:contain;background:#fff}
 .xlt{max-width:68ch;margin:0 0 26px;font:400 16px/1.6 "IBM Plex Serif",serif}
 @media (max-width:760px){.rlx .rltop{grid-template-columns:1fr;gap:18px}.rl6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .gban{margin:0;background:#141631}.gban img{display:block;width:100%;height:auto}
@@ -988,7 +989,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209zg">
+<link rel="stylesheet" href="paper.css?v=261209zh">
 </head>
 <body>
 <div class="wrap">
@@ -1006,10 +1007,10 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209zg"></script>
-<script src="less.js?v=261209zg"></script>
-<script src="extra.js?v=261209zg"></script>
-<script src="dims.js?v=261209zg"></script>
+<script src="more.js?v=261209zh"></script>
+<script src="less.js?v=261209zh"></script>
+<script src="extra.js?v=261209zh"></script>
+<script src="dims.js?v=261209zh"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1049,7 +1050,7 @@ const DIAG={keramatWas:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209zg`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209zh`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1238,7 +1239,7 @@ else{
     if(b.v)cur.c.push(b.v);if(b.film)cur.c.push(b.film)});add();p._synth='story'}
   else if((p.steps||[]).length&&!p.tl){let ci=0;const own=p.steps.some(s=>s[4]);p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),T=s[4],c=own?[].concat((T&&T.clip)||[]):ci<CL.length?[CL[ci++][0]]:[];
     /* a step may carry its own part of the story and its own clips: s[4] = {p:[paragraphs], clip:[ids]} */
-    items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c,six:T&&T.six,film:T&&T.film,slide:T&&T.slide,vids:T&&T.vids,hb:T&&T.hb,igs:T&&T.igs,html:T&&T.p?(s[2]?`<p>${s[2]}</p>`:'')+[].concat(T.p).map(x=>`<p>${x}</p>`).join(''):undefined}])});
+    items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c,six:T&&T.six,film:T&&T.film,slide:T&&T.slide,vids:T&&T.vids,hb:T&&T.hb,igs:T&&T.igs,fit:T&&T.fit,html:T&&T.p?(s[2]?`<p>${s[2]}</p>`:'')+[].concat(T.p).map(x=>`<p>${x}</p>`).join(''):undefined}])});
    if(!own)while(ci<CL.length&&items.length){items[(ci)%items.length][2].clip.push(CL[ci][0]);ci++}p._synth='steps';p._own=own}
   else{CL.filter(c=>c[1]).forEach(c=>items.push([c[1],'',{clip:[c[0]]}]));const rest=CL.filter(c=>!c[1]).map(c=>c[0]);
    items.push([items.length?'More of the work':'The work','',{img:(p.gal||[]).slice(0,12),clip:rest.slice(0,1)}]);if(rest.length>1)items[items.length-1][2].more=rest.slice(1);p._synth='clips'}
@@ -1270,7 +1271,7 @@ else{
      /* m.hb: a handbook or drawing set as a strip of pages to scroll or drag through; a click opens the page large */
      const HB=m.hb?`<div class="rlhb"><p class="label">${esc(m.hb.t||'')}</p><div class="rlhs" data-hs>${Array.from({length:m.hb.n},(_,j)=>`<button type="button" data-hj="${j}" aria-label="Page ${j+1}"><img src="${U(p.id,m.hb.pre+String(j+1).padStart(2,'0'),'jpg')}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div></div>`:'';
      const IG=m.igs?`<ul class="rlig">${m.igs.map(([id,t])=>`<li><a href="${/^https?:/.test(id)?id:`https://www.instagram.com/p/${id}/`}" target="_blank" rel="noopener noreferrer">${esc(t)} <em>↗</em></a></li>`).join('')}</ul>`:'';
-     return `<article class="ow rlx" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3><div class="rltop"><div class="rltx">${p._MS?`<div class="rlmm"><span class="label">Methods</span>${p._MS(k)}</div>`:''}${D}${IG}</div>${SL}</div>${SX}${FM}${VS}${HB}</article>`}
+     return `<article class="ow rlx${m.fit?' fit':''}" id="w${k}" data-wk="${k}"><h3 class="owh"><span class="d">${String(k+1).padStart(2,'0')}${m.date?' · '+m.date:''}</span>${s[0]}</h3><div class="rltop"><div class="rltx">${p._MS?`<div class="rlmm"><span class="label">Methods</span>${p._MS(k)}</div>`:''}${D}${IG}</div>${SL}</div>${SX}${FM}${VS}${HB}</article>`}
     /* m.col: the poster with the words on the left, the films running down a column on the right that scrolls;
        m.films: the project's own films (with sound, controls) in that column; m.big: one film shown large under the spread */
     const PST=`<figure class="mclip oim ${k%2?'l':'r'}"><button type="button" class="oth" data-ok="${k}" data-oj="0" aria-label="Enlarge poster"><img src="${src(p,ims[0])}" alt="" loading="lazy"></button></figure>`;
@@ -1658,6 +1659,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209zg"></script>
+<script src="paper.js?v=261209zh"></script>
 </body>
 </html>
