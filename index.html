@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* phones: in the small strip tiles keep only the project name; the year and place crowd the title (9 Dec 2026) */
+@media (max-width:699px){#stage .slide .tile.mxt .ct small{display:none}#stage .slide .tile.mxt .ct b{font-size:12px;line-height:1.15}}
+@media (max-width:699px){.peek.away{opacity:0;pointer-events:none;transform:translate(-50%,12px)}}
+</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -344,7 +347,7 @@ h1 span,h1 .zh{font-weight:500}
 .tile img,.tile video{opacity:1!important}
 .tile{outline:0 solid var(--hi);transition:outline-width .2s}
 @media (max-width:1099px){
- .slide .tile{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
+ .slide .tile:not(.mxt){position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
  .rh{display:none}
  .slide{position:relative}.slide.on{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .slide .t0{grid-column:1/3;aspect-ratio:16/9}.slide .t1,.slide .t2{aspect-ratio:4/3}
@@ -930,7 +933,6 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
-  <a href="new-home.html" class="nhp" style="position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%);writing-mode:vertical-rl;background:#f3ff00;color:#121212;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:14px 9px;border:1.5px solid #121212;border-right:0;text-decoration:none">New homepage →</a>
 
 
   <header class="mast2"><h1 class="nm1" aria-label="Doris Quek">Doris Quek</h1><p class="role rl3">Architect · Educator · Curator</p><p class="role sw"><b>Selected works, 2012–2026</b></p></header>
@@ -1375,4 +1377,6 @@ else document.body.classList.add('soft');
  setTimeout(arm,800)})();
 </script>
 <script src="paper.js?v=261209a"></script>
+<script>/* phones: the Scroll hint steps aside once the visitor has started scrolling, so it never sits on a heading */
+(function(){var pk=document.getElementById('peek');if(!pk)return;var f=function(){pk.classList.toggle('away',scrollY>60)};addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>
