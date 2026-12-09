@@ -847,8 +847,14 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
+/* Colllab process bar: the stages in one line, the whole bar opens the project on Colllab's site */
+.clbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 18px;border:1px solid #121212;color:inherit;text-decoration:none;transition:background .2s}
+.clbar ol{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+.clbar li span{font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-right:6px}
+.clbar b{font-weight:500;font-size:14px;white-space:nowrap}
+@media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209f">
+<link rel="stylesheet" href="paper.css?v=261209g">
 </head>
 <body>
 <div class="wrap">
@@ -866,10 +872,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209f"></script>
-<script src="less.js?v=261209f"></script>
-<script src="extra.js?v=261209f"></script>
-<script src="dims.js?v=261209f"></script>
+<script src="more.js?v=261209g"></script>
+<script src="less.js?v=261209g"></script>
+<script src="extra.js?v=261209g"></script>
+<script src="dims.js?v=261209g"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -909,7 +915,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209f`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209g`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -922,6 +928,8 @@ const p=BYID[id];
    three photos and the key facts here, and leaves the full story, team lists and process to Colllab's page */
 const CLB=p&&p.colllab?'https://colllab-my.github.io/#'+p.colllab:'';
 if(p&&CLB)p.links=[['Full story on Colllab',CLB],...(p.links||[])];
+/* Colllab projects keep a general description here; their process is one bar that opens Colllab's page (steps kept as stepsWas) */
+if(p&&CLB&&p.proc){p.stepsWas=p.steps;delete p.steps;delete p.tl}
 if(p&&p.card){['steps','more','list','clips','dia','dogw','wall','byName'].forEach(k=>delete p[k]);p.gal=(p.gal||[]).slice(0,3);p.credits=(p.credits||[]).filter(c=>!/^(Team|Volunteers|Photos|Project leader)$/i.test(c[0]))}
 /* PAGE MODES (trial): some projects are told by what came out of them (outcomes), some by the range of work (gallery) */
 /* every project page now uses the catalogue layout first made for Cosmicomic Toyscape */
@@ -1148,6 +1156,7 @@ else{
  if(false&&D.stats)h+=S('The build','',`<div class="kst">${D.heads?`<h3 class="hd">${esc(D.heads.build)}</h3>`:''}${D.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,'kit');
 
  if(p.case&&p.case.items&&p.case.items.length)h+=S(esc(p.case.lab||'Why it matters'),'',`<div class="full rows case">${p.case.items.map((s,k)=>`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>`).join('')}</div>`);
+ if(CLB&&p.proc)h+=S('Process','on Colllab',`<a class="full clbar" href="${CLB}" target="_blank" rel="noopener noreferrer"><ol>${p.proc.map((x,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${esc(x)}</li>`).join('')}</ol><b>Full process on Colllab ↗</b></a>`,'clp');
  if(false&&p.steps&&p.steps.length){const pp=photos(p).filter(x=>x!==ph[0]);h+=S('Process',`${p.steps.length} stages`,`<div class="full stg" style="--n:${p.steps.length>3&&p.steps.length%3===0?3:p.steps.length>6?Math.ceil(p.steps.length/2):p.steps.length}">${p.steps.map((s,i)=>{const set=Array.isArray(s[3])?s[3]:null,im=set?set[0]:(s[3]==='-'?'':(s[3]||(pp.length?pp[i%pp.length]:'')));return `<div class="sc">${set?`<button type="button" class="si" data-st="${i}" aria-label="${esc(s[1])}: ${set.length} photos"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy">${set.length>1?`<span class="k">1/${set.length}</span>`:''}</button>`:im?`<span class="si"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"></span>`:`<span class="si e${s[3]==='-'?' blk':''}"></span>`}<span class="a">${s[0]}</span><span class="b">${s[1]}</span><span class="c">${s[2]||''}</span></div>`}).join('')}</div>`,'wide')}
  const ZF=p.list&&p.list.flow,ZI=s=>{const m=s[2]||{};return [...[].concat(m.dg||[]),...(m.img||[])]};
  /* ZONES AS AN ARTICLE: one centred column; each zone's heading and text flow straight into its drawings and two photos */
@@ -1395,6 +1404,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209f"></script>
+<script src="paper.js?v=261209g"></script>
 </body>
 </html>
