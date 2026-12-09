@@ -18,6 +18,8 @@
   /* credits: organisations join "With"; every person credited is listed under Place, by name, in alphabetical order.
      Text still to confirm is left out; Doris herself is not listed on her own site. */
   var cr=[].concat(p.credits||[]).map(function(c){return [c[0],c[1],1]});
+  /* a short card (card:1) leaves the team lists to Colllab's page */
+  if(p.card)cr=cr.filter(function(c){return !/^(team|volunteers|photos|project leader)$/i.test(String(c[0]).trim())});
   if(!cr.length&&p.credit)String(p.credit).split(/<b>/).forEach(function(seg){var m=seg.split('</b>');if(m.length>1)cr.push([m[0],m[1]]);else if(seg.trim())cr.push(['With',seg,1])});
   /* in a credits list "With" means organisations; in a one-line credit after the hosts it introduces the people */
   var ORG=function(c){var l=String(c[0]).trim();return /^(partners?|supported by|hosted by|venue( sponsor)?|sponsors?|course|client|design|curation|installation|materials|initiator|collaborators|community|event by|organi[sz]ed by|organi[sz]ers?|in collaboration)/i.test(l)||(c[2]&&/^with$/i.test(l))};
@@ -43,7 +45,8 @@
     if(document.querySelector('.pp-note'))return true;
     if(rows.length){
       var n=document.createElement('aside');n.className='pp-note';n.setAttribute('aria-label','Notes');
-      n.innerHTML=rows.map(function(r){return '<p><span>'+r[0]+'</span>'+esc(r[1])+'</p>'}).join('');
+      n.innerHTML=rows.map(function(r){return '<p><span>'+r[0]+'</span>'+esc(r[1])+'</p>'}).join('')
+        +(p.colllab?'<p><span>Colllab</span><a class="u" href="https://colllab-my.github.io/#'+esc(p.colllab)+'" target="_blank" rel="noopener noreferrer">'+(p.card?'Full story, team and process':'Project page')+' on Colllab ↗</a></p>':'');
       lede.parentNode.insertBefore(n,lede);
     }
     var two=document.querySelector('#page .omb > .otx');

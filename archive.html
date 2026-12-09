@@ -492,8 +492,8 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle c
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.6 12.2H1.4Z M7 1.8V12.2"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
 </script>
-<script src="more.js?v=261209b"></script>
-<script src="less.js?v=261209b"></script>
+<script src="more.js?v=261209d"></script>
+<script src="less.js?v=261209d"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -521,12 +521,13 @@ const P=[
 ['Eco-Material × Water Workshop','','2026',2026,'Workshop','UCSI','UCSI','s--L-','cycu-eco-materiality'],
 ['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','LL---','creative-archival'],
 ['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','-LsLs','reimagining-charcoal'],
-['Gap_Space.Pasar','','2025',2025,'Workshop','Colllab','Colllab','sL-sL','gap-space'],
+['Gap_Space.Pasar','','2024–26',2025,'Workshop','Colllab','Colllab','sL-sL','gap-space'],
 ['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','L--LL','hands-together'],
 ['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','L----','light-up-sinderut'],
 ['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','s--LL','barely-grounded'],
 ['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','s--LL','symphony-pavilion'],
 ["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','L----','shoka'],
+['Reel Life Archival','沿海档案','2023–26',2023,'Research Digital','Colllab','Colllab','sLL--','reel-life'],
 ['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LLssL','unreel'],
 ['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','s--LL','living-museum-studio'],
 ['Body Architecture','','2022–23',2022,'Studio Digital','UCSI','UCSI','--Ls-','body-architecture'],
@@ -542,6 +543,7 @@ const P=[
 ['Lukis Siang Malam','','2020',2020,'Workshop','UCSI','UCSI','-L---','lukis-siang-malam'],
 ['Temu Tamu Timun','','2020–21',2020,'Exhibition Workshop','UCSI','UCSI','-L---','temu-tamu-timun'],
 ['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','L--LL','keramat'],
+['Duologue','','2020–21',2021,'Digital','Colllab','Colllab','s-L--','duologue'],
 ['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','L--LL','public-plays'],
 ['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','Independent','Independent','-LL--','pasal-pasar'],
 ['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','---L-','form-play'],
@@ -559,7 +561,7 @@ const P=[
 /* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
 {const MO={'Live-Build':'Live-build / Installation',Installation:'Live-build / Installation',Studio:'Studio / Workshop',Workshop:'Studio / Workshop'};P.forEach(p=>p.out=[...new Set(p.out.map(o=>MO[o]||o))])}
 /* recognition: grants and awards, shown as a one-line note once a project's row is highlighted */
-const RECOG={'new-villages':'Tourism Selangor grant, 2026','gap-space':'Village Vision pitch, 2025','reimagining-charcoal':'British Council grant, 2024–25','unreel':'Best Community Project, 2023','new-vernacular-ground':'Research grant, 2022','paws-eden':'Best Community Project, runner-up, 2022','keramat':'Best Community Project, 2020','public-plays':'Best Community Project, 2020','cosmicomic':'George Town Festival grant, 2017'};
+const RECOG={'new-villages':'Tourism Selangor grant, 2026','gap-space':'Village Vision Encouragement award, 2024','reimagining-charcoal':'British Council grant, 2024–25','unreel':'Best Community Project, 2023','new-vernacular-ground':'Research grant, 2022','paws-eden':'Best Community Project, runner-up, 2022','keramat':'Best Community Project, 2020','public-plays':'Best Community Project, 2020','cosmicomic':'George Town Festival grant, 2017'};
 
 /* place of each project, from the project pages' data, so search finds titles or locations */
 const LOC=Object.fromEntries([...(window.MORE||[]),...(window.LESS||[])].map(x=>[x.id,String(x.place||'').replace(/<[^>]*>/g,'')]));
@@ -711,12 +713,13 @@ const P=[
 ['Eco-Material × Water Workshop','2026',2026,'s--L-','cycu-eco-materiality',['UCSI']],
 ['Creative Archival Workshop','2025–26',2026,'LL---','creative-archival',['Grassspace']],
 ['Re:imagining Charcoal','2024–25',2025,'-LsLs','reimagining-charcoal',['Colllab']],
-['Gap_Space.Pasar','2025',2025,'sL-sL','gap-space',['Colllab']],
+['Gap_Space.Pasar','2024–26',2025,'sL-sL','gap-space',['Colllab']],
 ['Hands Together','2024–25',2025,'L--LL','hands-together',['UCSI']],
 ['Light-Up Sinderut','2024–25',2025,'L----','light-up-sinderut',['Colllab']],
 ['Barely Grounded','2024',2024,'s--LL','barely-grounded',['Grassspace']],
 ['Horizons of Intersection: Symphony Pavilion','2024',2024,'s--LL','symphony-pavilion',['UCSI','Grassspace']],
 ["Sho'ka Participatory Game",'2024',2024,'L----','shoka',['Colllab']],
+['Reel Life Archival','2023–26',2023,'sLL--','reel-life',['Colllab']],
 ['Unreel Pangkor Living Museum','2023',2023,'LLssL','unreel',['Colllab']],
 ['Living Museum Studio','2023',2023,'s--LL','living-museum-studio',['UCSI']],
 ['Body Architecture','2022–23',2022,'--Ls-','body-architecture',['UCSI']],
@@ -732,6 +735,7 @@ const P=[
 ['Lukis Siang Malam','2020',2020,'-L---','lukis-siang-malam',['UCSI']],
 ['Temu Tamu Timun','2020–21',2020,'-L---','temu-tamu-timun',['UCSI']],
 ['Keramat Garden Library','2020–21',2021,'L--LL','keramat',['Colllab']],
+['Duologue','2020–21',2021,'s-L--','duologue',['Colllab']],
 ['Public Plays · Belemang Playscape','2020',2020,'L--LL','public-plays',['Colllab']],
 ['Pasal Pasar','2018–19',2019,'-LL--','pasal-pasar',['Independent']],
 ['Form Play Precedence','2022',2022,'---L-','form-play',['UCSI']],
