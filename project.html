@@ -847,6 +847,17 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
+/* Method list and XL to XS scale rows (Reel Life) */
+.mth{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.mth li{border-top:1px solid #121212;padding-top:10px}.mth span{display:block;font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-bottom:8px}
+.mth b{display:block;font-weight:500;font-size:16px}.mth em{display:block;font-style:normal;font-size:13px;color:#55554f;margin-top:4px;line-height:1.45}
+.scl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-top:.5px solid #cfcfca}
+.scl .sk b{display:block;font:500 40px/1 "IBM Plex Serif",serif}.scl .sk span{display:block;font:400 12px/1.3 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin:8px 0}
+.scl .sk p{margin:0;font-size:13px;color:#55554f;line-height:1.45}
+.scl .sf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;align-items:start}
+.scl figure{margin:0}.scl .zim{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}.scl img{display:block;width:100%;height:190px;object-fit:contain}
+.scl figcaption{font-size:12px;color:#55554f;margin-top:6px;line-height:1.4}
+@media (max-width:760px){.mth{grid-template-columns:1fr 1fr}.scl{grid-template-columns:1fr;gap:12px}.scl .sf{grid-template-columns:1fr 1fr}.scl img{height:140px}}
 /* Colllab process bar: the stages in one line, the whole bar opens the project on Colllab's site */
 .clbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 18px;border:1px solid #121212;color:inherit;text-decoration:none;transition:background .2s}
 .clbar ol{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:15px}
@@ -854,7 +865,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209h">
+<link rel="stylesheet" href="paper.css?v=261209i">
 </head>
 <body>
 <div class="wrap">
@@ -872,10 +883,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209h"></script>
-<script src="less.js?v=261209h"></script>
-<script src="extra.js?v=261209h"></script>
-<script src="dims.js?v=261209h"></script>
+<script src="more.js?v=261209i"></script>
+<script src="less.js?v=261209i"></script>
+<script src="extra.js?v=261209i"></script>
+<script src="dims.js?v=261209i"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -915,7 +926,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209h`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209i`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1156,6 +1167,8 @@ else{
  if(false&&D.stats)h+=S('The build','',`<div class="kst">${D.heads?`<h3 class="hd">${esc(D.heads.build)}</h3>`:''}${D.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,'kit');
 
  if(p.case&&p.case.items&&p.case.items.length)h+=S(esc(p.case.lab||'Why it matters'),'',`<div class="full rows case">${p.case.items.map((s,k)=>`<div class="rw"><span class="a">${String(k+1).padStart(2,'0')}</span><span class="b">${s[0]}</span><span class="c">${s[1]||''}</span></div>`).join('')}</div>`);
+ /* METHOD: how an archive project is made, then its drawings scale by scale (XL to XS) */
+ if(p.method||p.scales)h+=S('Method',p.scales?'XL to XS · click to enlarge':'',`${p.method?`<ol class="full mth">${p.method.map((m,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><b>${esc(m[0])}</b>${m[1]?`<em>${esc(m[1])}</em>`:''}</li>`).join('')}</ol>`:''}${(p.scales||[]).map(([k,n,d,it])=>`<div class="full scl"><div class="sk"><b>${k}</b><span>${esc(n)}</span><p>${esc(d)}</p></div><div class="sf">${it.map(([f,e,c])=>`<figure><button type="button" class="zim" data-full="${U(p.id,f,e)}"><img src="${U(p.id,f,e)}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('')}`,'mtd');
  if(CLB&&p.proc)h+=S('Process','on Colllab',`<a class="full clbar" href="${CLB}" target="_blank" rel="noopener noreferrer"><ol>${p.proc.map((x,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${esc(x)}</li>`).join('')}</ol><b>Full process on Colllab ↗</b></a>`,'clp');
  if(false&&p.steps&&p.steps.length){const pp=photos(p).filter(x=>x!==ph[0]);h+=S('Process',`${p.steps.length} stages`,`<div class="full stg" style="--n:${p.steps.length>3&&p.steps.length%3===0?3:p.steps.length>6?Math.ceil(p.steps.length/2):p.steps.length}">${p.steps.map((s,i)=>{const set=Array.isArray(s[3])?s[3]:null,im=set?set[0]:(s[3]==='-'?'':(s[3]||(pp.length?pp[i%pp.length]:'')));return `<div class="sc">${set?`<button type="button" class="si" data-st="${i}" aria-label="${esc(s[1])}: ${set.length} photos"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy">${set.length>1?`<span class="k">1/${set.length}</span>`:''}</button>`:im?`<span class="si"><img src="${U(p.id,im,'jpg')}" alt="" loading="lazy"></span>`:`<span class="si e${s[3]==='-'?' blk':''}"></span>`}<span class="a">${s[0]}</span><span class="b">${s[1]}</span><span class="c">${s[2]||''}</span></div>`}).join('')}</div>`,'wide')}
  const ZF=p.list&&p.list.flow,ZI=s=>{const m=s[2]||{};return [...[].concat(m.dg||[]),...(m.img||[])]};
@@ -1202,6 +1215,8 @@ else{
  const close=()=>{lb.classList.remove('on');if(last)last.focus()};
  lb.querySelector('.x').onclick=close;lb.querySelector('.l').onclick=()=>show(lk-1);lb.querySelector('.r').onclick=()=>show(lk+1);
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ /* Method drawings (XL to XS): click one to see the whole row large */
+ el.querySelectorAll('.scl').forEach(row=>{const bs=[...row.querySelectorAll('.zim')];bs.forEach((b,k)=>b.onclick=()=>open(bs.map(x=>x.dataset.full),k,b,bs.map(x=>x.querySelector('img').alt)))});
  /* the photos run as one endless strip: drag (or swipe, or scroll sideways) and it glides on with the throw; a click
     without dragging opens that photo large */
  if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
@@ -1404,6 +1419,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209h"></script>
+<script src="paper.js?v=261209i"></script>
 </body>
 </html>
