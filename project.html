@@ -639,6 +639,17 @@ section.omode>h2,section.gmode>h2{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){.burn .bh,.burn .bd,.burn figcaption span{animation:none}.burn .bh{fill:#b98a5a}.burn figcaption{height:auto}.burn figcaption span{position:static;opacity:1;display:block}}
 .oth.odg{background:#fff;border:1px solid var(--rule)}.oth.odg img{object-fit:contain!important;padding:6px;box-sizing:border-box}
 /* how they were made as a timeline (p.tl) */
+.car{margin:22px 0 8px;border-top:1px solid var(--rule);padding-top:14px}.car>.label{display:block;margin-bottom:8px}
+.carh{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cart{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}.cart button{flex:none;border:1px solid var(--rule);background:none;border-radius:999px;padding:5px 12px;font:500 12px/1.2 Inter,sans-serif;cursor:pointer;color:inherit}
+.cart button[aria-current]{background:#121212;color:#fff;border-color:#121212}
+.carn{display:flex;align-items:center;gap:8px;flex:none;font:500 11px/1 "IBM Plex Mono",monospace}.carn button{width:34px;height:34px;border:1px solid #121212;border-radius:50%;background:none;font-size:18px;cursor:pointer;color:inherit}.carn button:hover{background:#121212;color:#fff}
+.cari{display:grid;gap:22px}.cari[hidden]{display:none}.cari.hv{grid-template-columns:minmax(0,1fr) 300px}
+.carx h4{font:600 20px/1.25 "IBM Plex Serif",Georgia,serif;margin:0 0 6px}.cars{font:500 11px/1.5 "IBM Plex Mono",monospace;color:var(--mute);margin:0 0 10px}
+.carm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.carb{padding:0;border:0;background:#eee;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}.carb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.carv iframe{width:100%;aspect-ratio:9/16;max-height:560px;border:0;background:#f2f2f2;display:block}.carv a{display:inline-block;margin-top:6px;font:500 11px/1.4 "IBM Plex Mono",monospace}
+.mig{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,300px));gap:16px;margin:14px 0}
+@media (max-width:699px){.cari.hv{grid-template-columns:1fr}.carv{max-width:320px}}
 .mtg{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,9fr);gap:40px;align-items:start}
 .mtn{position:sticky;top:96px;align-self:start}
 .mtn .label{font:500 11px/14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
@@ -1052,12 +1063,15 @@ else{
    const thumbs=im.slice(vid?0:1,vid?3:4).map((x,j)=>`<button type="button" class="oth" data-mi="${k}" data-mj="${j+(vid?0:1)}" aria-label="Enlarge photo"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('');
    return `<div class="mst">${fig}<p><span class="d">${s[0]}</span> <b>${s[1]}.</b> ${s[2]||''}.</p>${s[4]&&s[4].p?[].concat(s[4].p).map(x=>`<p class="msx">${x}</p>`).join(''):''}${thumbs?`<div class="mth">${thumbs}</div>`:''}</div>`}).join('')};
  /* p.tl: how they were made as a timeline, the stages listed on the left like the works, each stage with its team, its words and all its photos */
+ /* CAR: one card at a time with ‹ › and a row of names (trades, students …) */
+ const IGF=(id,t)=>`<div class="carv"><iframe data-src="https://www.instagram.com/reel/${id}/embed" title="${esc(t||'Film')} on Instagram" allowfullscreen></iframe><a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">Watch on Instagram ↗</a></div>`;
+ const CAR=(items,lab)=>`<div class="car" data-car>${lab?`<span class="label">${lab}</span>`:''}<div class="carh"><div class="cart">${items.map((c,i)=>`<button type="button" data-ci="${i}"${i?'':' aria-current="true"'}>${esc(c.t)}</button>`).join('')}</div><div class="carn"><button type="button" data-cs="-1" aria-label="Previous">‹</button><span class="carc">1 / ${items.length}</span><button type="button" data-cs="1" aria-label="Next">›</button></div></div><div class="carw">${items.map((c,i)=>`<div class="cari${c.ig?' hv':''}"${i?' hidden':''}><div class="carx"><h4>${esc(c.t)}</h4>${c.s?`<p class="cars">${c.s}</p>`:''}${c.p?[].concat(c.p).map(x=>`<p>${x}</p>`).join(''):''}<div class="carm">${(c.img||[]).map((x,j)=>`<button type="button" class="carb" data-j="${j}" aria-label="Enlarge"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div></div>${c.ig?IGF(c.ig,c.t):''}</div>`).join('')}</div></div>`;
  const TL=()=>{const C=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']),st=p.steps||[];
    const nav=`<nav class="mtn" aria-label="Timeline"><span class="label">Timeline</span><ol>${st.map((s,k)=>`<li><a href="#m${k}" data-mk="${k}"><span class="d">${s[0]}</span><b>${s[1]}</b></a></li>`).join('')}</ol></nav>`;
    const rows=st.map((s,k)=>{const o=s[4]||{},im=Array.isArray(s[3])?s[3]:[],v=o.clip!=null?C[o.clip]:null;
      const vid=v?`<figure class="mtv"><video data-auto muted loop playsinline preload="none"${PO(p.id,v[0])} data-src="${U(p.id,v[0],'mp4')}"></video>${v[1]?`<figcaption>${esc(v[1])}</figcaption>`:''}</figure>`:'';
      const ph=im.length?`<div class="mtp${im.length===1?' one':''}">${im.map((x,j)=>`<button type="button" class="oth" data-mi="${k}" data-mj="${j}" aria-label="Enlarge photo ${j+1}"><img src="${src(p,x)}" alt="" loading="lazy"></button>`).join('')}</div>`:'';
-     return `<article class="mtr" id="m${k}" data-mk="${k}"><span class="d">${String(k+1).padStart(2,'0')} · ${s[0]}</span><h3>${s[1]}</h3>${o.team?`<p class="mtt">${[].concat(o.team).map(t=>`<span>${t}</span>`).join('')}</p>`:''}<p>${s[2]||''}.</p>${o.p?[].concat(o.p).map(x=>`<p class="msx">${x}</p>`).join(''):''}${vid}${ph}</article>`}).join('');
+     return `<article class="mtr" id="m${k}" data-mk="${k}"><span class="d">${String(k+1).padStart(2,'0')} · ${s[0]}</span><h3>${s[1]}</h3>${o.team?`<p class="mtt">${[].concat(o.team).map(t=>`<span>${t}</span>`).join('')}</p>`:''}<p>${s[2]||''}.</p>${o.p?[].concat(o.p).map(x=>`<p class="msx">${x}</p>`).join(''):''}${vid}${o.car?CAR(o.car,o.carLab):''}${o.ig?`<div class="mig">${[].concat(o.ig).map(x=>IGF(x[0],x[1])).join('')}</div>`:''}${ph}</article>`}).join('');
    return nav+`<div class="mtb">${rows}</div>`};
  /* OUTCOMES: a catalogue. The works come first, each with its moving image set into its words; a contents list stays in view on the left; how they were made follows as one strip */
  /* CATALOGUE ENTRIES: a project's own list of works when it has one; otherwise its written story by section, its process stages,
@@ -1072,7 +1086,7 @@ else{
     if(b.img){cur.i.push(...b.img);if(b.t)cur.h.push(stFig({p:b.t,zh:b.tz}))}
     if(b.sp){const s=b.sp;[].concat(s.p||[]).forEach((x,i)=>cur.h.push(stFig({p:x,zh:(s.pz||[])[i]})));if(s.img)cur.i.push(...s.img);if(s.v)cur.c.push(s.v)}
     if(b.v)cur.c.push(b.v);if(b.film)cur.c.push(b.film)});add();p._synth='story'}
-  else if((p.steps||[]).length){let ci=0;const own=p.steps.some(s=>s[4]);p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),T=s[4],c=own?[].concat((T&&T.clip)||[]):ci<CL.length?[CL[ci++][0]]:[];
+  else if((p.steps||[]).length&&!p.tl){let ci=0;const own=p.steps.some(s=>s[4]);p.steps.forEach((s,i)=>{const im=Array.isArray(s[3])?s[3]:(s[3]&&s[3]!=='-'?[s[3]]:[]),T=s[4],c=own?[].concat((T&&T.clip)||[]):ci<CL.length?[CL[ci++][0]]:[];
     /* a step may carry its own part of the story and its own clips: s[4] = {p:[paragraphs], clip:[ids]} */
     items.push([s[1],s[2]||'',{date:s[0],img:im,clip:c,html:T&&T.p?(s[2]?`<p>${s[2]}</p>`:'')+[].concat(T.p).map(x=>`<p>${x}</p>`).join(''):undefined}])});
    if(!own)while(ci<CL.length&&items.length){items[(ci)%items.length][2].clip.push(CL[ci][0]);ci++}p._synth='steps';p._own=own}
@@ -1327,6 +1341,12 @@ else{
   addEventListener('pointermove',e=>{if(x0===null)return;mv=Math.max(mv,Math.abs(e.clientX-x0));sc.scrollLeft=s0-(e.clientX-x0)});
   addEventListener('pointerup',()=>{if(x0===null)return;x0=null;sc.classList.remove('drag');sc.scrollTo({left:at()*sc.clientWidth,behavior:'smooth'})});
   bs.forEach((b,j)=>b.onclick=e=>{if(mv>6){mv=0;return}open(bs.map(x=>x.querySelector('img').src),j,b)})});
+ el.querySelectorAll('[data-car]').forEach(cr=>{const it=[...cr.querySelectorAll('.cari')],tb=[...cr.querySelectorAll('[data-ci]')],cc=cr.querySelector('.carc');let k=0;
+  const live=i=>it[i].querySelectorAll('iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src')});
+  const go=i=>{k=(i+it.length)%it.length;it.forEach((x,j)=>x.hidden=j!==k);tb.forEach((x,j)=>x.toggleAttribute('aria-current',j===k));tb[k].scrollIntoView({block:'nearest',inline:'nearest'});cc.textContent=`${k+1} / ${it.length}`;live(k)};
+  tb.forEach((x,j)=>x.onclick=()=>go(j));cr.querySelectorAll('[data-cs]').forEach(x=>x.onclick=()=>go(k+ +x.dataset.cs));
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){live(k);o.disconnect()}},{rootMargin:'300px'}).observe(cr);
+  it.forEach(x=>{const u=[...x.querySelectorAll('.carb img')].map(i=>i.src);x.querySelectorAll('.carb').forEach(b=>b.onclick=e=>{e.stopPropagation();open(u,+b.dataset.j,b)})})});
  el.querySelectorAll('.mtl .oth').forEach(b=>b.onclick=e=>{e.stopPropagation();const st=p.steps[+b.dataset.mi]||[],im=Array.isArray(st[3])?st[3]:[];open(im.map(x=>src(p,x)),+(b.dataset.mj||0),b)});
  {const g=el.querySelector('.mtg');if(g){const links=[...g.querySelectorAll('.mtn a')],rs=[...g.querySelectorAll('.mtr')];
   links.forEach(a=>a.onclick=e=>{e.preventDefault();const t=g.querySelector('#m'+a.dataset.mk);t&&t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
