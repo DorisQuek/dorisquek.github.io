@@ -616,6 +616,18 @@ section.omode>h2,section.gmode>h2{grid-column:1/-1}
 @keyframes c1{0%,30%{opacity:1}34%,100%{opacity:0}}
 @keyframes c2{0%,32%{opacity:0}35%,54%{opacity:1}58%,100%{opacity:0}}
 @keyframes c3{0%,58%{opacity:0}62%,100%{opacity:1}}
+.bays .br path,.bays .br rect{fill:none;stroke:#2f5f9e;stroke-width:2}
+.bays .cb{fill:#2f6fc0;animation:cb 10s infinite;animation-delay:calc(var(--i)*90ms)}
+.bays .cf{fill:#f3ff00;opacity:0;animation:cf 10s infinite}
+.bays .ct{fill:#5b9a45;opacity:0;transform-box:fill-box;transform-origin:center;animation:ct 10s infinite;animation-delay:calc(var(--i)*150ms)}
+.bays .cs{fill:#121212;opacity:0;animation:cf 10s infinite}
+.bays .b1{animation:d1 10s infinite}.bays .b2{animation:d2 10s infinite}
+@keyframes cb{0%,38%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-30px)}}
+@keyframes cf{0%,48%{opacity:0}58%,94%{opacity:.75}100%{opacity:0}}
+@keyframes ct{0%,52%{opacity:0;transform:scale(.2)}64%,94%{opacity:.9;transform:scale(1)}100%{opacity:0}}
+@keyframes d1{0%,42%{opacity:1}48%,100%{opacity:0}}
+@keyframes d2{0%,48%{opacity:0}54%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bays .cb{display:none}.bays .cf,.bays .ct,.bays .cs{animation:none;opacity:.8}}
 @media (prefers-reduced-motion:reduce){.burn .bh,.burn .bd,.burn figcaption span{animation:none}.burn .bh{fill:#b98a5a}.burn figcaption{height:auto}.burn figcaption span{position:static;opacity:1;display:block}}
 .oth.odg{background:#fff;border:1px solid var(--rule)}.oth.odg img{object-fit:contain!important;padding:6px;box-sizing:border-box}
 /* how they were made as a timeline (p.tl) */
@@ -1012,7 +1024,13 @@ else{
    const hs=[...Array(n)].map((_,i)=>{const a=t0+i*w,b=a+w,q=[L(A,B,a),L(A,B,b),L(C,D,b),L(C,D,a)];return `<polygon class="bh" style="--i:${i}" points="${q.map(x=>x.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}).join('');
    let r=7,deb='';for(let i=0;i<70;i++){r=(r*9301+49297)%233280;const u=r/233280;r=(r*9301+49297)%233280;const v=r/233280;const [x,y]=L(L(A,B,t0+u*(1-t0)),L(C,D,t0+u*(1-t0)),.12+v*.76);deb+=`<circle class="bd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+((i*7)%5)*.5).toFixed(1)}"/>`}
    return `<figure class="burn" aria-label="The site: a row of nine wooden houses, destroyed by fire in 2012, leaving a stretch of empty land"><svg viewBox="110 40 580 400" role="img"><g class="br"><path d="M0 35 L300 474 M40 0 L238 290 M710 0 L500 160 M750 12 L326 336 L326 384 L386 474"/></g><polygon class="bp" points="238,290 435,95 500,163 296,316 260,317"/>${hs}<g class="bdg">${deb}</g></svg><figcaption><span class="b1">Before 2012 · a row of nine wooden houses</span><span class="b2">2012 · the fire, weeks before the festival</span><span class="b3">After · a stretch of empty land and debris</span></figcaption></figure>`};
- const TXF=w=>{const I=p.diaIn&&p.diaIn[w];if(p.burn===w&&!(I&&I.length))return BURN();if(!I||!I.length)return '';return `<div class="txf n${I.length}">${I.map(k=>`<figure><button type="button" data-d="${k}" aria-label="Enlarge: ${esc((p.diaCaps||[])[k]||'picture')}"><img src="${src(p,p.dia[k])}" alt="" loading="lazy"></button>${(p.diaCaps||[])[k]?`<figcaption>${esc(p.diaCaps[k])}</figcaption>`:''}</figure>`).join('')}</div>`};
+ /* p.bays: the car park diagram, parking bays given over to a raised footpath with trees */
+ const BAYS=()=>{const ys=[76,101,126,190,215,240];
+   const cars=ys.map((y,i)=>`<rect class="cb" style="--i:${i}" x="329" y="${y-8}" width="34" height="16" rx="2" transform="rotate(45 346 ${y})"/>`).join('');
+   const trees=[70,158,246].map((y,i)=>`<circle class="ct" style="--i:${i}" cx="340" cy="${y}" r="15"/>`).join('');
+   const seats=[114,202].map((y,i)=>`<rect class="cs" style="--i:${i}" x="333" y="${y-9}" width="14" height="18" rx="2"/>`).join('');
+   return `<figure class="bays burn" aria-label="Lorong Panggong: parking bays beside the building given over to a raised footpath with young trees and seats"><svg viewBox="0 0 720 440" role="img"><g class="br"><path d="M118 24 H245 Q270 24 270 49 V282 Q270 307 245 307 H39 Q14 307 14 282 V258"/><rect x="370" y="24" width="250" height="283" rx="25"/><path d="M370 410 V370 Q370 345 395 345 H667 Q692 345 692 370 V410"/></g><rect class="cf" x="318" y="36" width="52" height="260" rx="6"/>${cars}${trees}${seats}</svg><figcaption><span class="b1">Before · parking bays fill the lane; the footpath fits one person</span><span class="b2">After · a raised footpath, young trees for shade and street furniture</span></figcaption></figure>`};
+ const TXF=w=>{const I=p.diaIn&&p.diaIn[w];if(p.burn===w&&!(I&&I.length))return BURN();if(p.bays===w&&!(I&&I.length))return BAYS();if(!I||!I.length)return '';return `<div class="txf n${I.length}">${I.map(k=>`<figure><button type="button" data-d="${k}" aria-label="Enlarge: ${esc((p.diaCaps||[])[k]||'picture')}"><img src="${src(p,p.dia[k])}" alt="" loading="lazy"></button>${(p.diaCaps||[])[k]?`<figcaption>${esc(p.diaCaps[k])}</figcaption>`:''}</figure>`).join('')}</div>`};
  const CAP=x=>{const c=(p.clips||[]).map(y=>Array.isArray(y)?y:[y,'']).find(y=>y[0]===x);return c?c[1]:''};
  const CLIP=(x,cap,cls)=>`<figure class="mclip ${cls||''}"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
  /* a book that turns its own pages: each spread pairs a story title with its toy */
