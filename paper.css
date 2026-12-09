@@ -171,3 +171,370 @@
 #page article.ow.grid > .gtop > .gside{padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 #page article.ow.grid > .gtop > .gside img{width:100%;height:auto;display:block}
 @media (max-width:760px){#page article.ow.grid > .gtop{grid-template-columns:1fr!important}}
+/* the park's carts: a row of carts across the top, the park view under it changing as you point at each */
+#page .carts{margin:40px 0 8px;padding-top:18px;border-top:var(--hair)}
+#page .carts > .label{display:block;margin:0 0 14px}
+#page .carts .crow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#page .carts .cart{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 8px;border:.5px solid transparent;border-radius:4px;background:none;cursor:pointer;font:400 11px/1.3 "IBM Plex Mono",monospace;color:#777;transition:border-color .2s,color .2s}
+#page .carts .cart img{width:100%;height:92px;object-fit:contain;transition:transform .25s}
+#page .carts .cart:hover,#page .carts .cart.on{border-color:#cfcfca;color:#121212}
+#page .carts .cart.on img{transform:translateY(-3px)}
+#page .carts .cview{margin:14px 0 0}
+#page .carts .cview img{width:100%;aspect-ratio:5000/2535;object-fit:cover;display:block;background:#f4f4f1}
+#page .carts .cview figcaption{margin-top:10px;font:400 13px/1.55 Inter,sans-serif;color:#555;min-height:3.1em}
+#page .carts .cview figcaption b{font:500 13px/1.55 Inter,sans-serif;color:#121212;margin-right:8px}
+@media (max-width:760px){#page .carts .crow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:30%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  #page .carts .cart{scroll-snap-align:start}#page .carts .cart img{height:70px}}
+/* a comic, page by page in reading order */
+#page ol.comic{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+#page ol.comic li{display:flex;flex-direction:column;gap:6px}
+#page ol.comic button{padding:0;border:.5px solid #e2e2dd;background:#fff;cursor:zoom-in;display:block}
+#page ol.comic img{width:100%;aspect-ratio:1131/1600;object-fit:contain;display:block}
+#page ol.comic span{font:400 10.5px/1 "IBM Plex Mono",monospace;color:#888}
+@media (hover:hover){#page ol.comic button:hover{border-color:#121212}}
+@media (max-width:760px){#page ol.comic{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
+/* things that spill in as they come into view (as on the old site): float up, glide in from the side, or fade */
+#page [data-sp]{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+#page [data-sp="float"]:not(.in){opacity:0;transform:translateY(28px)}
+#page [data-sp="glide"]:not(.in){opacity:0;transform:translateX(-36px)}
+#page [data-sp="fade"]:not(.in){opacity:0}
+@media (prefers-reduced-motion:reduce){#page [data-sp]{transition:none!important;opacity:1!important;transform:none!important}}
+/* the plan, its zones beside it, then the section */
+#page .kplan{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:40px;align-items:start;margin:48px 0 0;padding-top:20px;border-top:var(--hair)}
+#page .kplan .zpi{margin:0}
+#page .kplan .zpi img{width:100%;aspect-ratio:2000/1115;object-fit:contain;display:block}
+#page .kplan .zpl{list-style:none;margin:0;padding:6px 0 0;text-align:right}
+#page .kplan .zpl button{background:none;border:0;padding:3px 0;font:400 12.5px/1.6 Inter,sans-serif;color:#777;cursor:pointer;text-align:right}
+#page .kplan .zpl button::before{content:"– "}
+#page .kplan .zpl button.on,#page .kplan .zpl button:hover{color:#121212}
+#page .kplan .zpl button.on{box-shadow:inset 0 -.55em #f3ff00}
+#page .kplan .zsecg{grid-column:1 / -1;margin:36px 0 0}
+#page .kplan .zsecg img{width:100%;height:auto;display:block}
+/* space narrative: each zone's drawing set across the page with its words beside it */
+#page .narr{position:relative;aspect-ratio:1489/1470;margin:56px 0 40px;padding-top:20px;border-top:var(--hair)}
+#page .narr .nhd{position:absolute;left:21.5%;top:20px;width:34%}
+#page .narr .nhd p{font:400 13px/1.6 Inter,sans-serif;color:#555;margin:8px 0 0}
+#page .narr .nax{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0}
+#page .narr .nax img{width:100%;height:auto;display:block}
+#page .narr .nlb{position:absolute;left:var(--x);top:var(--y);width:var(--w);font:400 12px/1.5 Inter,sans-serif;color:#555}
+#page .narr .nlb b{display:block;font:500 15px/1.3 "IBM Plex Serif",serif;color:#121212;margin-bottom:4px}
+@media (max-width:900px){
+  #page .kplan{grid-template-columns:1fr}#page .kplan .zpl{text-align:left;columns:2;padding-top:12px}#page .kplan .zpl button{text-align:left}
+  #page .narr{aspect-ratio:auto;display:flex;flex-direction:column;gap:6px}
+  #page .narr .nhd,#page .narr .nax,#page .narr .nlb{position:static;width:auto}
+  #page .narr .nlb{margin:0 0 26px}}
+@media (min-width:1100px){#page .narr{margin-right:-152px;margin-bottom:120px}#page .kplan{margin-right:-152px}}
+@media (min-width:901px) and (max-width:1099px){#page .narr{margin-bottom:110px}}
+
+/* Wooden Joinery: eight joints, four beside the names and four in a row below */
+.joints{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 72px}
+.joints .jtx{grid-column:1/3;grid-row:1/3;align-self:start;padding-right:16px}
+.joints .jtx p{font:500 11px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px;color:#777}
+.joints .jtx ol{list-style:none;margin:0;padding:0;font:15px/1.7 'IBM Plex Serif',serif;counter-reset:j}
+.joints .jtx li{counter-increment:j}
+.joints .jtx li::before{content:counter(j,decimal-leading-zero);font:11px 'IBM Plex Mono',monospace;color:#999;margin-right:10px}
+.joints .jv{margin:0}
+.joints .jv video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
+.joints .jv figcaption{font:11px/1.4 Inter,sans-serif;color:#666;margin-top:6px}
+.ow.asm .asmw{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:start}
+.ow.asm .asmt p{margin-top:0}
+.ow.asm .owj{font:500 11px/1.6 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:#777}
+.ow.asm .owf{margin:0}
+@media (max-width:760px){
+ .joints{grid-template-columns:1fr 1fr;gap:10px}
+ .joints .jtx{grid-column:1/-1;grid-row:auto;padding:0}
+ .ow.asm .asmw{grid-template-columns:1fr}
+}
+/* a cover that is a drawing, not a photo: shown whole on white */
+.ph.fit{background:#fff}
+.ph.fit img.main{object-fit:contain;max-height:60vh;background:#fff}
+/* Wooden Joinery: compact joint grid; names only on hover, on white */
+.joints{gap:4px}
+.joints .jtx{padding-right:24px}
+.joints .jv{position:relative;outline:none}
+.joints .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;opacity:0;transition:opacity .25s;color:#121212}
+.joints .jv figcaption b{font:500 11px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.joints .jv figcaption span{font:13px/1.35 'IBM Plex Serif',serif}
+.joints .jv:hover figcaption,.joints .jv:focus-visible figcaption,.joints .jv:focus figcaption{opacity:1}
+/* drawings that come apart and fit back together: --dx/--dy is how far piece A must move against piece B to close the joint; --ex/--ey a short pull apart along the same line */
+.dan{position:relative;display:block;aspect-ratio:1;width:100%}
+.dan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:4.2s ease-in-out var(--dl,0s) infinite both}
+.dan .da{animation-name:dja}.dan .db{animation-name:djb}
+@keyframes dja{0%,100%{transform:translate(calc(var(--ex)*-1),calc(var(--ey)*-1))}42%,68%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5))}}
+@keyframes djb{0%,100%{transform:translate(var(--ex),var(--ey))}42%,68%{transform:translate(calc(var(--dx)*-.5),calc(var(--dy)*-.5))}}
+@media (prefers-reduced-motion:reduce){.dan img{animation:none}}
+
+/* Bamboo Joinery: six joints as photos, a 3 × 2 grid with the names on the right, as on the old page */
+.joints.c3{grid-template-columns:repeat(3,1fr) minmax(0,1.25fr)}
+.joints.c3 .jtx{grid-column:4;grid-row:1/3;padding:0 0 0 24px}
+.joints .jv img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
+@media (max-width:760px){
+ .joints.c3{grid-template-columns:1fr 1fr}
+ .joints.c3 .jtx{grid-column:1/-1;grid-row:auto;padding:0}
+}
+/* Wooden Joinery cover: the eight joint films in one row, names on hover (same card as .joints) */
+.jrow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:24px}
+.jrow .jv{position:relative;margin:0;outline:none}
+.jrow .jv video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
+.jrow .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px;opacity:0;transition:opacity .25s;color:#121212}
+.jrow .jv figcaption b{font:500 10px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.jrow .jv figcaption span{font:12px/1.3 'IBM Plex Serif',serif}
+.jrow .jv:hover figcaption,.jrow .jv:focus figcaption{opacity:1}
+@media (max-width:900px){.jrow{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:500px){.jrow .jv figcaption{padding:5px;gap:1px}.jrow .jv figcaption b{font-size:8px;margin-bottom:2px}.jrow .jv figcaption span{font-size:9px;line-height:1.2}}
+
+/* KongsiKL: event types along the top, the partnership diagram and the event photo below; everything fades from one state to the next */
+.prog{margin:64px 0 72px}
+.prog .pghd p{font:15px/1.6 'IBM Plex Serif',serif;margin:10px 0 0;max-width:560px}
+.pgtabs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 22px;border-bottom:1px solid #e4e4e0;padding-bottom:12px}
+.pgtabs button{font:500 12px/1 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;background:none;border:0;padding:6px 2px;color:#8a8a86;cursor:pointer;position:relative;transition:color .3s}
+.pgtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;background:#121212;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.pgtabs button:hover,.pgtabs button.on{color:#121212}
+.pgtabs button.on::after{transform:scaleX(1)}
+.pgbody{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;gap:10px 36px;align-items:start}
+.pgdia{position:relative;margin:0;aspect-ratio:1;container-type:inline-size;grid-row:1}
+.pgring{position:absolute;left:50%;top:50%;width:61%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#ececea}
+.pgc{position:absolute;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;background:#b9b9b6;color:#fff;border:1px solid transparent;
+ transition:background-color .55s ease,color .55s ease,border-color .55s ease,transform .55s ease;transition-delay:calc(var(--j)*12ms)}
+.pgc span{font:500 2.1cqw/1.1 Inter,sans-serif;padding:0 6%}
+.pgc.o{width:14.5%}.pgc.i{width:10.5%}.pgc.i span{font-size:1.65cqw}
+.pgc.m{width:19%;background:#6d6d6a}.pgc.m span{font-size:2.6cqw}
+.pgc.on{background:#5cb4f0;transform:translate(-50%,-50%) scale(1.06)}
+.pgc.adv{background:#fff;border-color:#5cb4f0;color:#3d9ee0}
+.pglg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:11px/1.4 Inter,sans-serif;color:#666;grid-row:2;grid-column:1}
+.pglg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b9b9b6;margin-right:6px;vertical-align:-1px}
+.pglg i.on{background:#5cb4f0}.pglg i.adv{background:#fff;border:1px solid #5cb4f0;box-sizing:border-box}
+.pgph{margin:0;grid-row:1/3;grid-column:2}
+.pgim{position:relative;aspect-ratio:16/10;background:#f1f1ee;overflow:hidden}
+.pgim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .7s ease,transform 1.2s ease}
+.pgim img.on{opacity:1;transform:none}
+.pgph figcaption{position:relative;min-height:5.5em;margin-top:10px}
+.pgph figcaption>span{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease;font:12px/1.5 Inter,sans-serif;color:#555}
+.pgph figcaption>span.on{opacity:1;transform:none}
+.pgph figcaption b{display:block;font:15px/1.4 'IBM Plex Serif',serif;color:#121212;font-weight:400}
+.pgph figcaption i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#888}
+.pgph figcaption em{display:block;font-style:normal}
+@media (max-width:760px){
+ .pgbody{grid-template-columns:1fr;gap:14px}
+ .pgdia,.pglg,.pgph{grid-column:1;grid-row:auto}
+ .pgtabs{gap:4px 14px}
+}
+@media (prefers-reduced-motion:reduce){.pgc,.pgim img,.pgph figcaption>span{transition:none}}
+/* KongsiKL diagram: wider, labels never below a readable size */
+@media (min-width:1100px){#page .prog{margin-right:-152px}}
+@media (min-width:761px){.pgbody{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+/* captions stack in one grid cell, so the box is as tall as the longest */
+.pgph figcaption{display:grid;min-height:0}
+.pgph figcaption>span{position:static;grid-area:1/1}
+.pgc span{font-size:max(9px,2.3cqw)}
+.pgc.i span{font-size:max(8px,1.75cqw)}
+.pgc.m span{font-size:max(11px,2.8cqw)}
+/* pictures set into the text (KongsiKL): a row under the paragraph, click to enlarge */
+.txf{display:grid;gap:10px;margin:22px 0 30px}
+.txf.n2{grid-template-columns:1fr 1fr}.txf.n3{grid-template-columns:repeat(3,1fr)}.txf.n1{grid-template-columns:1fr}
+.txf figure{margin:0}
+.txf button{display:block;width:100%;padding:0;border:0;background:#f4f4f1;cursor:zoom-in}
+.txf img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.txf figcaption{font:11px/1.45 Inter,sans-serif;color:#666;margin-top:6px}
+.txf.n3 img{object-fit:contain;background:#fff}
+@media (max-width:600px){.txf.n3{grid-template-columns:1fr 1fr}.txf.n3 figure:first-child{grid-column:1/-1}}
+/* KongsiKL v2: each event photo full width with its type, date and title on it; the diagram floats over the right of the photo */
+.pgstage{position:relative;background:#1a1a18;overflow:hidden}
+.pgstage .pgim{aspect-ratio:16/9;background:#1a1a18}
+.pgstage .pgim::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%),linear-gradient(to left,rgba(0,0,0,.28),rgba(0,0,0,0) 45%);pointer-events:none}
+.pgcap{position:absolute;left:28px;bottom:24px;right:44%;display:grid;color:#fff;z-index:2}
+.pgcap>span{grid-area:1/1;align-self:end;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.pgcap>span.on{opacity:1;transform:none}
+.pgcap i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.pgcap b{display:block;font:400 clamp(18px,2.1vw,28px)/1.2 'IBM Plex Serif',serif}
+.pgstage .pgdia{position:absolute;right:18px;top:18px;width:min(40%,420px);aspect-ratio:1;background:rgba(255,255,255,.9);border-radius:50%;z-index:2;backdrop-filter:blur(4px)}
+.pgstage .pgdia .pgring{width:58%}
+.pgstage .pgdia .pgc{scale:.94}
+.pgfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:10px}
+.pgby{display:grid;flex:1;min-width:0}
+.pgby>span{grid-area:1/1;font:12px/1.5 Inter,sans-serif;color:#555;opacity:0;transition:opacity .45s}
+.pgby>span.on{opacity:1}
+.pgfoot .pglg{flex:none;grid-row:auto;grid-column:auto}
+@media (max-width:760px){
+ .pgcap{left:14px;bottom:12px;right:14px}
+ .pgstage{overflow:visible;background:none}
+ .pgstage .pgdia{position:relative;right:auto;top:auto;width:100%;margin-top:12px;background:none;backdrop-filter:none}
+ .pgfoot{flex-direction:column;gap:8px}
+}
+
+/* === lukis-siang-malam === */
+/* the drawings in three columns, read down each column as on the Wix page; the films' captions are their headings */
+.pp-lsm #page .wall{columns:3 220px}
+.pp-lsm #page article.ow .owf figcaption{display:none}
+
+/* === forest-school === */
+/* Walking in: the layered drawing of Forest School as a scroll-driven walk-in (paper.js adds .go).
+   Without .go (no script, or reduced motion) the layers stand stacked as one drawing, then the passages, then the views. */
+#page .fsw{margin:56px 0 40px;padding-top:20px;border-top:var(--hair)}
+#page .fsw-stage{display:flex;flex-direction:column;gap:18px}
+#page .fsw-lab{order:0}
+#page .fsw-scene{order:1;position:relative;aspect-ratio:942/615;background:#fff;overflow:hidden}
+#page .fsw-l{position:absolute;inset:0;width:100%;height:100%;display:block}
+#page .fsw-tx{order:2;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#page .fsw-n{display:block;font:400 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--crop);margin-bottom:4px}
+#page .fsw-t p{margin:0;font:400 14.5px/1.55 Inter,system-ui,sans-serif}
+#page .fsw-v{order:3;margin:0}
+#page .fsw-v img{width:100%;height:auto;display:block}
+#page .fsw-bar{display:none}
+/* the walk: a tall track, the stage pinned while it scrolls past, full width of the window */
+#page .fsw.go{position:relative;width:var(--fsw,100%);max-width:none;margin-left:var(--fsx,0px);margin-top:56px;padding:0;border-top:0;
+  height:calc(var(--ns)*78vh + 100vh)}
+#page .fsw.go .fsw-stage{position:sticky;top:0;display:block;height:100vh;height:100svh;overflow:hidden;background:#fff;border-top:var(--hair)}
+#page .fsw.go .fsw-lab{position:absolute;z-index:3;top:16px;left:clamp(16px,4vw,56px);margin:0;background:#fff;padding:3px 7px;box-shadow:0 0 0 .5px #cfcfca}
+#page .fsw.go .fsw-scene{position:absolute;z-index:1;left:50%;top:50%;width:min(94vw,calc(88svh*942/615));transform:translate(-50%,-50%);overflow:visible;background:none}
+#page .fsw.go .fsw-l{transform-origin:50% 56%;will-change:transform,opacity}
+#page .fsw.go .fsw-v{position:absolute;z-index:2;inset:0;opacity:0;will-change:opacity,transform}
+#page .fsw.go .fsw-v img{width:100%;height:100%;object-fit:cover}
+#page .fsw.go .fsw-tx{position:absolute;z-index:3;left:clamp(16px,4vw,56px);bottom:clamp(22px,6vh,56px);width:min(24rem,calc(100% - 32px));display:block}
+#page .fsw.go .fsw-t{position:absolute;left:0;bottom:0;width:100%;box-sizing:border-box;background:#fff;padding:13px 16px 15px;box-shadow:0 0 0 .5px #cfcfca;
+  opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#page .fsw.go .fsw-t.on{opacity:1;transform:none}
+#page .fsw.go .fsw-bar{display:block;position:absolute;z-index:3;left:0;right:0;bottom:0;height:2px;background:#eeeeea}
+#page .fsw.go .fsw-bar i{display:block;height:100%;background:#52ff3d;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (max-width:760px){
+  /* phones: the drawing in the upper part of the screen, the passage below it */
+  #page .fsw.go{height:calc(var(--ns)*70vh + 100vh)}
+  #page .fsw.go .fsw-scene{top:40%;width:min(100vw,calc(52svh*942/615))}
+  #page .fsw.go .fsw-v{inset:auto 0 auto 0;top:52px;height:62%}
+  #page .fsw.go .fsw-tx{left:16px;bottom:22px;width:calc(100% - 32px)}
+  #page .fsw.go .fsw-t p{font-size:14px}
+}
+
+/* === urban-linear-park === */
+/* the axonometric through the day: frames cross-fade on a fixed frame (no layout shift); ticks per group, play/pause */
+#page .ulpt,#page .ulpx{margin:56px 0 64px}
+#page .ulhd p{font:15px/1.6 'IBM Plex Serif',serif;margin:10px 0 0;max-width:560px}
+#page .ulst{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#fff;overflow:hidden}
+#page .ulst img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+#page .ulst img.on{opacity:1}
+#page .ulpp{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border:1px solid #d8d8d4;border-radius:50%;background:rgba(255,255,255,.9);cursor:pointer;display:grid;place-items:center;padding:0}
+#page .ulpp span{width:10px;height:11px;border-left:3px solid #121212;border-right:3px solid #121212;box-sizing:border-box}
+#page .ulpp.paused span{border:0;width:0;height:0;border-left:10px solid #121212;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+#page .ulbar{display:flex;align-items:flex-start;gap:28px;margin-top:12px;border-top:1px solid #e4e4e0;padding-top:12px}
+#page .ultm{flex:none;width:150px;margin:0}
+#page .ultm b{display:block;font:500 17px/1.3 'IBM Plex Mono',monospace;color:#121212}
+#page .ultm span{display:block;font:12px/1.5 Inter,sans-serif;color:#777;margin-top:2px}
+#page .ulgs{flex:1;min-width:0;display:flex;gap:18px}
+#page .ulg{min-width:0}
+#page .ulg>span{display:block;font:500 11px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#8a8a86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page .ulg>span i{font-style:normal;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif}
+#page .ulk{display:flex;gap:3px;margin-top:4px}
+#page .ulk button{flex:1;border:0;background:none;padding:8px 0;cursor:pointer}
+#page .ulk button i{display:block;height:4px;background:#e4e4e0;position:relative;overflow:hidden}
+#page .ulk button i::after{content:"";position:absolute;inset:0;background:#121212;transform:scaleX(0);transform-origin:left}
+#page .ulk button.on i::after{transform:scaleX(1)}
+#page .ulpt.run .ulk button.on i::after{animation:ulfill var(--uld,2600ms) linear both}
+#page .ulk button:hover i{background:#c9c9c4}
+#page .ulk button:focus-visible{outline:2px solid #121212;outline-offset:1px}
+@keyframes ulfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the linear path: point at (or tap) a module to see its spatial experience */
+#page .ulmap{position:relative;margin:22px 0 0}
+#page .ulmap img{display:block;width:100%;height:auto;aspect-ratio:1444/322}
+#page .ulmap button{position:absolute;top:0;bottom:0;width:11.57%;border:0;padding:0;background:none;cursor:pointer;mix-blend-mode:multiply;transition:background-color .3s}
+#page .ulmap button:hover{background:rgba(243,255,0,.3)}
+#page .ulmap button.on{background:rgba(243,255,0,.62)}
+#page .ulmap button:focus-visible{outline:2px solid #121212;outline-offset:2px}
+#page .ulsx{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;margin-top:18px;align-items:start}
+#page .ulsxi{position:relative;aspect-ratio:1600/1056;background:#fff}
+#page .ulsxi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s ease}
+#page .ulsxi img.on{opacity:1}
+#page .ulsxt{display:grid}
+#page .ulsxt p{grid-area:1/1;margin:0;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+#page .ulsxt p.on{opacity:1;transform:none;visibility:visible}
+#page .ulsxt i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#8a8a86}
+#page .ulsxt b{display:block;font:400 26px/1.2 'IBM Plex Serif',serif;color:#121212;margin:4px 0 10px}
+#page .ulsxt span{display:block;font:13px/1.6 Inter,sans-serif;color:#444}
+@media (min-width:1100px){#page .ulpt,#page .ulpx{margin-right:-152px}}
+@media (max-width:760px){
+ #page .ulbar{flex-direction:column;gap:10px}
+ #page .ultm{width:auto}
+ #page .ulgs{width:100%;gap:10px}
+ #page .ulg>span i{display:none}
+ #page .ulsx{grid-template-columns:1fr;gap:14px}
+ #page .ulsxt b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+ #page .ulst img,#page .ulsxi img,#page .ulsxt p,#page .ulmap button{transition:none}
+ #page .ulpt.run .ulk button.on i::after{animation:none}
+}
+/* === wix-d === drawing sets from the old pages (p.wxd): Hainan exploded house, Tan Kah Kee cabinets, New Vernacular Ground bench and cabinet */
+#page .wxd{margin:56px 0 0;padding-top:20px;border-top:var(--hair)}
+#page .wxd .wxd-hd{max-width:560px;margin:0 0 24px}
+#page .wxd .wxd-hd p{font:400 13px/1.6 Inter,sans-serif;color:#555;margin:8px 0 0}
+#page .wxd .wxd-g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:28px 24px;align-items:end}
+#page .wxd .wxd-f{margin:0;outline-offset:4px}
+#page .wxd .wxd-f[data-m]{cursor:pointer}
+#page .wxd .wxd-st{position:relative}
+#page .wxd .wxd-st img{display:block;width:100%;height:auto;opacity:0;transition:opacity .45s ease}
+#page .wxd .wxd-st img:not(:first-child){position:absolute;inset:0}
+#page .wxd .wxd-st img.on{opacity:1}
+#page .wxd figcaption{font:400 12px/1.5 Inter,sans-serif;color:#555;margin-top:8px}
+#page .wxd .wxd-hint{display:block;font:400 10.5px/1.5 "IBM Plex Mono",monospace;color:#999;text-transform:uppercase;letter-spacing:.04em}
+#page .wxd .wxd-hint::before{content:"Point to open"}
+@media (hover:none){#page .wxd .wxd-hint::before{content:"Tap to open"}}
+@media (max-width:900px){#page .wxd .wxd-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#page .wxd .wxd-g{gap:22px 14px}#page .wxd .wxd-g[style*="--c:2"]{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#page .wxd .wxd-st img{transition:none}}
+
+/* === wix-a === Temu Tamu Timun: seven photos set into the text, one wide then rows of three (two on phones) */
+#page .txf.wixa-tt{grid-template-columns:repeat(3,1fr)}
+#page .txf.wixa-tt figure:first-child{grid-column:1/-1}
+@media (max-width:600px){#page .txf.wixa-tt{grid-template-columns:1fr 1fr}}
+
+/* === wix-e === */
+/* Paw's Eden: the dog wheelchair block (project.html DOGW) */
+#page .dogw{margin:34px 0 40px}
+#page .dogw > .label{display:block;margin:0 0 14px}
+#page .dogw figure{margin:0}
+#page .dogw img{display:block}
+#page .dwp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#page .dwp img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f4f4f1}
+#page .dwr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+#page .dogw figcaption{font:400 11px/1.5 Inter,sans-serif;color:#777;margin-top:8px}
+#page .dogw figcaption b{font:500 11px/1.5 'IBM Plex Mono',monospace;color:#121212;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+#page .dws{display:block;position:relative;overflow:hidden;width:100%;background:#fff}
+#page .dws img{position:absolute;left:0;top:0;height:100%;max-width:none;animation:dwStrip var(--d) steps(var(--n),jump-none) infinite}
+#page .dwf .dws img{animation-name:dwBuild}
+@keyframes dwStrip{from{transform:translateX(0)}to{transform:translateX(calc(-100% * var(--s) / var(--n)))}}
+@keyframes dwBuild{0%{transform:translateX(0)}78%,100%{transform:translateX(calc(-100% * var(--s) / var(--n)))}}
+#page .dwb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:14px;align-items:center}
+#page .dwb .dwc{width:100%;height:auto;border:.5px solid #e2e2dd}
+#page .dwd{display:flex;flex-direction:column;align-items:center;gap:8px}
+#page .dwd .dws{width:auto;height:clamp(60px,8vw,96px);max-width:100%}
+#page .dwb figcaption{grid-column:1/-1;margin-top:0}
+@media (max-width:760px){
+ #page .dwr{grid-template-columns:1fr;gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+ #page .dws img{animation:none}
+ #page .dwf .dws img{transform:translateX(calc(-100% * var(--s) / var(--n)))}
+}
+
+/* === wix-c === */
+/* four drawings set into the text (Body Architecture, Project Cosimo) */
+.txf.n4{grid-template-columns:repeat(4,1fr)}.txf.n4 img{object-fit:contain;background:#fff}
+@media (max-width:600px){.txf.n4{grid-template-columns:1fr 1fr}}
+
+/* each work keeps its own floats without clearing the margin note beside the text (long credit lists left gaps) */
+#page .ow{display:flow-root}
+#page .ow::after{display:none}
+/* === wix-b === PJ6 Micro Park cart build-up frames; Parking Day before-and-after pair */
+#page .carts .cview.wxb-cv{position:relative}
+#page .carts .wxb-seq{position:absolute;left:0;top:0;width:100%;aspect-ratio:5000/2535;pointer-events:none;opacity:0;transition:opacity .35s}
+#page .carts .wxb-seq.on{opacity:1}
+#page .carts .wxb-seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+#page .carts .wxb-seq img.on{opacity:1}
+#page .bapair{margin:40px 0 8px;padding-top:18px;border-top:var(--hair)}
+#page .bapair > .label{display:block;margin:0 0 14px}
+#page .bapair .barow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#page .bapair figure{margin:0}
+#page .bapair img{width:100%;aspect-ratio:1100/890;object-fit:cover;display:block;background:#f4f4f1}
+#page .bapair figcaption{margin-top:8px;font:400 13px/1.55 Inter,sans-serif;color:#555}
+#page .bapair figcaption b{font:500 11px/1.55 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#121212;margin-right:6px}
+@media (max-width:760px){#page .bapair .barow{grid-template-columns:1fr;gap:20px}}
+@media (prefers-reduced-motion:reduce){#page .carts .wxb-seq,#page .carts .wxb-seq img{transition:none}}
