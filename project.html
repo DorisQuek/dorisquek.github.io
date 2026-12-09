@@ -869,7 +869,8 @@ section.s.zsec>h2{margin-bottom:22px!important}
 @media (max-width:760px){.mtl .mh{grid-template-columns:30px minmax(0,1fr) 20px}.mtl .mh em{grid-column:2;grid-row:2}.mtl .mh i{grid-column:3;grid-row:1}.mtl figure img{max-height:260px}.mtl li:hover figure,.mtl li:focus figure{max-height:280px}}
 @media (prefers-reduced-motion:reduce){.mtl figure{transition:none}}
 /* go to the project's own site: a small pulsing dot draws the eye */
-.gosite{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 14px;border:1px solid #121212;font:500 13px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#121212;text-decoration:none;background:#fff}
+.gos{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:22px}
+.gosite{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #121212;font:500 13px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#121212;text-decoration:none;background:#fff}
 .gosite i{width:9px;height:9px;border-radius:50%;background:#f3ff00;box-shadow:0 0 0 1px #121212;animation:gsp 1.6s ease-in-out infinite}
 @keyframes gsp{50%{background:#121212}}
 @media (hover:hover){.gosite:hover{background:#121212;color:#fff}}
@@ -888,7 +889,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261209k">
+<link rel="stylesheet" href="paper.css?v=261209l">
 </head>
 <body>
 <div class="wrap">
@@ -906,10 +907,10 @@ section.s.zsec>h2{margin-bottom:22px!important}
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261209k"></script>
-<script src="less.js?v=261209k"></script>
-<script src="extra.js?v=261209k"></script>
-<script src="dims.js?v=261209k"></script>
+<script src="more.js?v=261209l"></script>
+<script src="less.js?v=261209l"></script>
+<script src="extra.js?v=261209l"></script>
+<script src="dims.js?v=261209l"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -949,7 +950,7 @@ const DIAG={keramat:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209k`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261209l`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1243,8 +1244,9 @@ else{
  lb.querySelector('.x').onclick=close;lb.querySelector('.l').onclick=()=>show(lk-1);lb.querySelector('.r').onclick=()=>show(lk+1);
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
 
- /* a project with its own website: a button under THE PROJECT */
- if(p.site){const h2=el.querySelector('section.s.proj>h2')||el.querySelector('section.s>h2');if(h2)h2.insertAdjacentHTML('beforeend',`<a class="gosite" href="${p.site[1]}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>Go to the full site · ${esc(p.site[0])} ↗</a>`)}
+ /* projects with a page on Colllab's site (and any with a site of their own): blinking buttons under THE PROJECT */
+ {const go=[...(CLB?[['the full project on Colllab',CLB]]:[]),...(p.site?[['the full site · '+p.site[0],p.site[1]]]:[])];const h2=el.querySelector('section.s.proj>h2')||el.querySelector('section.s>h2');
+  if(go.length&&h2)h2.insertAdjacentHTML('beforeend',`<span class="gos">${go.map(([t,u])=>`<a class="gosite" href="${u}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>Go to ${esc(t)} ↗</a>`).join('')}</span>`)}
  /* Talks: the play button swaps the poster or clip for the talk itself (privacy-enhanced, no related videos at the end) */
  el.querySelectorAll('.tkp').forEach(b=>b.onclick=()=>{if(ONC){open('https://www.youtube.com/watch?v='+b.dataset.tk);return}const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.tk}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;const v=b.parentNode;v.innerHTML='';v.appendChild(f)});
  /* Method drawings (XL to XS): click one to see the whole row large */
@@ -1451,6 +1453,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261209k"></script>
+<script src="paper.js?v=261209l"></script>
 </body>
 </html>
