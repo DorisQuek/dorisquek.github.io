@@ -989,7 +989,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261210f">
+<link rel="stylesheet" href="paper.css?v=261210g">
 </head>
 <body>
 <div class="wrap">
@@ -1007,10 +1007,10 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261210f"></script>
-<script src="less.js?v=261210f"></script>
-<script src="extra.js?v=261210f"></script>
-<script src="dims.js?v=261210f"></script>
+<script src="more.js?v=261210g"></script>
+<script src="less.js?v=261210g"></script>
+<script src="extra.js?v=261210g"></script>
+<script src="dims.js?v=261210g"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1050,7 +1050,7 @@ const DIAG={keramatWas:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261210f`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261210g`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1659,6 +1659,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261210f"></script>
+<script src="paper.js?v=261210g"></script>
 </body>
 </html>

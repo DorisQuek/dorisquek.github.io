@@ -918,7 +918,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
 .mast2 h1.nm1{font-size:46px!important;line-height:48px!important;letter-spacing:-.02em!important}
 @media (max-width:1099px){.mast2{padding:36px 0 30px!important}.mast2 h1.nm1{font-size:34px!important;line-height:37px!important}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261210f">
+<link rel="stylesheet" href="paper.css?v=261210g">
 <style>/* simple homepage (Dec 2026): one film per study focus beside a plain list. The old spread (.strip) stays in the file, hidden. */
 .strip,.peek{display:none!important}
 .fr{margin:8px 0 72px}
@@ -927,10 +927,11 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
 .frh h2{font:500 26px/1.15 'IBM Plex Serif',Georgia,serif;margin:0;letter-spacing:-.01em}
 .frh h2 a{color:inherit;text-decoration:none}.frh h2 a:hover{text-decoration:underline}
 .frh .n{font:500 12px/1 'IBM Plex Mono',monospace;color:#777}
-.frh p{font:13px/1.4 Inter,system-ui,sans-serif;color:#666;margin:0 0 0 auto;text-align:right;max-width:46ch}
+.frh{flex-wrap:wrap}.frh p{flex-basis:100%;font:13px/1.4 Inter,system-ui,sans-serif;color:#666;margin:4px 0 0 30px;text-align:left}
 .frv{margin:0;align-self:start}
 .frv a{display:block;aspect-ratio:16/9;background:#eee;overflow:hidden}
-.frv video,.frv img{width:100%;height:100%;object-fit:cover;display:block}
+.frv video,.frv a>img{width:100%;height:100%;object-fit:cover;display:block}
+.frv a.axo{background:#fff;border:1px solid #e4e4e4}.frx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:100%;padding:3% 4%;box-sizing:border-box;gap:2% 4%}.frx img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
 .frv figcaption{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#555;margin-top:8px}
 .frl{list-style:none;margin:0;padding:0;font:14px/1.35 Inter,system-ui,sans-serif}
 .frl li{border-bottom:1px solid #e4e4e4}
@@ -951,6 +952,12 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
 .frp a:hover b,.frp li.on a b{background:#f3ff00}
 .frp li.on a::before{background:#f3ff00;box-shadow:0 0 0 3px #fff,0 0 0 4px #121212}
 .frw{scroll-margin-top:24px}
+.mast2{position:relative}.arcx{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;gap:10px;align-items:center;padding:12px 18px;background:#f3ff00;color:#121212;text-decoration:none;font:500 13px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;box-shadow:0 0 0 1px #121212,0 0 18px rgba(243,255,0,.75)}
+.arcx::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:arcx 3.2s ease-in-out infinite}
+@keyframes arcx{0%,55%{left:-60%}100%{left:130%}}
+.arcx:hover{box-shadow:0 0 0 1px #121212,0 0 28px rgba(243,255,0,1)}.arcx:hover i{transform:translateX(3px)}.arcx i{font-style:normal;transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.arcx::after{animation:none;display:none}}
+@media (max-width:899px){.arcx{position:static;transform:none;margin-top:14px;order:9}}
 @media (max-width:899px){.frp ol{grid-template-columns:1fr;row-gap:12px}.frp ol::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}.frp li::after{display:none}.frp a{padding:0 0 0 24px}.frp a::before{top:3px}.frp a span{display:inline;margin-right:8px}.frp a b{font-size:15px}}
 @media (max-width:899px){.frw{display:block;padding:22px 0 28px}.frh{flex-wrap:wrap;gap:4px 12px}.frh h2{font-size:22px}.frh p{flex-basis:100%;margin:2px 0 0;text-align:left}.frl{margin-top:16px}}
 </style>
@@ -971,7 +978,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
   </nav>
 
 
-  <header class="mast2"><h1 class="nm1" aria-label="Doris Quek">Doris Quek</h1><p class="role rl3">Architect · Educator · Curator</p><p class="role sw"><b>Selected works, 2012–2026</b></p></header>
+  <header class="mast2"><a class="arcx" href="archive.html"><span>Archive</span><i aria-hidden="true">→</i></a><h1 class="nm1" aria-label="Doris Quek">Doris Quek</h1><p class="role rl3">Architect · Educator · Curator</p><p class="role sw"><b>Selected works, 2012–2026</b></p></header>
   <section class="strip" aria-label="Selected projects">
     <div class="tabs" id="tabs" role="tablist" aria-label="Study focuses"></div>
     <div class="stage" id="stage" aria-live="polite"></div>
@@ -1418,14 +1425,14 @@ else document.body.classList.add('soft');
 <script>/* simple homepage: five study focuses, each one film and its projects (main focus), newest first. Only the film in view plays. */
 (function(){
 const FR=[['Creative Archival','archive','Oral history · Measured drawing · Film & photography · Mapping','unreel','l01','Unreel Pangkor Living Museum'],
-['Art & Curatorial','reimagine','Curation · Exhibition design · Literary adaptation · Digital transformation','cosmicomic','l01','Cosmicomic Toyscape'],
+['Art & Curatorial','reimagine','Curation · Exhibition design · Literary adaptation · Digital transformation','rezeki','l01','Rezeki'],
 ['Material & Tectonic','make','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping','symphony-pavilion','l01','Horizons of Intersection: Symphony Pavilion'],
-['Participatory Build','part','Co-design · Live-build · Community workshop · Participatory game','paws-eden','v00','Paw’s Eden'],
-['Space Activation','place','Public-space intervention · Temporary installation · Play & programming','parking-day','p01','Parking Day · Carpark Intervention']];
-const LIST=[[["sungai-lembing","Revisit Sungai Lembing","重见林明","2026–27"],["new-villages","Reflections of New Villages","映照新村","2025–26"],["rezeki","Rezeki","隨遇而生","2026"],["creative-archival","Creative Archival Workshop","","2025–26"],["reimagining-charcoal","Re:imagining Charcoal","再造炭想","2024–25"],["gap-space","Gap_Space.Pasar","","2024–26"],["reel-life","Reel Life Archival","沿海档案","2023–26"],["unreel","Unreel Pangkor Living Museum","","2023"],["lukis-siang-malam","Lukis Siang Malam","","2020"],["temu-tamu-timun","Temu Tamu Timun","","2020–21"],["pasal-pasar","Pasal Pasar","","2018–19"]],[["body-architecture","Body Architecture","","2022–23"],["invisible-city","Invisible City · A Room to ___","","2022–23"],["tan-kah-kee","Tan Kah Kee Memorial","","2023"],["hainan","Hainan Museum","","2023"],["project-cosimo","Project Cosimo","","2022–23"],["duologue","Duologue","","2020–21"],["cosmicomic","Cosmicomic Toyscape","","2017"],["tracing-calvino","Tracing Calvino","","2016"],["miniature-town","Miniature Town","","2016"]],[["unfolding-daylight","Unfolding Daylight","","2026"],["xiao-en","之索椅親","","2026"],["cycu-eco-materiality","Eco-Material × Water Workshop","","2026"],["hands-together","Hands Together","","2024–25"],["barely-grounded","Barely Grounded","","2024"],["symphony-pavilion","Horizons of Intersection: Symphony Pavilion","","2024"],["living-museum-studio","Living Museum Studio","","2023"],["forest-school","Forest School","","2023"],["new-vernacular-ground","New Vernacular Ground","","2022"],["bamboo-joinery","Bamboo Joinery","","2022"],["paper-reciprocal","Paper Reciprocal","","2020–21"],["keramat","Keramat Garden Library","","2020–21"],["public-plays","Public Plays · Belemang Playscape","","2020"],["form-play","Form Play Precedence","","2022"],["wooden-joinery","Wooden Joinery","","2018–20"],["sasaran","Sasaran Installation Park","","2012"]],[["light-up-sinderut","Light-Up Sinderut","","2024–25"],["shoka","Sho'ka Participatory Game","","2024"],["paws-eden","Paw's Eden","","2022"],["latrine","Latrine Project","","2016–17"]],[["pj6-micro-park","PJ6 Micro Park","","2018–19"],["kongsikl","Activating KongsiKL","","2016"],["parking-day","Parking Day · Carpark Intervention","","2018–19"],["urban-linear-park","Urban Linear Park","","2016"]]];
+['Participatory Build','part','Co-design · Live-build · Community workshop · Participatory game','keramat','l01','Keramat Garden Library'],
+['Space Activation','place','Public-space intervention · Temporary installation · Play & programming','pj6-micro-park','axo','PJ6 Micro Park · six modules']];
+const LIST=[[["sungai-lembing","Revisit Sungai Lembing","重见林明","2026–27"],["new-villages","Reflections of New Villages","映照新村","2025–26"],["creative-archival","Creative Archival Workshop","","2025–26"],["reimagining-charcoal","Re:imagining Charcoal","再造炭想","2024–25"],["gap-space","Gap_Space.Pasar","","2024–26"],["reel-life","Reel Life Archival","沿海档案","2023–26"],["unreel","Unreel Pangkor Living Museum","","2023"],["lukis-siang-malam","Lukis Siang Malam","","2020"],["temu-tamu-timun","Temu Tamu Timun","","2020–21"],["pasal-pasar","Pasal Pasar","","2018–19"]],[["rezeki","Rezeki","隨遇而生","2026"],["body-architecture","Body Architecture","","2022–23"],["invisible-city","Invisible City · A Room to ___","","2022–23"],["tan-kah-kee","Tan Kah Kee Memorial","","2023"],["hainan","Hainan Museum","","2023"],["project-cosimo","Project Cosimo","","2022–23"],["duologue","Duologue","","2020–21"],["cosmicomic","Cosmicomic Toyscape","","2017"],["tracing-calvino","Tracing Calvino","","2016"],["miniature-town","Miniature Town","","2016"]],[["unfolding-daylight","Unfolding Daylight","","2026"],["xiao-en","之索椅親","","2026"],["cycu-eco-materiality","Eco-Material × Water Workshop","","2026"],["hands-together","Hands Together","","2024–25"],["barely-grounded","Barely Grounded","","2024"],["symphony-pavilion","Horizons of Intersection: Symphony Pavilion","","2024"],["living-museum-studio","Living Museum Studio","","2023"],["forest-school","Forest School","","2023"],["new-vernacular-ground","New Vernacular Ground","","2022"],["bamboo-joinery","Bamboo Joinery","","2022"],["paper-reciprocal","Paper Reciprocal","","2020–21"],["public-plays","Public Plays · Belemang Playscape","","2020"],["form-play","Form Play Precedence","","2022"],["wooden-joinery","Wooden Joinery","","2018–20"],["sasaran","Sasaran Installation Park","","2012"]],[["light-up-sinderut","Light-Up Sinderut","","2024–25"],["shoka","Sho'ka Participatory Game","","2024"],["paws-eden","Paw's Eden","","2022"],["keramat","Keramat Garden Library","","2020–21"],["latrine","Latrine Project","","2016–17"]],[["pj6-micro-park","PJ6 Micro Park","","2018–19"],["kongsikl","Activating KongsiKL","","2016"],["parking-day","Parking Day · Carpark Intervention","","2018–19"],["urban-linear-park","Urban Linear Park","","2016"]]];
 const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const box=document.getElementById('fr');if(!box)return;
-box.innerHTML=`<nav class="frp" aria-label="Study focuses as a process"><p class="frpl">Study focus · one process</p><ol>${FR.map(([t,a],k)=>`<li data-k="${k}"><a href="#focus-${a}"><span>0${k+1}</span><b>${t}</b></a></li>`).join('')}</ol></nav>`+FR.map(([t,a,m,id,v,cap],k)=>`<article class="frw" id="focus-${a}" data-k="${k}"><header class="frh"><span class="n">0${k+1}</span><h2>${t}</h2><p>${m}</p></header><figure class="frv"><a href="project.html?p=${id}" aria-label="${esc(cap)}">${v[0]==='p'?`<img src="media/${id}/${v}.jpg" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" poster="media/${id}/${v}.jpg" data-src="media/${id}/${v}.mp4"></video>`}</a><figcaption>${esc(cap)}</figcaption></figure><ul class="frl">${LIST[k].slice().sort((p,q)=>String(q[3]).slice(0,4)-String(p[3]).slice(0,4)).map(([pid,n,zh,y])=>`<li${pid===id?' class="on"':''}><a href="project.html?p=${pid}"><span class="y">${esc(String(y).slice(0,4))}</span><b>${esc(n)}${zh?` <i>${esc(zh)}</i>`:''}</b></a></li>`).join('')}</ul></article>`).join('');
+box.innerHTML=`<nav class="frp" aria-label="Study focuses as a process"><p class="frpl">Study focus · one process</p><ol>${FR.map(([t,a],k)=>`<li data-k="${k}"><a href="#focus-${a}"><span>0${k+1}</span><b>${t}</b></a></li>`).join('')}</ol></nav>`+FR.map(([t,a,m,id,v,cap],k)=>`<article class="frw" id="focus-${a}" data-k="${k}"><header class="frh"><span class="n">0${k+1}</span><h2>${t}</h2><p>${m}</p></header><figure class="frv"><a${v==='axo'?' class="axo"':''} href="project.html?p=${id}" aria-label="${esc(cap)}">${v==='axo'?`<span class="frx">${[1,2,3,4,5,6].map(n=>`<img src="media/${id}/k0${n}.png" alt="Module ${n}, axonometric" loading="lazy">`).join('')}</span>`:v[0]==='p'?`<img src="media/${id}/${v}.jpg" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" poster="media/${id}/${v}.jpg" data-src="media/${id}/${v}.mp4"></video>`}</a><figcaption>${esc(cap)}</figcaption></figure><ul class="frl">${LIST[k].slice().sort((p,q)=>String(q[3]).slice(0,4)-String(p[3]).slice(0,4)).map(([pid,n,zh,y])=>`<li${pid===id?' class="on"':''}><a href="project.html?p=${pid}"><span class="y">${esc(String(y).slice(0,4))}</span><b>${esc(n)}${zh?` <i>${esc(zh)}</i>`:''}</b></a></li>`).join('')}</ul></article>`).join('');
 if(!('IntersectionObserver' in window))return;
 const steps=box.querySelectorAll('.frp li'),sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)steps.forEach(l=>l.classList.toggle('on',l.dataset.k===e.target.dataset.k))}),{rootMargin:'-45% 0px -50% 0px'});box.querySelectorAll('.frw').forEach(w=>sio.observe(w));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1433,7 +1440,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 box.querySelectorAll('video').forEach(v=>io.observe(v));
 })();
 </script>
-<script src="paper.js?v=261210f"></script>
+<script src="paper.js?v=261210g"></script>
 <script>/* phones: the Scroll hint steps aside once the visitor has started scrolling, so it never sits on a heading */
 (function(){var pk=document.getElementById('peek');if(!pk)return;var f=function(){pk.classList.toggle('away',scrollY>60)};addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>
