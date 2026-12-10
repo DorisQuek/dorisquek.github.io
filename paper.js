@@ -18,6 +18,8 @@
   /* credits: organisations join "With"; every person credited is listed under Place, by name, in alphabetical order.
      Text still to confirm is left out; Doris herself is not listed on her own site. */
   var cr=[].concat(p.credits||[]).map(function(c){return [c[0],c[1],1]});
+  /* a short card (card:1) leaves the team lists to Colllab's page */
+  if(p.card)cr=cr.filter(function(c){return !/^(team|volunteers|photos|project leader)$/i.test(String(c[0]).trim())});
   if(!cr.length&&p.credit)String(p.credit).split(/<b>/).forEach(function(seg){var m=seg.split('</b>');if(m.length>1)cr.push([m[0],m[1]]);else if(seg.trim())cr.push(['With',seg,1])});
   /* in a credits list "With" means organisations; in a one-line credit after the hosts it introduces the people */
   var ORG=function(c){var l=String(c[0]).trim();return /^(partners?|supported by|hosted by|venue( sponsor)?|sponsors?|course|client|design|curation|installation|materials|initiator|collaborators|community|event by|organi[sz]ed by|organi[sz]ers?|in collaboration)/i.test(l)||(c[2]&&/^with$/i.test(l))};
@@ -33,7 +35,7 @@
   var key=function(x){return x.replace(/\([^)]*\)/g,'').replace(/[^a-z0-9\u3400-\u9fff]/gi,'').toLowerCase()};
   var uniq=function(a){var s={};return a.filter(function(x){var k=key(x);if(!k||s[k])return false;s[k]=1;return true})};
   orgs=uniq(orgs);var ok={};orgs.forEach(function(x){ok[key(x)]=1});ppl=uniq(ppl).filter(function(x){return !ok[key(x)]}).sort(function(a,b){return a.localeCompare(b,'en',{sensitivity:'base'})});
-  var rows=[['Role',clean(p.role)],['With',orgs.join(' · ')],['Place',clean(p.place)],['Credits',ppl.join(' · ')],['When',clean(p.y)]]
+  var rows=[['Role',clean(p.role)],['With',orgs.join(' · ')],['Place',clean(p.place)],['Credits',ppl.join(' · ')]]
     .filter(function(r){return r[1]});
   var quote=clean(p.quote);
 
@@ -43,7 +45,8 @@
     if(document.querySelector('.pp-note'))return true;
     if(rows.length){
       var n=document.createElement('aside');n.className='pp-note';n.setAttribute('aria-label','Notes');
-      n.innerHTML=rows.map(function(r){return '<p><span>'+r[0]+'</span>'+esc(r[1])+'</p>'}).join('');
+      /* a long credit list (a whole studio) folds: the first names, then the rest behind a toggle */
+      n.innerHTML=rows.map(function(r){if(r[0]==='Credits'&&ppl.length>8)return '<details class="ppcr"><summary><span>'+r[0]+'</span>'+esc(ppl.slice(0,4).join(' · '))+' <b>+ '+(ppl.length-4)+' more</b></summary><p>'+esc(ppl.slice(4).join(' · '))+'</p></details>';return '<p><span>'+r[0]+'</span>'+esc(r[1])+'</p>'}).join('');
       lede.parentNode.insertBefore(n,lede);
     }
     var two=document.querySelector('#page .omb > .otx');

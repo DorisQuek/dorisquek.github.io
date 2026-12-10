@@ -14,15 +14,8 @@
   padding-bottom:8px;border-bottom:var(--hair)}
 
 
-/* photo strip: each photo is a mounted plate with its number underneath */
-.gstrip{padding:6px 0 4px}
-.gstrip .gtrack button{position:relative;background:#fff!important;padding:var(--pm) var(--pm) calc(var(--pm) + 18px)!important;
-  box-shadow:0 0 0 .5px #cfcfca;transition:transform .35s cubic-bezier(.3,.7,.3,1),box-shadow .35s}
-.gstrip .gtrack button::after{content:attr(aria-label);position:absolute;left:var(--pm);bottom:calc(var(--pm) - 1px);
-  font:400 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--crop)}
-@media (hover:hover){
-  .gstrip:not(.drag) .gtrack button:hover{transform:translateY(-3px);box-shadow:0 0 0 .5px #bdbdb7,var(--lift)}
-}
+/* photo strip: plain photos side by side, no frame and no numbers (Doris, 9 Dec 2026) */
+.gstrip .gtrack button{background:none!important;padding:0!important;box-shadow:none}
 
 /* sections are spreads: a hairline instead of the heavy rule (page numbers removed 8 Dec) */
 #page section.s{position:relative;border-top:var(--hair)!important}
@@ -538,3 +531,6 @@
 #page .bapair figcaption b{font:500 11px/1.55 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#121212;margin-right:6px}
 @media (max-width:760px){#page .bapair .barow{grid-template-columns:1fr;gap:20px}}
 @media (prefers-reduced-motion:reduce){#page .carts .wxb-seq,#page .carts .wxb-seq img{transition:none}}
+/* long credit lists fold (9 Dec 2026) */
+.pp-note details.ppcr{margin:0 0 6px}.pp-note details.ppcr summary{list-style:none;cursor:pointer}.pp-note details.ppcr summary::-webkit-details-marker{display:none}
+.pp-note details.ppcr summary b{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:2px}.pp-note details.ppcr[open] summary b{display:none}.pp-note details.ppcr p{margin:0}

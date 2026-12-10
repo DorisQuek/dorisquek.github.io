@@ -486,14 +486,14 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
 </div>
 <script>
 /* one symbol per study focus, used beside the focus names (and alone where the names stand upright) */
-window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
- '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 5.5h11M5.5 8.2h3"/></svg>',
+window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 5.5h11M5.5 8.2h3"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11"/><rect class="f" x="5" y="5" width="4" height="4"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.6 12.2H1.4Z M7 1.8V12.2"/></svg>',
+ '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
 </script>
-<script src="more.js?v=261209b"></script>
-<script src="less.js?v=261209b"></script>
+<script src="more.js?v=261210h"></script>
+<script src="less.js?v=261210h"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -502,64 +502,66 @@ const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#12
 const PL=[['Colllab','Colllab 社計手'],['UCSI','UCSI University'],['Grassspace','Grassspace Design 草草'],['Independent','Doris Quek · Personal']];
 const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',Independent:'R'};
 const FOC=[
- ['Participatory','Co-design · Live-build · Community workshop · Participatory game'],
  ['Creative Archival','Oral history · Measured drawing · Film & photography · Mapping'],
- ['Curatorial Design','Curation · Exhibition design · Literary adaptation · Digital transformation · Artwork'],
+ ['Art & Curatorial','Curation · Exhibition design · Literary adaptation · Digital transformation · Artwork'],
  ['Material & Tectonic','Material experimentation · Joinery, modular, tensile · Fabrication & prototyping · Digital fabrication'],
+ ['Participatory Build','Co-design · Live-build · Community workshop · Participatory game'],
  ['Space Activation','Public-space intervention · Temporary installation · Play & programming · Tactical urbanism']];
 /* x positions (% of page width) of the five focus marks per view; refined by fitCols() once fonts load */
 let XL=[55,62.5,70,77.5,85];let XS=[42,46,50,54,58];
 const OUT=['Exhibition','Live-build / Installation','Studio / Workshop','Digital'];/* four outcomes */
 /* name, chinese, year label, year, outcomes, home platform, platforms, focus (L / s = has the focus, - = not), page */
 const P=[
-['Revisit Sungai Lembing','重见林明','2026–27',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLLss','sungai-lembing'],
-['Reflections of New Villages','映照新村','2025–26',2026,'Exhibition Digital','UCSI','UCSI Grassspace Colllab','-LLs-','new-villages'],
-['Rezeki','隨遇而生','2026',2026,'Exhibition Digital','Colllab','Colllab','-LLs-','rezeki'],
-['Chung Hwa Centenary Museum','中华女校百年印记','2026',2026,'Exhibition','Grassspace','Grassspace','-sL--','chung-hwa'],
-['Unfolding Daylight','','2026',2026,'Installation','UCSI','UCSI','---L-','unfolding-daylight'],
-['之索椅親','','2026',2026,'Installation','Grassspace','Grassspace','--sL-','xiao-en'],
-['Eco-Material × Water Workshop','','2026',2026,'Workshop','UCSI','UCSI','s--L-','cycu-eco-materiality'],
-['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','LL---','creative-archival'],
-['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','-LsLs','reimagining-charcoal'],
-['Gap_Space.Pasar','','2025',2025,'Workshop','Colllab','Colllab','sL-sL','gap-space'],
-['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','L--LL','hands-together'],
-['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','L----','light-up-sinderut'],
-['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','s--LL','barely-grounded'],
-['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','s--LL','symphony-pavilion'],
-["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','L----','shoka'],
-['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LLssL','unreel'],
-['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','s--LL','living-museum-studio'],
-['Body Architecture','','2022–23',2022,'Studio Digital','UCSI','UCSI','--Ls-','body-architecture'],
-['Invisible City · A Room to ___','','2022–23',2022,'Studio','UCSI','UCSI','--L--','invisible-city'],
-['Tan Kah Kee Memorial','','2023',2023,'Exhibition','Grassspace','Grassspace','-sLs-','tan-kah-kee'],
-['Hainan Museum','','2023',2023,'Exhibition','Grassspace','Grassspace','-sLs-','hainan'],
-['Forest School','','2023',2023,'Architecture','Grassspace','Grassspace','---L-','forest-school'],
-['New Vernacular Ground','','2022',2022,'Installation','Grassspace','UCSI Grassspace','--sL-','new-vernacular-ground'],
-["Paw's Eden",'','2022',2022,'Live-Build','Colllab','Colllab','L--sL','paws-eden'],
-['Bamboo Joinery','','2022',2022,'Studio','UCSI','UCSI','---L-','bamboo-joinery'],
-['Project Cosimo','','2022–23',2022,'Studio','UCSI','UCSI','--L--','project-cosimo'],
-['Paper Reciprocal','','2020–21',2020,'Studio','UCSI','UCSI','---L-','paper-reciprocal'],
-['Lukis Siang Malam','','2020',2020,'Workshop','UCSI','UCSI','-L---','lukis-siang-malam'],
-['Temu Tamu Timun','','2020–21',2020,'Exhibition Workshop','UCSI','UCSI','-L---','temu-tamu-timun'],
-['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','L--LL','keramat'],
-['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','L--LL','public-plays'],
-['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','Independent','Independent','-LL--','pasal-pasar'],
-['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','---L-','form-play'],
-['Wooden Joinery','','2018–20',2018,'Studio','UCSI','UCSI','---L-','wooden-joinery'],
-['PJ6 Micro Park','','2018–19',2019,'Live-Build','Independent','Independent','s--sL','pj6-micro-park'],
-['Activating KongsiKL','','2016',2016,'Installation','Independent','Independent','s---L','kongsikl'],
+['Revisit Sungai Lembing','重见林明','2026–27',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLsLs','sungai-lembing'],
+['Reflections of New Villages','映照新村','2025–26',2026,'Exhibition Digital','UCSI','UCSI Grassspace Colllab','LLs--','new-villages'],
+['Rezeki','隨遇而生','2026',2026,'Exhibition Digital','Colllab','Colllab','LLs--','rezeki'],
+['Chung Hwa Centenary Museum','中华女校百年印记','2026',2026,'Exhibition','Grassspace','Grassspace','sL---','chung-hwa'],
+['Unfolding Daylight','','2026',2026,'Installation','UCSI','UCSI','--L--','unfolding-daylight'],
+['之索椅親','','2026',2026,'Installation','Grassspace','Grassspace','-sL--','xiao-en'],
+['Eco-Material × Water Workshop','','2026',2026,'Workshop','UCSI','UCSI','--Ls-','cycu-eco-materiality'],
+['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','L--L-','creative-archival'],
+['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','LsL-s','reimagining-charcoal'],
+['Gap_Space.Pasar','','2024–26',2025,'Workshop','Colllab','Colllab','L-ssL','gap-space'],
+['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','--LLL','hands-together'],
+['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','---L-','light-up-sinderut'],
+['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','--LsL','barely-grounded'],
+['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','--LsL','symphony-pavilion'],
+["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','---L-','shoka'],
+['Reel Life Archival','沿海档案','2023–26',2023,'Research Digital','Colllab','Colllab','LL-s-','reel-life'],
+['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LssLL','unreel'],
+['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','--LsL','living-museum-studio'],
+['Body Architecture','','2022–23',2022,'Studio Digital','UCSI','UCSI','-Ls--','body-architecture'],
+['Invisible City · A Room to ___','','2022–23',2022,'Studio','UCSI','UCSI','-L---','invisible-city'],
+['Tan Kah Kee Memorial','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','tan-kah-kee'],
+['Hainan Museum','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','hainan'],
+['Forest School','','2023',2023,'Architecture','Grassspace','Grassspace','--L--','forest-school'],
+['New Vernacular Ground','','2022',2022,'Installation','Grassspace','UCSI Grassspace','-sL--','new-vernacular-ground'],
+["Paw's Eden",'','2022',2022,'Live-Build','Colllab','Colllab','--sLL','paws-eden'],
+['Bamboo Joinery','','2022',2022,'Studio','UCSI','UCSI','--L--','bamboo-joinery'],
+['Project Cosimo','','2022–23',2022,'Studio','UCSI','UCSI','-L---','project-cosimo'],
+['Paper Reciprocal','','2020–21',2020,'Studio','UCSI','UCSI','--L--','paper-reciprocal'],
+['Lukis Siang Malam','','2020',2020,'Workshop','UCSI','UCSI','L----','lukis-siang-malam'],
+['Temu Tamu Timun','','2020–21',2020,'Exhibition Workshop','UCSI','UCSI','L----','temu-tamu-timun'],
+['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','--LLL','keramat'],
+['Duologue','','2020–21',2021,'Digital','Colllab','Colllab','-L-s-','duologue'],
+['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','--LLL','public-plays'],
+['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','Independent','Independent','LL---','pasal-pasar'],
+['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','--L--','form-play'],
+['Wooden Joinery','','2018–20',2018,'Studio','UCSI','UCSI','--L--','wooden-joinery'],
+['PJ6 Micro Park','','2018–19',2019,'Live-Build','Independent','Independent','--ssL','pj6-micro-park'],
+['Activating KongsiKL','','2016',2016,'Installation','Independent','Independent','---sL','kongsikl'],
 ['Parking Day · Carpark Intervention','','2018–19',2018,'Installation','Independent','Independent','----L','parking-day'],
-['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','Independent','Independent','s-Ls-','cosmicomic'],
+['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','Independent','Independent','-Lss-','cosmicomic'],
 ['Urban Linear Park','','2016',2016,'Installation','UCSI','UCSI','----L','urban-linear-park'],
-['Latrine Project','','2016–17',2016,'Live-Build','UCSI','UCSI','L----','latrine'],
-['Tracing Calvino','','2016',2016,'Workshop','Independent','Independent','--L--','tracing-calvino'],
-['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','--L--','miniature-town'],
-['Sasaran Installation Park','','2012',2012,'Live-Build','Independent','Independent','Ls-LL','sasaran']
+['Latrine Project','','2016–17',2016,'Live-Build','UCSI','UCSI','---L-','latrine'],
+['Tracing Calvino','','2016',2016,'Workshop','Independent','Independent','-L---','tracing-calvino'],
+['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','-L---','miniature-town'],
+['Sasaran Installation Park','','2012',2012,'Live-Build','Independent','Independent','s-LLL','sasaran']
 ].map(([n,zh,y,g,out,home,plat,f,id],i)=>({n,zh,y,g,out:out.split(' '),home,plat:plat.split(' '),f,id,i}));
 /* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
 {const MO={'Live-Build':'Live-build / Installation',Installation:'Live-build / Installation',Studio:'Studio / Workshop',Workshop:'Studio / Workshop'};P.forEach(p=>p.out=[...new Set(p.out.map(o=>MO[o]||o))])}
 /* recognition: grants and awards, shown as a one-line note once a project's row is highlighted */
-const RECOG={'new-villages':'Tourism Selangor grant, 2026','gap-space':'Village Vision pitch, 2025','reimagining-charcoal':'British Council grant, 2024–25','unreel':'Best Community Project, 2023','new-vernacular-ground':'Research grant, 2022','paws-eden':'Best Community Project, runner-up, 2022','keramat':'Best Community Project, 2020','public-plays':'Best Community Project, 2020','cosmicomic':'George Town Festival grant, 2017'};
+const RECOG={'new-villages':'Tourism Selangor grant, 2026','gap-space':'Village Vision Encouragement award, 2024','reimagining-charcoal':'British Council grant, 2024–25','unreel':'Best Community Project, 2023','new-vernacular-ground':'Research grant, 2022','paws-eden':'Best Community Project, runner-up, 2022','keramat':'Best Community Project, 2020','public-plays':'Best Community Project, 2020','cosmicomic':'George Town Festival grant, 2017'};
 
 /* place of each project, from the project pages' data, so search finds titles or locations */
 const LOC=Object.fromEntries([...(window.MORE||[]),...(window.LESS||[])].map(x=>[x.id,String(x.place||'').replace(/<[^>]*>/g,'')]));
@@ -702,63 +704,61 @@ if(document.fonts)document.fonts.ready.then(layout);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
 const P=[
-['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLLss','sungai-lembing',['Colllab','Grassspace']],
-['Reflections of New Villages','2025–26',2026,'-LLs-','new-villages',['UCSI','Colllab','Grassspace']],
-['Rezeki 隨遇而生','2026',2026,'-LLs-','rezeki',['Colllab']],
-['Chung Hwa Centenary Museum','2026',2026,'-sL--','chung-hwa',['Grassspace']],
-['Unfolding Daylight','2026',2026,'---L-','unfolding-daylight',['UCSI']],
-['之索椅親','2026',2026,'--sL-','xiao-en',['Grassspace']],
-['Eco-Material × Water Workshop','2026',2026,'s--L-','cycu-eco-materiality',['UCSI']],
-['Creative Archival Workshop','2025–26',2026,'LL---','creative-archival',['Grassspace']],
-['Re:imagining Charcoal','2024–25',2025,'-LsLs','reimagining-charcoal',['Colllab']],
-['Gap_Space.Pasar','2025',2025,'sL-sL','gap-space',['Colllab']],
-['Hands Together','2024–25',2025,'L--LL','hands-together',['UCSI']],
-['Light-Up Sinderut','2024–25',2025,'L----','light-up-sinderut',['Colllab']],
-['Barely Grounded','2024',2024,'s--LL','barely-grounded',['Grassspace']],
-['Horizons of Intersection: Symphony Pavilion','2024',2024,'s--LL','symphony-pavilion',['UCSI','Grassspace']],
-["Sho'ka Participatory Game",'2024',2024,'L----','shoka',['Colllab']],
-['Unreel Pangkor Living Museum','2023',2023,'LLssL','unreel',['Colllab']],
-['Living Museum Studio','2023',2023,'s--LL','living-museum-studio',['UCSI']],
-['Body Architecture','2022–23',2022,'--Ls-','body-architecture',['UCSI']],
-['Invisible City · A Room to ___','2022–23',2022,'--L--','invisible-city',['UCSI']],
-['Tan Kah Kee Memorial','2023',2023,'-sLs-','tan-kah-kee',['Grassspace']],
-['Hainan Museum','2023',2023,'-sLs-','hainan',['Grassspace']],
-['Forest School','2023',2023,'---L-','forest-school',['Grassspace']],
-['New Vernacular Ground','2022',2022,'--sL-','new-vernacular-ground',['UCSI','Grassspace']],
-["Paw's Eden",'2022',2022,'L--sL','paws-eden',['Colllab']],
-['Bamboo Joinery','2022',2022,'---L-','bamboo-joinery',['UCSI']],
-['Project Cosimo','2021–22',2021,'--L--','project-cosimo',['UCSI']],
-['Paper Reciprocal','2021',2021,'---L-','paper-reciprocal',['UCSI']],
-['Lukis Siang Malam','2020',2020,'-L---','lukis-siang-malam',['UCSI']],
-['Temu Tamu Timun','2020–21',2020,'-L---','temu-tamu-timun',['UCSI']],
-['Keramat Garden Library','2020–21',2021,'L--LL','keramat',['Colllab']],
-['Public Plays · Belemang Playscape','2020',2020,'L--LL','public-plays',['Colllab']],
-['Pasal Pasar','2018–19',2019,'-LL--','pasal-pasar',['Independent']],
-['Form Play Precedence','2022',2022,'---L-','form-play',['UCSI']],
-['Wooden Joinery','2018–20',2018,'---L-','wooden-joinery',['UCSI']],
-['PJ6 Micro Park','2018–19',2019,'s--sL','pj6-micro-park',['Independent']],
-['Activating KongsiKL','2016',2016,'s---L','kongsikl',['Independent']],
+['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLsLs','sungai-lembing',['Colllab','Grassspace']],
+['Reflections of New Villages','2025–26',2026,'LLs--','new-villages',['UCSI','Colllab','Grassspace']],
+['Rezeki 隨遇而生','2026',2026,'LLs--','rezeki',['Colllab']],
+['Chung Hwa Centenary Museum','2026',2026,'sL---','chung-hwa',['Grassspace']],
+['Unfolding Daylight','2026',2026,'--L--','unfolding-daylight',['UCSI']],
+['之索椅親','2026',2026,'-sL--','xiao-en',['Grassspace']],
+['Eco-Material × Water Workshop','2026',2026,'--Ls-','cycu-eco-materiality',['UCSI']],
+['Creative Archival Workshop','2025–26',2026,'L--L-','creative-archival',['Grassspace']],
+['Re:imagining Charcoal','2024–25',2025,'LsL-s','reimagining-charcoal',['Colllab']],
+['Gap_Space.Pasar','2024–26',2025,'L-ssL','gap-space',['Colllab']],
+['Hands Together','2024–25',2025,'--LLL','hands-together',['UCSI']],
+['Light-Up Sinderut','2024–25',2025,'---L-','light-up-sinderut',['Colllab']],
+['Barely Grounded','2024',2024,'--LsL','barely-grounded',['Grassspace']],
+['Horizons of Intersection: Symphony Pavilion','2024',2024,'--LsL','symphony-pavilion',['UCSI','Grassspace']],
+["Sho'ka Participatory Game",'2024',2024,'---L-','shoka',['Colllab']],
+['Reel Life Archival','2023–26',2023,'LL-s-','reel-life',['Colllab']],
+['Unreel Pangkor Living Museum','2023',2023,'LssLL','unreel',['Colllab']],
+['Living Museum Studio','2023',2023,'--LsL','living-museum-studio',['UCSI']],
+['Body Architecture','2022–23',2022,'-Ls--','body-architecture',['UCSI']],
+['Invisible City · A Room to ___','2022–23',2022,'-L---','invisible-city',['UCSI']],
+['Tan Kah Kee Memorial','2023',2023,'sLs--','tan-kah-kee',['Grassspace']],
+['Hainan Museum','2023',2023,'sLs--','hainan',['Grassspace']],
+['Forest School','2023',2023,'--L--','forest-school',['Grassspace']],
+['New Vernacular Ground','2022',2022,'-sL--','new-vernacular-ground',['UCSI','Grassspace']],
+["Paw's Eden",'2022',2022,'--sLL','paws-eden',['Colllab']],
+['Bamboo Joinery','2022',2022,'--L--','bamboo-joinery',['UCSI']],
+['Project Cosimo','2021–22',2021,'-L---','project-cosimo',['UCSI']],
+['Paper Reciprocal','2021',2021,'--L--','paper-reciprocal',['UCSI']],
+['Lukis Siang Malam','2020',2020,'L----','lukis-siang-malam',['UCSI']],
+['Temu Tamu Timun','2020–21',2020,'L----','temu-tamu-timun',['UCSI']],
+['Keramat Garden Library','2020–21',2021,'--LLL','keramat',['Colllab']],
+['Duologue','2020–21',2021,'-L-s-','duologue',['Colllab']],
+['Public Plays · Belemang Playscape','2020',2020,'--LLL','public-plays',['Colllab']],
+['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['Independent']],
+['Form Play Precedence','2022',2022,'--L--','form-play',['UCSI']],
+['Wooden Joinery','2018–20',2018,'--L--','wooden-joinery',['UCSI']],
+['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['Independent']],
+['Activating KongsiKL','2016',2016,'---sL','kongsikl',['Independent']],
 ['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['Independent']],
-['Cosmicomic Toyscape','2017',2017,'s-Ls-','cosmicomic',['Independent']],
+['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['Independent']],
 ['Urban Linear Park','2016',2016,'----L','urban-linear-park',['UCSI']],
-['Latrine Project','2016–17',2016,'L----','latrine',['UCSI']],
-['Tracing Calvino','2016',2016,'--L--','tracing-calvino',['Independent']],
-['Miniature Town','2016',2016,'--L--','miniature-town',['UCSI']],
-['Sasaran Installation Park','2012',2012,'Ls-LL','sasaran',['Independent']]
+['Latrine Project','2016–17',2016,'---L-','latrine',['UCSI']],
+['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['Independent']],
+['Miniature Town','2016',2016,'-L---','miniature-town',['UCSI']],
+['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['Independent']]
 ].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
 
 const TEACH=new Set(['living-museum-studio','invisible-city','body-architecture','bamboo-joinery','project-cosimo','paper-reciprocal','lukis-siang-malam','temu-tamu-timun','form-play','wooden-joinery','urban-linear-park','latrine','miniature-town','unfolding-daylight','cycu-eco-materiality','hands-together','symphony-pavilion','barely-grounded','creative-archival','new-vernacular-ground','new-villages']);
 
 const F=[
- {k:'part',name:'Participatory',def:'Building with communities.',
-  methods:['Co-design','Live-build','Community workshop','Participatory game'],
-  para:'These are projects that would not exist without the community’s hands and decisions: latrines co-designed with a Temuan village, a mobile playscape for Kampung Belemang, a children’s library that residents assembled in eight days, school rooms in Cambodia, micro-hydro power for Semai villages. Students build alongside villagers, and the methods, from conversation drawings to participatory games, are taught as part of the studio.',
-  key:['public-plays','keramat','hands-together','light-up-sinderut']},
  {k:'archive',name:'Creative Archival',def:'Recording what a place knows: people, places, livelihoods.',
   methods:['Oral history','Measured drawing & vernacular documentation','Film & photography','Mapping'],
   para:'Most projects begin by recording what a place knows before it changes: the daily routine of a wet market, the last boatbuilding on Pangkor, the memory of a tin mine that now lies underground. Students and residents work side by side on oral histories, measured drawings in the VERNADOC method, documentary film and layered maps. The records then go back to the people they came from, as community archives, exhibitions and living museums inside working sites.',
   key:['unreel','sungai-lembing','pasal-pasar','lukis-siang-malam']},
- {k:'reimagine',name:'Curatorial Design',def:'Giving recorded knowledge new form.',
+ {k:'reimagine',name:'Art & Curatorial',def:'Giving recorded knowledge new form.',
   methods:['Curation','Exhibition design','Literary adaptation','Digital transformation','Artwork'],
   para:'Recorded knowledge is given a new form so that it can be read again: curated museums and exhibitions, studios that adapt the writing of Italo Calvino into toys and tree houses, wearable apparatuses for sensing a city, and digital reconstructions such as 窿工撐架 Tunnel Timbering, a 3D simulation of underground mining work at Sungai Lembing. Interpretation is treated as design: deciding what a visitor sees, holds or walks through.',
   key:['hainan','cosmicomic','body-architecture','tan-kah-kee']},
@@ -766,31 +766,34 @@ const F=[
   methods:['Material experimentation','Joinery, modular, tensile','Fabrication & prototyping','Digital fabrication'],
   para:'Material and structure are researched by making. Studios move from a single joint to a whole system: plywood joinery, bamboo modules, paper reciprocal frames, bentwood and tensile pavilions, sun-printed lamps on altered umbrellas. Each is tested at 1:5 and then at full size. The same habit drives Re:imagining Charcoal, where 12 bio-brick and 12 bio-render samples were made from mangrove charcoal, local soil and crushed shells.',
   key:['wooden-joinery','bamboo-joinery','symphony-pavilion','unfolding-daylight']},
+ {k:'part',name:'Participatory Build',def:'Building with communities.',
+  methods:['Co-design','Live-build','Community workshop','Participatory game'],
+  para:'These are projects that would not exist without the community’s hands and decisions: latrines co-designed with a Temuan village, a mobile playscape for Kampung Belemang, a children’s library that residents assembled in eight days, school rooms in Cambodia, micro-hydro power for Semai villages. Students build alongside villagers, and the methods, from conversation drawings to participatory games, are taught as part of the studio.',
+  key:['public-plays','keramat','hands-together','light-up-sinderut']},
  {k:'place',name:'Space Activation',def:'Testing what a public space could become.',
   methods:['Public-space intervention','Temporary installation','Play & programming','Tactical urbanism'],
   para:'Small and often temporary interventions test what a public space could become before anything permanent is built: a parking bay on Jalan Sultan for a day, a micro park in Petaling Jaya, a carpark, the empty stalls and idle hours of a market. It began at Sasaran in 2012, where a row of burnt houses became an outdoor gallery, and it remains a way of handing a site back to the people who use it.',
-  key:['sasaran','pj6-micro-park','kongsikl','gap-space']}
-];
+  key:['sasaran','pj6-micro-park','kongsikl','gap-space']}];
 
 const Y0=2016,Y1=2026;
 /* the chart opens with 2012 (Sasaran, where it began), a break, then 2016 to 2026 */
 const YRS=[2012,...Array.from({length:Y1-Y0+1},(_,i)=>Y0+i)],COLS='.4fr '+(innerWidth>=1100?'150px':'8px')+' repeat('+(Y1-Y0+1)+',minmax(0,1fr))';/* a column after 2012 holds the focus names */
 /* research paths through the teaching, oldest first (edit names and members here) */
 const PATHS=[ /* [name, projects, focus row the line runs along] */
- ['Joinery',['wooden-joinery','paper-reciprocal','bamboo-joinery'],3],
- ['Tensile',['barely-grounded','symphony-pavilion','unfolding-daylight','xiao-en'],3],
- ['Italo Calvino',['tracing-calvino','cosmicomic','project-cosimo','body-architecture'],2],
- ['Museums & heritage exhibitions',['tan-kah-kee','hainan','chung-hwa','new-villages','sungai-lembing'],2],
- ['Pasar Old Klang Road',['pasal-pasar','lukis-siang-malam','temu-tamu-timun','creative-archival','gap-space'],1],
- ['Coastal trades',['unreel','reimagining-charcoal'],1],
- ['Live-build',['latrine','public-plays','keramat','paws-eden','hands-together','light-up-sinderut'],0],
+ ['Joinery',['wooden-joinery','paper-reciprocal','bamboo-joinery'],2],
+ ['Tensile',['barely-grounded','symphony-pavilion','unfolding-daylight','xiao-en'],2],
+ ['Italo Calvino',['tracing-calvino','cosmicomic','project-cosimo','body-architecture'],1],
+ ['Museums & heritage exhibitions',['tan-kah-kee','hainan','chung-hwa','new-villages','sungai-lembing'],1],
+ ['Pasar Old Klang Road',['pasal-pasar','lukis-siang-malam','temu-tamu-timun','creative-archival','gap-space'],0],
+ ['Coastal trades',['unreel','reimagining-charcoal'],0],
+ ['Live-build',['latrine','public-plays','keramat','paws-eden','hands-together','light-up-sinderut'],3],
  ['Space activation',['sasaran','urban-linear-park','parking-day','pj6-micro-park','kongsikl','public-plays','living-museum-studio','gap-space'],4]]
 /* one chart builder for both diagrams: teaching (UCSI) and practice (Colllab, Grassspace) */
 function drawChart(c,T,PATHS,o){o=o||{};
  /* each project is one band at the same position in every focus row it carries, so a project with two neighbouring
     focuses reads as one long rectangle running through both rows */
  let h='';
- F.forEach((f,k)=>{h+=`<a class="frow" href="research.html#${f.k}" data-k="${k}"><span class="fn">${f.name}</span><span class="cell"></span><span class="fgap"></span>${'<span class="cell"></span>'.repeat(YRS.length-1)}</a>`});
+ F.forEach((f,k)=>{h+=`<a class="frow" href="archive.html?focus=${f.k}" data-k="${k}"><span class="fn">${f.name}</span><span class="cell"></span><span class="fgap"></span>${'<span class="cell"></span>'.repeat(YRS.length-1)}</a>`});
  h+=`<div class="yrs" aria-hidden="true">${YRS.map((y,i)=>(i===1?'<span class="fgap"></span>':'')+`<span${i===1?' class="brk"':''}>’${String(y).slice(2)}</span>`).join('')}</div><div class="ov"></div>`;
  c.insertAdjacentHTML('beforeend',h);c.querySelectorAll('.frow,.yrs').forEach(r=>r.style.gridTemplateColumns=COLS);
  T=T.filter(p=>YRS.includes(p.g));const first=p=>[...p.f].findIndex(x=>x!=='-');
@@ -897,6 +900,8 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
  const sync=()=>document.querySelectorAll('nav.g a.pt').forEach(a=>{const b=keyBtn(a.dataset.pk);a.classList.toggle('on',!!b&&b.getAttribute('aria-pressed')==='true')});
  /* a click on a tab simply opens its page (UCSI, Colllab, Grassspace, or the personal view); hovering lights it in the diagram */
  const q=new URLSearchParams(location.search).get('plat');if(q&&keyBtn(q)){keyBtn(q).click()}setTimeout(sync,0);
+ /* ?focus=archive|reimagine|make|part|place opens the Archive on that study focus (from the project pages' focus marks) */
+ {const fq=['archive','reimagine','make','part','place'].indexOf(new URLSearchParams(location.search).get('focus'));const fb=fq>=0&&document.querySelector(`.fh button[data-f="${fq}"]`);if(fb)setTimeout(()=>fb.click(),0)}
  const R=document.getElementById('rows'),band=document.createElement('i');band.className='colband';band.setAttribute('aria-hidden','true');
  const put=()=>{if(!R.contains(band))R.appendChild(band);const k=R.dataset.col;if(k===undefined||k===''||k==='-1'){band.classList.remove('on');return}
   const fh=document.querySelectorAll('#fhs .fh')[+k];if(!fh){band.classList.remove('on');return}
