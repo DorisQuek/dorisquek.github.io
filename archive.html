@@ -492,8 +492,8 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
 </script>
-<script src="more.js?v=261210b"></script>
-<script src="less.js?v=261210b"></script>
+<script src="more.js?v=261210c"></script>
+<script src="less.js?v=261210c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -793,7 +793,7 @@ function drawChart(c,T,PATHS,o){o=o||{};
  /* each project is one band at the same position in every focus row it carries, so a project with two neighbouring
     focuses reads as one long rectangle running through both rows */
  let h='';
- F.forEach((f,k)=>{h+=`<a class="frow" href="research.html#${f.k}" data-k="${k}"><span class="fn">${f.name}</span><span class="cell"></span><span class="fgap"></span>${'<span class="cell"></span>'.repeat(YRS.length-1)}</a>`});
+ F.forEach((f,k)=>{h+=`<a class="frow" href="archive.html?focus=${f.k}" data-k="${k}"><span class="fn">${f.name}</span><span class="cell"></span><span class="fgap"></span>${'<span class="cell"></span>'.repeat(YRS.length-1)}</a>`});
  h+=`<div class="yrs" aria-hidden="true">${YRS.map((y,i)=>(i===1?'<span class="fgap"></span>':'')+`<span${i===1?' class="brk"':''}>’${String(y).slice(2)}</span>`).join('')}</div><div class="ov"></div>`;
  c.insertAdjacentHTML('beforeend',h);c.querySelectorAll('.frow,.yrs').forEach(r=>r.style.gridTemplateColumns=COLS);
  T=T.filter(p=>YRS.includes(p.g));const first=p=>[...p.f].findIndex(x=>x!=='-');
@@ -900,6 +900,8 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
  const sync=()=>document.querySelectorAll('nav.g a.pt').forEach(a=>{const b=keyBtn(a.dataset.pk);a.classList.toggle('on',!!b&&b.getAttribute('aria-pressed')==='true')});
  /* a click on a tab simply opens its page (UCSI, Colllab, Grassspace, or the personal view); hovering lights it in the diagram */
  const q=new URLSearchParams(location.search).get('plat');if(q&&keyBtn(q)){keyBtn(q).click()}setTimeout(sync,0);
+ /* ?focus=archive|reimagine|make|part|place opens the Archive on that study focus (from the project pages' focus marks) */
+ {const fq=['archive','reimagine','make','part','place'].indexOf(new URLSearchParams(location.search).get('focus'));const fb=fq>=0&&document.querySelector(`.fh button[data-f="${fq}"]`);if(fb)setTimeout(()=>fb.click(),0)}
  const R=document.getElementById('rows'),band=document.createElement('i');band.className='colband';band.setAttribute('aria-hidden','true');
  const put=()=>{if(!R.contains(band))R.appendChild(band);const k=R.dataset.col;if(k===undefined||k===''||k==='-1'){band.classList.remove('on');return}
   const fh=document.querySelectorAll('#fhs .fh')[+k];if(!fh){band.classList.remove('on');return}
