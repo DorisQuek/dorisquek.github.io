@@ -989,7 +989,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 .clbar b{font-weight:500;font-size:14px;white-space:nowrap}
 @media (hover:hover){.clbar:hover{background:#121212;color:#fff}.clbar:hover li span{color:#bbb}}
 </style>
-<link rel="stylesheet" href="paper.css?v=261210a">
+<link rel="stylesheet" href="paper.css?v=261210b">
 </head>
 <body>
 <div class="wrap">
@@ -1007,10 +1007,10 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261210a"></script>
-<script src="less.js?v=261210a"></script>
-<script src="extra.js?v=261210a"></script>
-<script src="dims.js?v=261210a"></script>
+<script src="more.js?v=261210b"></script>
+<script src="less.js?v=261210b"></script>
+<script src="extra.js?v=261210b"></script>
+<script src="dims.js?v=261210b"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1018,9 +1018,9 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const T=s=>`<span class="tbc">${s}</span>`;
 const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
 const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek · Personal'};
-const FOC=[['Participatory','part'],['Creative Archival','archive'],['Curatorial Design','reimagine'],['Material & Tectonic','make'],['Space Activation','place']];
+const FOC=[['Creative Archival','archive'],['Art & Curatorial','reimagine'],['Material & Tectonic','make'],['Participatory Build','part'],['Space Activation','place']];
 /* Archive order and focus marks, newest first (same as the Archive index) */
-const ORD=[['sungai-lembing','LLLss'],['new-villages','-LLs-'],['rezeki','-LLs-'],['chung-hwa','-sL--'],['unfolding-daylight','---L-'],['xiao-en','--sL-'],['cycu-eco-materiality','s--L-'],['creative-archival','LL---'],['reimagining-charcoal','-LsLs'],['gap-space','sL-sL'],['hands-together','L--LL'],['light-up-sinderut','L----'],['barely-grounded','s--LL'],['symphony-pavilion','s--LL'],['shoka','L----'],['reel-life','sLL--'],['unreel','LLssL'],['duologue','s-L--'],['living-museum-studio','s--LL'],['tan-kah-kee','-sLs-'],['hainan','-sLs-'],['forest-school','---L-'],['body-architecture','--Ls-'],['invisible-city','--L--'],['new-vernacular-ground','--sL-'],['paws-eden','L--sL'],['bamboo-joinery','---L-'],['project-cosimo','--L--'],['form-play','---L-'],['keramat','L--LL'],['paper-reciprocal','---L-'],['lukis-siang-malam','-L---'],['temu-tamu-timun','-L---'],['public-plays','L--LL'],['pasal-pasar','-LL--'],['pj6-micro-park','s--sL'],['wooden-joinery','---L-'],['parking-day','----L'],['cosmicomic','s-Ls-'],['kongsikl','s---L'],['urban-linear-park','----L'],['latrine','L----'],['tracing-calvino','--L--'],['miniature-town','--L--'],['sasaran','Ls-LL']];
+const ORD=[['sungai-lembing','LLsLs'],['new-villages','LLs--'],['rezeki','LLs--'],['chung-hwa','sL---'],['unfolding-daylight','--L--'],['xiao-en','-sL--'],['cycu-eco-materiality','--Ls-'],['creative-archival','L--L-'],['reimagining-charcoal','LsL-s'],['gap-space','L-ssL'],['hands-together','--LLL'],['light-up-sinderut','---L-'],['barely-grounded','--LsL'],['symphony-pavilion','--LsL'],['shoka','---L-'],['reel-life','LL-s-'],['unreel','LssLL'],['duologue','-L-s-'],['living-museum-studio','--LsL'],['tan-kah-kee','sLs--'],['hainan','sLs--'],['forest-school','--L--'],['body-architecture','-Ls--'],['invisible-city','-L---'],['new-vernacular-ground','-sL--'],['paws-eden','--sLL'],['bamboo-joinery','--L--'],['project-cosimo','-L---'],['form-play','--L--'],['keramat','--LLL'],['paper-reciprocal','--L--'],['lukis-siang-malam','L----'],['temu-tamu-timun','L----'],['public-plays','--LLL'],['pasal-pasar','LL---'],['pj6-micro-park','--ssL'],['wooden-joinery','--L--'],['parking-day','----L'],['cosmicomic','-Lss-'],['kongsikl','---sL'],['urban-linear-park','----L'],['latrine','---L-'],['tracing-calvino','-L---'],['miniature-town','-L---'],['sasaran','s-LLL']];
 const FM=Object.fromEntries(ORD);
 
 const MORE=(window.MORE||[]).map(p=>Object.assign({tier:'more'},p));
@@ -1050,7 +1050,7 @@ const DIAG={keramatWas:{
  }};
 /* the slider: hero and gallery first, then every photo of the project not used elsewhere on its page (extra.js, from tools/leftover-photos.js) */
 const photos=p=>{const b=p.tier==='more'?(p.gal||[]):(p.hero?[p.hero,...(p.gal||[])]:[]),x=p.card?[]:((window.EXTRA||{})[p.id]||[]).filter(f=>!b.includes(f));return [...b,...x]};
-const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261210a`};
+const U=(id,f,e)=>{const k=(/\.claudeusercontent\.com$/.test(location.hostname)?(window.BLOB||{}):{})[id+'/'+f+'.'+e];return k?'/_blob/'+k:`media/${id}/${f}.${e}?v=261210b`};
 const src=(p,f)=>U(p.id,f,'jpg');
 /* a clip uploaded without a still has no poster */
 const PO=(id,f)=>{const B=window.BLOB||{};return B[id+'/'+f+'.mp4']&&!B[id+'/'+f+'.jpg']?'':` poster="${U(id,f,'jpg')}"`};
@@ -1228,7 +1228,7 @@ else{
  /* CATALOGUE ENTRIES: a project's own list of works when it has one; otherwise its written story by section, its process stages,
     or its captioned clips; named for its main focus (Participatory process, Curatorial medium, …) */
  if(p.mode==='outcomes'&&!p.noCat&&!(p.list&&(p.list.own||p.list.items&&p.list.items.length>2))){
-  const NAMES=['Participatory process','Archival process','Curatorial medium','Material process','Activation process'],
+  const NAMES=['Archival process','Curatorial medium','Material process','Participatory process','Activation process'],
    fi=f.indexOf('L')>=0?f.indexOf('L'):Math.max(0,f.indexOf('s')),lab=NAMES[fi]||'The work',
    CL=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']).filter(c=>c[2]!=='big'),items=[];
   if(p.story){let cur=null;const add=()=>{if(cur)items.push([cur.t,'',{html:cur.h.join(''),img:cur.i,clip:cur.c}])};
@@ -1659,6 +1659,6 @@ let tm;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('c
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button.ytc[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title=b.dataset.l||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';if(b.closest('.rm'))f.style.width='min(480px,70vw)';b.replaceWith(f)});
 </script>
-<script src="paper.js?v=261210a"></script>
+<script src="paper.js?v=261210b"></script>
 </body>
 </html>
