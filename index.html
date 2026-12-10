@@ -1055,7 +1055,7 @@ window.IM=(id,f)=>{const b=window.ONCLAUDE&&window.IBL[id+'/'+f];return b?'/_blo
 /* films kept as uploaded files are served from their own address: id/film -> [film, still] */
 window.VBL={'public-plays/v30':['e3ec3e838ae3bc100f89be5277863792','0792f857c157bb58cbaae08f0b0da1c6'],'symphony-pavilion/v13':['aca19abe5b338e6104bf273f3c516ab4','7465713f727b4e34242b946877f3d31b'],'sungai-lembing/v11':['b65cd1a548b5f0f3e6fb8a7c2424c62b','303243c032101abcee22bfdc7a686bbb']};
 window.VS=(id,v,e)=>{const b=window.ONCLAUDE&&window.VBL[id+'/'+v];return b?'/_blob/'+b[e==='mp4'?0:1]:`media/${id}/${v}.${e}`};
-const VID={rezeki:'v00','sungai-lembing':'v11',cosmicomic:'v21','public-plays':'v30','symphony-pavilion':'v13','hands-together':'v00',keramat:'v12',unreel:'v10','unfolding-daylight':'v10'} /* colour originals where the site has them, so hover shows true colour */;
+const VID={rezeki:'v00','sungai-lembing':'v11','public-plays':'v30','hands-together':'v00'} /* colour originals where the site has them, so hover shows true colour */;
 
 TABS.innerHTML=FOC.map(([n,,sub],k)=>`<div class="fc" data-k="${k}"><button type="button" class="ft"><b>${n}</b></button><ol class="pl">${SEL[k].map(([pid,pn],i)=>`<li><button type="button" data-i="${i}">${chipsOf(pid)}${esc(pn)}</button></li>`).join('')}</ol><i class="bar" aria-hidden="true"></i></div>`).join('');
 STG.insertAdjacentHTML('afterbegin',FOC.map((_,k)=>`<div class="slide" data-k="${k}"></div>`).join(''));
@@ -1374,7 +1374,7 @@ else document.body.classList.add('soft');
     small frame the next one; every 4 seconds the small one moves up into the big frame and the following project takes
     the small frame. The list in the white box runs in the same order (now playing first), with the blinking triangle
     on the one in the big frame. Pictures swap at once, with no fade, so the page never flashes white. */
- const VIDS={rezeki:'v00','sungai-lembing':'v11',cosmicomic:'v21','public-plays':'v30','symphony-pavilion':'v13','hands-together':'v00',keramat:'v12',unreel:'v10','unfolding-daylight':'v10','paws-eden':'v00','barely-grounded':'v01','body-architecture':'v00','wooden-joinery':'j01','new-villages':'v01'};
+ const VIDS={rezeki:'v00','sungai-lembing':'v11','public-plays':'v30','hands-together':'v00','paws-eden':'v00','body-architecture':'v00','wooden-joinery':'j01','new-villages':'v01'};
  const GRAD=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands-together','unreel','cosmicomic']);
  const DK={Colllab:'C',UCSI:'U',Grassspace:'G',Independent:'I'},PCx={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
  const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
