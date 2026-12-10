@@ -137,6 +137,12 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px soli
    colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
 nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
 nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.edu{grid-column:4/span 6;grid-row:2;margin:16px 0 40px;padding-right:24px}.edu~.side{grid-row:1/span 2}
+@media (max-width:1099px){.edu{margin:28px 0 8px;padding:0}}
+.edu .lab{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#777;margin:0 0 12px}
+.edu ul{list-style:none;margin:0;padding:0;border-top:1px solid #121212}
+.edu li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #e4e4e4;font:14px/1.45 Inter,system-ui,sans-serif}
+.edu .y{font:12px/1.7 'IBM Plex Mono',monospace;color:#888}.edu b{font-weight:500}.edu small{font-size:12.5px;color:#666}
 </style>
 </head>
 <body>
@@ -164,6 +170,13 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-und
       <p><span class="tbc">中文简介 — 请提供（约 250 字）。</span></p>
       <p>郭舒涵（1987年生于亚庇）是一名建筑师、教育者与策展人。<span class="tbc">以下待补。</span></p>
     </div>
+    <section class="edu" aria-labelledby="h-edu">
+      <h2 class="lab" id="h-edu">Education</h2>
+      <ul>
+        <li><span class="y">2012–14</span><span><b>Professional Diploma in Architecture</b> (LAM Part II)<br><small>University of East London, United Kingdom</small></span></li>
+        <li><span class="y">2006–10</span><span><b>BSc (Hons) Architectural Technology</b> (LAM Part I)<br><small>UCSI University, Malaysia</small></span></li>
+      </ul>
+    </section>
     <aside class="side">
       <div class="portrait" role="img" aria-label="Portrait to come">Portrait to supply</div>
       <div class="kv">
