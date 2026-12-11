@@ -978,6 +978,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
 
@@ -1031,8 +1032,8 @@ const PICK=[
  [['symphony-pavilion','Symphony Pavilion',2024],['reimagining-charcoal','Re:imagining Charcoal',2025,'再造炭想'],['unfolding-daylight','Unfolding Daylight',2026]],
  [['public-plays','Public Plays · Belemang Playscape',2020],['kongsikl','Activating KongsiKL',2016],['parking-day','Parking Day · Carpark Intervention',2018]]];
 /* platforms of each selected project, lead platform first (same as the Archive) */
-const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['Independent'],'new-villages':['UCSI','Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['Independent'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['Independent'],'parking-day':['Independent'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
-const PCOL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'},PLAB={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek'};
+const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['DorisQuek'],'new-villages':['UCSI','Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['DorisQuek'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['DorisQuek'],'parking-day':['DorisQuek'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
+const PCOL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'},PLAB={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',DorisQuek:'Doris Quek'};
 window.PLT=PLT;const chipsOf=id=>`<span class="pch" aria-hidden="true">${(PLT[id]||[]).map(x=>`<span style="background:${PCOL[x]}"></span>`).join('')}</span>`;
 /* spread templates: [left, top, width, height] in % of the spread, one per project, varied by focus */
 /* frame layouts on a 12 x 12 grid: [column, row, columns wide, rows tall] for the large frame and the two smaller
@@ -1085,7 +1086,7 @@ once(document.querySelector('.strip'),()=>document.querySelector('.strip').class
   sl.className='slide on';sl.id='f-'+FOC[n][1];
   sl.innerHTML=`<p class="sh"><b>${String(n+1).padStart(2,'0')}</b> ${esc(FOC[n][0])}<span>${esc(FOC[n][2]||'')}</span></p><div class="sp">`+ps.map(([pid,pn,py,pz],i)=>{const tx=pz&&!VID[pid]&&!HIMG[pid],vd=VID[pid]&&!RM.matches&&!tx,[c,rw,cw,rh]=T[i];
    const media=tx?`<span class="tn">${esc(pn)}<span>${esc(pz)}</span></span>`:vd?`<video${GRADED.has(pid)?' data-graded':''} src="${window.VS(pid,VID[pid],'mp4')}" poster="${window.VS(pid,VID[pid],'jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${VID[pid]?window.VS(pid,VID[pid],'jpg'):window.IM(pid,HIMG[pid]||'p00')}" alt="" loading="lazy">`;
-   const pl0=(PLT[pid]||['Independent'])[0],dk={Colllab:'C',UCSI:'U',Grassspace:'G',Independent:'I'}[pl0]||'C';const tint=!tx&&!(vd&&GRADED.has(pid))?` tint duo-${dk}" style="`:'" style="';
+   const pl0=(PLT[pid]||['DorisQuek'])[0],dk={Colllab:'C',UCSI:'U',Grassspace:'G',DorisQuek:'I'}[pl0]||'C';const tint=!tx&&!(vd&&GRADED.has(pid))?` tint duo-${dk}" style="`:'" style="';
    return `<a class="tile t${i}${tx?' tx':''}${vd?' vd':''}${tint}left:calc(${c*u}% + 6px);top:calc(${rw*u}% + 6px);width:calc(${cw*u}% - 12px);height:calc(${rh*u}% - 12px)" href="project.html?p=${pid}" data-id="${pid}" aria-label="${esc(pn)}, ${py}">${media}<span class="cap"><b>${String(i+1).padStart(2,'0')}</b> ${esc(pn)} <small>${py}</small></span></a>`}).join('')+'</div>'});
  /* play videos only while their spread is on screen; mark that focus in the row */
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const n=slides.indexOf(e.target);e.target.querySelectorAll('video').forEach(v=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()});
@@ -1105,7 +1106,7 @@ once(document.querySelector('.strip'),()=>document.querySelector('.strip').class
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  pk.addEventListener('click',e=>{if(mode==='open')return;e.preventDefault();arc.scrollIntoView({behavior:RM.matches?'auto':'smooth'})})}
 {/* hover a band in the Archive map: its project shows in its platform colour, named under the years */
- const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["Eco-Material × Water Workshop", "UCSI"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "UCSI"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "Independent"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "pj6-micro-park": ["PJ6 Micro Park", "Independent"], "kongsikl": ["Activating KongsiKL", "Independent"], "parking-day": ["Parking Day · Carpark Intervention", "Independent"], "cosmicomic": ["Cosmicomic Toyscape", "Independent"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "Independent"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "Independent"]};window.NM=NM;
+ const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "UCSI"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["之索椅親", "Grassspace"], "cycu-eco-materiality": ["Eco-Material × Water Workshop", "UCSI"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "UCSI"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "DorisQuek"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "pj6-micro-park": ["PJ6 Micro Park", "DorisQuek"], "kongsikl": ["Activating KongsiKL", "DorisQuek"], "parking-day": ["Parking Day · Carpark Intervention", "DorisQuek"], "cosmicomic": ["Cosmicomic Toyscape", "DorisQuek"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "DorisQuek"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "DorisQuek"]};window.NM=NM;
  /* DRAG FOR MORE, endless: each spread and the row of its focus's other projects form one loop that can be dragged
     either way without end (drag, trackpad swipe, or the arrow tab on the right edge); lead projects first, newest first.
     A small nudge the first time a spread comes into view shows that it moves. */
@@ -1184,16 +1185,16 @@ once(document.querySelector('.strip'),()=>document.querySelector('.strip').class
    /* now: each strip stands still until the pointer is over it, glides while it stays there, and stops where it is when it leaves */
    if(!RM.matches){sl.addEventListener('pointerenter',e=>{if(STILL||e.pointerType==='touch'||hov)return;hov=true;last=0;requestAnimationFrame(glide)});sl.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hov=false})}
    let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fill()}draw()});draw()})}
- const PCL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'},PNM={Grassspace:'Grassspace',Colllab:'Colllab',UCSI:'UCSI',Independent:'Doris Quek'};
+ const PCL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'},PNM={Grassspace:'Grassspace',Colllab:'Colllab',UCSI:'UCSI',DorisQuek:'Doris Quek'};
  const mw=document.querySelector('.mapw'),lab=$('mlab');let cur=null;
  const hv=document.createElement('i');hv.id='maphv';hv.setAttribute('aria-hidden','true');mw.prepend(hv);
  const clear=()=>{mw.querySelectorAll('i.hv').forEach(e=>e.classList.remove('hv','ind'));lab.classList.remove('on');hv.classList.remove('on');cur=null};
  /* the hovered project: one continuous band from its first focus to its last, in its platform colour */
  const band=(id,pl)=>{const bs=[...mw.querySelectorAll(`#map i[data-id="${id}"]`)];if(!bs.length)return;const wr=mw.getBoundingClientRect();let t=Infinity,b=-Infinity;
   bs.forEach(e=>{const c=e.parentNode.getBoundingClientRect();t=Math.min(t,c.top+3);b=Math.max(b,c.bottom-3)});const br=bs[0].getBoundingClientRect();
-  hv.style.cssText=`left:${br.left-wr.left}px;width:${br.width}px;top:${t-wr.top}px;height:${b-t}px;--pc:${PCL[pl]}`;hv.classList.toggle('ind',pl==='Independent');hv.classList.add('on')};
+  hv.style.cssText=`left:${br.left-wr.left}px;width:${br.width}px;top:${t-wr.top}px;height:${b-t}px;--pc:${PCL[pl]}`;hv.classList.toggle('ind',pl==='DorisQuek');hv.classList.add('on')};
  mw.addEventListener('mouseover',e=>{const b=e.target.closest('#map i[data-id]');if(!b){clear();return}const id=b.dataset.id;if(id===cur)return;clear();cur=id;
-  const [n,pl]=NM[id]||[id,'Independent'];mw.querySelectorAll(`#map i[data-id="${id}"]`).forEach(x=>{x.style.setProperty('--pc',PCL[pl]);x.classList.add('hv');if(pl==='Independent')x.classList.add('ind')});band(id,pl);
+  const [n,pl]=NM[id]||[id,'DorisQuek'];mw.querySelectorAll(`#map i[data-id="${id}"]`).forEach(x=>{x.style.setProperty('--pc',PCL[pl]);x.classList.add('hv');if(pl==='DorisQuek')x.classList.add('ind')});band(id,pl);
   const yr=mw.querySelector('.yrs'),mr=mw.getBoundingClientRect(),br=b.getBoundingClientRect(),yb=yr.getBoundingClientRect();
   const yrTxt=(A.find(p=>p.id===id)||{}).y||'';lab.innerHTML=`${n}<small>${yrTxt} · ${PNM[pl]}</small>`;
   let x=br.left-mr.left;lab.style.top=(yb.bottom-mr.top+4)+'px';lab.style.left=x+'px';lab.style.transform='';lab.classList.add('on');
@@ -1354,7 +1355,7 @@ else document.body.classList.add('soft');
  /* in each white box: the platforms involved as small colour chips in place of the triangle; the project list cut to
     the two or three that fit whole, always including the project in the large picture, which carries a blinking
     triangle */
- const ORD=['UCSI','Colllab','Grassspace','Independent'],PC={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+ const ORD=['UCSI','Colllab','Grassspace','DorisQuek'],PC={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'};
  const platsOf=id=>{const p=(typeof PLT!=='undefined'&&PLT[id])||[];if(p.length)return p;const h=(typeof NM!=='undefined'&&NM[id]&&NM[id][1])||'';return PC[h]?[h]:[]};
  const tidy=(fp,sl)=>{const as=[...fp.querySelectorAll('.fpl a')],ids=as.map(a=>(a.getAttribute('href')||'').split('p=')[1]);
   if(!fp.querySelector('.fpc')){const set=new Set();ids.forEach(id=>platsOf(id).forEach(p=>set.add(p)));const t=fp.querySelector('.fpt');
@@ -1376,12 +1377,12 @@ else document.body.classList.add('soft');
     on the one in the big frame. Pictures swap at once, with no fade, so the page never flashes white. */
  const VIDS={rezeki:'v00','sungai-lembing':'v11','public-plays':'v30','hands-together':'v00','paws-eden':'v00','body-architecture':'v00','wooden-joinery':'j01','new-villages':'v01'};
  const GRAD=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands-together','unreel','cosmicomic']);
- const DK={Colllab:'C',UCSI:'U',Grassspace:'G',Independent:'I'},PCx={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+ const DK={Colllab:'C',UCSI:'U',Grassspace:'G',DorisQuek:'I'},PCx={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'};
  const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const CLS=['vd','tint','duo-C','duo-U','duo-G','duo-I','tc','lt','pk','tx'],VARS=['--nb','--nc','--ns','--pc'];
  const grab=t=>({kids:[...t.childNodes],href:t.getAttribute('href'),id:t.dataset.id,al:t.getAttribute('aria-label'),cls:CLS.filter(c=>t.classList.contains(c)),v:VARS.map(k=>t.style.getPropertyValue(k))});
  const imgFor=id=>new Promise(res=>{const tryN=(list)=>{if(!list.length)return res(null);const im=new Image();im.onload=()=>res(list[0]);im.onerror=()=>tryN(list.slice(1));im.src=list[0]};tryN([window.IM(id,(typeof HIMG!=='undefined'&&HIMG[id])||'p00'),`media/${id}/p00.jpg`,`media/${id}/h00.jpg`,`media/${id}/p01.jpg`,`media/${id}/d00.jpg`])});
- const build=async(id,yr)=>{const nm=(NM[id]||[id])[0],pl=((typeof PLT!=='undefined'&&PLT[id])||[(NM[id]||[])[1]||'Independent'])[0],v=VIDS[id];let media,src=null;
+ const build=async(id,yr)=>{const nm=(NM[id]||[id])[0],pl=((typeof PLT!=='undefined'&&PLT[id])||[(NM[id]||[])[1]||'DorisQuek'])[0],v=VIDS[id];let media,src=null;
   if(v){media=`<video${GRAD.has(id)?' data-graded':''} src="${window.VS(id,v,'mp4')}" poster="${window.VS(id,v,'jpg')}" muted loop playsinline preload="auto"></video>`}
   else{src=await imgFor(id);if(!src)return null;media=`<img src="${src}" alt="">`}
   const lc=(typeof LOC!=='undefined'&&LOC[id])||'',zh=(typeof ZH!=='undefined'&&ZH[id])||'',it=(typeof INTRO!=='undefined'&&INTRO[id])||'';
