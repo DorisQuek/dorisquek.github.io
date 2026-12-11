@@ -38,8 +38,14 @@ Doris Quek's portfolio site. This repo is now the main copy, live at https://dor
 ## Checking before publishing
 On "check the site": serve locally (`python3 -m http.server 8000`) and check every page and `project.html?p=<id>` for script errors, missing media (every reference in more.js / less.js / index VIDS must exist under `media/`), the mobile layout at 390 px, and leftovers (tbc text, "add email", links to the old Wix site). Use a fresh reviewer agent if available. Save the report to `00 Master/_Reports/<YYMMDD> Site check.md` on the SSD. Start it with PASS or NOT READY.
 
-## Open task from the move (8 Dec 2026)
-516 uploaded media files (≈460 MB) that exist only in the artifact are not in `media/` yet. The artifact is too large for claude.ai's ZIP export, so take them from the SSD:
-    python3 tools/sync-media-from-export.py "/Volumes/DorisQ ssd/DQ Archive/00 Master/06 Working Files"
-then, for any still missing, the same command on "/Volumes/DorisQ ssd/DQ Archive/00 Master" and on the project folders.
-It matches files by checksum against `tools/blob-manifest.json` (names don't matter) and writes them to `media/<id>/<file>`. It only reads the SSD. List what is still missing at the end; those can be fetched from the artifact in a Claude chat. Until this is done, project pages with those photos show gaps when served from here.
+## Practices and project decisions (11 Dec 2026)
+- Three practices: **Colllab**, **Grassspace**, **Doris Quek**. "Independent" is renamed Doris Quek everywhere.
+- **UCSI is teaching, not a practice.** Keep teaching separate from the practice projects.
+- Shared projects Reflections of New Villages and Revisit Sungai Lembing belong to **Grassspace**.
+- Grassspace projects also include Curvi Coffee Bar, Rustic Bar, Modular Block Tittar, Rice Lightbox Noodle, Acrylic Tube Noodle, Casa Taynton, Forest School, Casa Sering and Tensile Flyship.
+- **Still to decide:** Symphony Pavilion and Unfolding Daylight (practice or teaching). Don't move them until Doris decides.
+- Where a project has no code yet, use the placeholder **GS 2600** (Grassspace) or **CL 2400** (Colllab).
+- Plan: one master project list in DQ Archive (`00 Master/02 Content`) becomes the source the site reads from. Until then, the site's own lists (`archive.html` `const P`, `more.js`, `less.js`) must match it by hand.
+
+## Media copy from the move (done)
+All media from the old artifact are now in `media/`. The only BLOB entries without a file are videos removed on 10 Dec 2026 as unused. The site is ~968 MB, close to GitHub Pages' 1 GB limit: keep new clips short and compressed (~1–3 MB).
