@@ -144,7 +144,7 @@ window.LESS=[
  thread:[['new-villages','Reflections of New Villages'],['lukis-siang-malam','Lukis Siang Malam']],
  hero:'p00',gal:['p01','r00','r01','p04','p05','p06','r02','p08','r03','r04','r06','r08','r10','r13','r14','r15'],dia:['d00','d01','d02'],diaLab:'Archive',loop:'v20',clips:[['c01','Tracing the town on the museum model'],['c02','Sorting photo cards'],['c03','Sketching a tunnel section']]},
 
-{id:'new-villages',sel:1,n:'Reflections of New Villages',zh:'映照新村',y:'Sep 2025 – Jan 2026',place:'Selangor New Villages · exhibited at SJK(C) Pandamaran, Klang',fmt:'Exhibition · Digital',plat:['UCSI','Grassspace','Colllab'],role:'Lead curator and exhibition designer',
+{id:'new-villages',sel:1,n:'Reflections of New Villages',zh:'映照新村',y:'Sep 2025 – Jan 2026',place:'Selangor New Villages · exhibited at SJK(C) Pandamaran, Klang',fmt:'Exhibition · Digital',plat:['Grassspace','Colllab'],role:'Lead curator and exhibition designer',
  quote:'A way of seeing rather than looking back.',
  p1:'Reflections of New Villages documents eleven New Villages in Selangor as places still being lived and shaped today, not as relics. Over five months the team visited each village, filming, interviewing residents and gathering oral histories and visual archives, with particular attention to the community workers, culture keepers and makers who keep village life moving.',
  p1z:"「映照新村」记录雪兰莪的十一个新村，视它们为至今仍有人居住、仍在被塑造的地方，而不是遗迹。五个月里，团队走访每一个村子，拍摄、访谈居民，收集口述历史与影像档案，尤其关注那些让村子日常运转的社区工作者、文化守护者与手艺人。",
@@ -176,7 +176,7 @@ window.LESS=[
   {p:'The exhibition was curated by Grassspace Design, Colllab and The Human Workshop, with Doris Quek as lead curator and support from the digital art collective Filamen. It was designed to be fully modular, and the team is now exploring a completely demountable version in flat-pack cardboard, so the house can travel to other villages.',zh:"展览由草草设计（Grassspace Design）、社计手（Colllab）与 The Human Workshop 策划，郭舒涵担任主策展人，数字艺术团体 Filamen 支持。展览以完全模块化的方式设计，团队也在探索以扁平包装纸板构成、可完全拆装的版本，让这间屋能走到其他村子去。"},
   {p:'The aim was a way of seeing rather than looking back: New Villages as places with people, trades and futures still being decided, and an invitation to imagine what they become next.',zh:"这是一种观看的方式，而不是回望：新村是有人、有行业、未来仍在被决定的地方；这也是一份邀请，去想象它们接下来会成为什么。"}],
  /* Team and Field photos rows return once Doris supplies the names: ['Team',…],['Field photos',…] */
- credits:[['With','UCSI University · Grassspace Design · Colllab · The Human Workshop · Filamen']],
+ credits:[['With','Grassspace Design · Colllab · UCSI University · The Human Workshop · Filamen']],
  thread:[['sungai-lembing','Revisit Sungai Lembing'],['shoka','Sho’ka Participatory Game']],
  hero:'p10',gal:['p11','p12','p13','p14','p15','p16','p17','f07','f08','f09','f10','f11'],dia:[],vid:['v01'],loop:'c01',clips:[['c02','Village voices on the house-shaped screen']]},
 
