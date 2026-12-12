@@ -2,7 +2,7 @@
 // Fields: n, zh, y, place, fmt, plat, hatNote, role, partners, p1 About, p2 Method · medium, hero, gal, dia, credit (one line, HTML), photoNote
 var T=window.T||(window.T=s=>`<span class="tbc">${s}</span>`);
 window.LESS=[
-{id:'kongsikl',n:'Activating KongsiKL',y:'2016 '+T('confirm year'),place:'Taman Goodwood, Kuala Lumpur · along the Klang River',fmt:'Installation · Place activation',plat:['Independent'],hatNote:'KongsiKL',role:T('your role'),partners:'KakiKongsi · Kongsi Kolab · EXSIM Development',
+{id:'kongsikl',n:'Activating KongsiKL',y:'2018',place:'Taman Goodwood, Kuala Lumpur · along the Klang River',fmt:'Installation · Place activation',plat:['Independent'],hatNote:'KongsiKL',role:T('your role'),partners:'KakiKongsi · Kongsi Kolab · EXSIM Development',
  p1:'KongsiKL was a shared creative hub in a disused factory along the Klang River in Taman Goodwood. Supported by KakiKongsi and EXSIM Development, it tested how privately owned but unused space could be lent to the city, with developers, art and event organisers and creative communities working as one ecosystem.',
  p2:'Rather than a fixed fit-out, the project set up a partnership model. Curators, a venue provider, investors, event planners, creative directors and activists joined arts groups, studios, universities, start-ups and vendors project by project, sharing resources. The factory floor was kept open so it could switch between performance, theatre, workshop, community event, exhibition and market.',
  hero:'p03',gal:['p02','p04','p05','p06','p07','p08','p09','p10','p11','p12'],
