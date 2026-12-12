@@ -1,6 +1,6 @@
-# Master project list: draft notes (updated 12 Dec 2026, second round)
+# Master project list: draft notes (updated 12 Dec 2026, final)
 
-Draft: `261211 Master project list.csv` has 68 rows, one per project: Grassspace 30, Teaching 15, Colllab 14 (one of them with Teaching), Doris Quek 7, to decide 1, no practice 1.
+Draft: `261211 Master project list.csv` has 68 rows, one per project: Grassspace 31, Teaching 15, Colllab 14 (one of them with Teaching), Doris Quek 7, no practice 1.
 All 53 site ids are in the list. Light-Up Sinderut and Lightup Nyamok are two rows that share one site page.
 Sources: SSD folders under `01`–`04` (read-only), `Project List.csv` (28 rows, stale), `DQ Archive - Master Sheet.xlsx` › Projects, `261203 DQ Project Facts.xlsx` › Projects, `archive.html` `const P`, `more.js`, `less.js`, `grassspace.html`.
 Nothing on the SSD has been written yet. The final copy waits until Doris confirms the open points below.
@@ -50,11 +50,14 @@ Nothing on the SSD has been written yet. The final copy waits until Doris confir
 - **Merged site pages:** A Room to ___ is part of Invisible City, and Carpark Intervention is part of Parking Day.
 - **Casa Sering** keeps its old code, GS 2105.
 
-## Still open for Doris
-1. **Practice of Symphony Pavilion.** Is it Doris Quek or Teaching? It has no code until this is decided.
-2. **Reel Life Archival.** Should Colllab stay the lead practice, which gives it a CL code? Or should Teaching lead, which would make it UC 2302?
-3. **Tensile Flyship on the site.** Should it be "proposed" (to get a page) or "no"?
-4. **Epic Communities.** It has no practice. Should it still get a code, or stay blank?
+## Doris's answers (12 Dec, third round), applied
+1. **Symphony Pavilion is Grassspace,** code GS 0000.
+2. **Reel Life Archival stays led by Colllab,** code CL 0000.
+3. **Tensile Flyship gets a site page.** Its row says "proposed".
+4. **Epic Communities gets no code.** Its practice stays "None".
+
+## Still open
+Nothing. Every question is answered. The final copy goes to the SSD once Doris approves the list.
 
 ## Site follow-ups (not done in this thread)
 - `archive.html` `const P`:
@@ -62,5 +65,7 @@ Nothing on the SSD has been written yet. The final copy waits until Doris confir
   - Change Unfolding Daylight's lead to Teaching (it is already UCSI).
   - Change Eco-Material × Water's lead from UCSI to Colllab.
   - Rename the lead "Independent" to Doris Quek.
+- Move Symphony Pavilion's lead from UCSI to Grassspace, and add a page for Tensile Flyship.
+- Update the CLAUDE.md decisions: Symphony Pavilion is Grassspace and Unfolding Daylight is Teaching.
 - Rename Duologue to Dualogue on the site, and give Xiao En the English title Xiao En Memorial Park.
 - `origami` is in `less.js` but not in the archive list.
