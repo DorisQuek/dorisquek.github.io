@@ -847,7 +847,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
-/* Talks (Duologue): title and speakers left, film right */
+/* Talks (Dualogue): title and speakers left, film right */
 .tkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:22px 0;border-top:.5px solid #cfcfca;align-items:start}
 .tkl span{display:block;font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-bottom:10px}.tkl h3{margin:0 0 14px;font:500 22px/1.2 "IBM Plex Serif",serif}
 .tkl ul{list-style:none;margin:0;padding:0}.tkl li{margin:0 0 8px;font-size:14px}.tkl li b{display:block;font-weight:500}.tkl li em{font-style:normal;color:#55554f;font-size:13px}
@@ -1008,11 +1008,11 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261210j"></script>
-<script src="less.js?v=261210j"></script>
+<script src="more.js?v=261212a"></script>
+<script src="less.js?v=261212a"></script>
 <script src="extra.js?v=261210j"></script>
 <script src="dims.js?v=261210j"></script>
-<script src="project-list.js?v=261211a"></script>
+<script src="project-list.js?v=261212a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1461,7 +1461,7 @@ else{
  el.querySelectorAll('.scl').forEach(row=>{const bs=[...row.querySelectorAll('.zim')];bs.forEach((b,k)=>b.onclick=()=>open(bs.map(x=>x.dataset.full),k,b,bs.map(x=>x.querySelector('img').alt)))});
  /* the photos run as one endless strip: drag (or swipe, or scroll sideways) and it glides on with the throw; a click
     without dragging opens that photo large */
- /* a page with a banner shows that one still image across the top instead of the photo strip (Duologue: the eight speakers) */
+ /* a page with a banner shows that one still image across the top instead of the photo strip (Dualogue: the eight speakers) */
  if(p.banner&&el.querySelector('#ph')){const host=el.querySelector('#ph');host.innerHTML=`<figure class="gban"><img src="${U(p.id,p.banner[0],'jpg')}" alt="${esc(p.banner[1]||'')}"></figure>`;const th=el.querySelector('.th');if(th)th.remove()}
  else if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
   const strip=document.createElement('div');strip.className='gstrip';strip.setAttribute('aria-label','Photos: drag to browse, click to enlarge');
