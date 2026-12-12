@@ -23,6 +23,7 @@ Doris Quek's portfolio site. Plain HTML, CSS and JavaScript, with no framework o
 - **Never print** keys, passwords, phone numbers or emails in replies or notes.
 - **Committing:** commit notes and skills only after Doris approves. Keep replies short.
 - **Status:** every chat writes one Status line below before closing (`/dq-handover`).
+- **Keep chats light:** hand over and continue in a new chat with the next letter (e.g. `C.Grassspace b`) when (1) one to-do row or about 3 commits are done, (2) the chat has been summarised once, or (3) the work moves to a different page, topic or folder. Say which in one line and wait for Doris's OK. Then commit (only after OK; never publish unless she says "publish" + "yes"), write the Status line, tick the to-do row, and give the line to start the next chat (`/dq-start <name>`).
 - **Saving tokens:**
   - Never read the big files whole: `project.html` (203 KB), `more.js` (175 KB), `index.html` (149 KB), `less.js` (114 KB). Use `grep -n`, then read only those lines.
   - Open images and videos only when choosing them.
@@ -98,8 +99,8 @@ Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
 
 | # | Chat | What it does | Needs | Done when |
 |---|---|---|---|---|
-| 1 | **S1 Merge** | Combines the open thread branches (teaching split, Doris Quek page, placeholders) into `design/paper-feel` and fixes the clashes. | Doris approves each branch | One draft branch, pages check clean |
-| 2 | **P** | Checks the merged draft, shows the list, publishes. | S1 | Live site matches the draft |
+| 1 ✓ | **S1 Merge** | Combines the open thread branches (teaching split, Doris Quek page, placeholders) into `design/paper-feel` and fixes the clashes. | Doris approves each branch | One draft branch, pages check clean |
+| 2 ✓ | **P** | Checks the merged draft, shows the list, publishes. | S1 | Live site matches the draft |
 | 3 | **S2 One list** | Builds `data/projects.js` from the approved master list. Archive, homepage and practice pages all read it. | S1, master list approved | No project list typed in any page |
 | 4 | **S3 Data out** | Moves project text, awards and homepage choices out of the pages into `data/`. The artifact-only `BLOB` map goes to `tools/`. | S2 | Pages hold no content |
 | 5 | **S4 Look & workings** | Gathers page styles into `assets/site.css` and scripts into `assets/site.js`, and moves drafts to `drafts/`. | S3 | Each page is layout only |
@@ -116,3 +117,4 @@ Status lines:
 - 261212 Setup — Done: CLAUDE.md, DESIGN.md, dq-start, dq-handover / Left: open S1 / Branch: design/paper-feel
 - 261212 S1 Merge — Done: merged teaching split, Doris Quek page, placeholders and master list notes into design/paper-feel; Independent→DorisQuek, KongsiKL 2018, Reflections of New Villages Grassspace, Unfolding Daylight teaching, Dualogue, Xiao En Memorial Park, Gap_Space.Pasar 2025–26, origami in the list; 54 pages checked clean / Left: none (open P; About portrait still awaits Doris's OK) / Branch: design/paper-feel
 - 261212 P — Done: site check PASS (_reports/261212 Site check.md), About portrait OK, _reports kept off the live site (untracked, .gitignore), published 9925cab and live site confirmed / Left: none (next S2 One list once the master list is approved; site 968 MB, C.Films to bring under 900 MB) / Branch: design/paper-feel
+- 261212 Main (review, threads, setup) — Done: answers relayed to the thread chats, S1 Merge and P opened, Keep-chats-light rule added, S1 and P ticked / Left: next S2 One list (master list is final on the SSD) / Branch: design/paper-feel
