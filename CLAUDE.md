@@ -115,3 +115,4 @@ Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
 Status lines:
 - 261212 Setup — Done: CLAUDE.md, DESIGN.md, dq-start, dq-handover / Left: open S1 / Branch: design/paper-feel
 - 261212 S1 Merge — Done: merged teaching split, Doris Quek page, placeholders and master list notes into design/paper-feel; Independent→DorisQuek, KongsiKL 2018, Reflections of New Villages Grassspace, Unfolding Daylight teaching, Dualogue, Xiao En Memorial Park, Gap_Space.Pasar 2025–26, origami in the list; 54 pages checked clean / Left: none (open P; About portrait still awaits Doris's OK) / Branch: design/paper-feel
+- 261212 P — Done: site check PASS (_reports/261212 Site check.md), About portrait OK, _reports kept off the live site (untracked, .gitignore), published 9925cab and live site confirmed / Left: none (next S2 One list once the master list is approved; site 968 MB, C.Films to bring under 900 MB) / Branch: design/paper-feel
