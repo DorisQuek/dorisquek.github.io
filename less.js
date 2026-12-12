@@ -2,7 +2,7 @@
 // Fields: n, zh, y, place, fmt, plat, hatNote, role, partners, p1 About, p2 Method · medium, hero, gal, dia, credit (one line, HTML), photoNote
 var T=window.T||(window.T=s=>`<span class="tbc">${s}</span>`);
 window.LESS=[
-{id:'kongsikl',n:'Activating KongsiKL',y:'2016 '+T('confirm year'),place:'Taman Goodwood, Kuala Lumpur · along the Klang River',fmt:'Installation · Place activation',plat:['Independent'],hatNote:'KongsiKL',role:T('your role'),partners:'KakiKongsi · Kongsi Kolab · EXSIM Development',
+{id:'kongsikl',n:'Activating KongsiKL',y:'2016 '+T('confirm year'),place:'Taman Goodwood, Kuala Lumpur · along the Klang River',fmt:'Installation · Place activation',plat:['DorisQuek'],hatNote:'KongsiKL',role:T('your role'),partners:'KakiKongsi · Kongsi Kolab · EXSIM Development',
  p1:'KongsiKL was a shared creative hub in a disused factory along the Klang River in Taman Goodwood. Supported by KakiKongsi and EXSIM Development, it tested how privately owned but unused space could be lent to the city, with developers, art and event organisers and creative communities working as one ecosystem.',
  p2:'Rather than a fixed fit-out, the project set up a partnership model. Curators, a venue provider, investors, event planners, creative directors and activists joined arts groups, studios, universities, start-ups and vendors project by project, sharing resources. The factory floor was kept open so it could switch between performance, theatre, workshop, community event, exhibition and market.',
  hero:'p03',gal:['p02','p04','p05','p06','p07','p08','p09','p10','p11','p12'],
@@ -35,7 +35,7 @@ window.LESS=[
    ['06','Parallel','Waiting together','sx06','The park runs alongside the road and its buses. A modular, informative bus stop with seats, drink vendors and bicycle parking turns waiting into a chance to meet, with nature trails leading off either side.'],
    ['07','Extend','Opening out','sx07','The community centre reaches out into the open ground. A recycling centre, a community planting patch and a new mixed court carry its programme into the park, towards the market (Pasar Awam) and the playground.']]},
  credit:'<b>With</b> UCSI School of Architecture and Built Environment, Design Studio 2 (Jan 2016) · Little Planet Project Lab · Tetawowe Atelier'},
-{id:'pj6-micro-park',n:'PJ6 Micro Park',y:'2018',place:'PJ6, Petaling Jaya, Selangor',fmt:'Live-build',plat:['Independent'],role:T('your role'),partners:'Epic Communities · PJ Kita · Selangor Public Library Corporation',
+{id:'pj6-micro-park',n:'PJ6 Micro Park',y:'2018',place:'PJ6, Petaling Jaya, Selangor',fmt:'Live-build',plat:['DorisQuek'],role:T('your role'),partners:'Epic Communities · PJ Kita · Selangor Public Library Corporation',
  p1:'A second test of the park idea, this time built. With Epic Communities, the team designed a pilot micro park in PJ6: a small, triangular site serving residents of every age, so it had to hold many programmes at once.',
  p2:'Epic Communities’ interviews shortlisted the programmes: a children’s section and reading area with the Selangor Public Library Corporation, WiFi, a community garden for urban farming, a recycling and upcycling corner, and an outdoor badminton court. These were built as six modular park facilities, each with its own function, so residents can rearrange them as their use of the park changes.',
  hero:'p01',gal:['p00','p03','p04','p05','p06','p07','p02'],dia:['d00','d01','d02'],
@@ -49,7 +49,7 @@ window.LESS=[
   ['k05','r05','Recycle station','Recycle and upcycle station','A worktop for upcycling workshops and a second-hand market; it takes plastic, tin, paper, glass, electronics, toys and clothes.'],
   ['k06','r06','Cafe','Warung','A kopi stall for residents to rent or run, beside the gathering space.']]},
  credit:'<b>With</b> Epic Communities · PJ Kita · Perbadanan Perpustakaan Awam Selangor'},
-{id:'parking-day',bays:'p2',n:'Parking Day · Carpark Intervention',y:'2018–19',place:'Lorong Panggong, off Jalan Sultan, Kuala Lumpur',fmt:'Installation · Guerrilla urbanism',plat:['Independent'],role:T('your role'),partners:'Think City · Tetawowe Atelier · Purple Cane Tea House',
+{id:'parking-day',bays:'p2',n:'Parking Day · Carpark Intervention',y:'2018–19',place:'Lorong Panggong, off Jalan Sultan, Kuala Lumpur',fmt:'Installation · Guerrilla urbanism',plat:['DorisQuek'],role:T('your role'),partners:'Think City · Tetawowe Atelier · Purple Cane Tea House',
  p1:'During the World Urban Forum 2018 in Kuala Lumpur, five or six parking bays in the old town were given back to people for a day. The pilot, developed with Think City, Tetawowe Atelier and Purple Cane Tea House, asked what a street could hold if it were not reserved for cars.',
  p2:'It worked as tactical, guerrilla urbanism: a temporary, light-touch change that tests an idea in place, invites passers-by in, and opens a conversation with the authorities about how public space is planned.',
  p3:'It carried on in 2019 as the Carpark Intervention on the same street. A study of the site showed five parking bays taking up the space while the footpath was wide enough for only one person, so the bays were given over to a raised footpath wide enough for pedestrians and wheelchair users, with young trees for shade, planters and street furniture. The change was built.',
@@ -109,7 +109,7 @@ window.LESS=[
    ['Under the eaves','Long tables and benches run along the outside walls.','p04'],
    ['The pavilion','An open room with a kitchen and a floor for play.','p06']]},
  hero:'p02',gal:['p03'],dia:[],credit:'Drawings · Grassspace Design'},
-{id:'tracing-calvino',n:'Tracing Calvino',y:'Dec 2015 – Nov 2016',place:'Booku, Taman United, Old Klang Road, Kuala Lumpur',fmt:'Reading club · Exhibition',plat:['Independent'],role:'Curator',partners:'Booku',
+{id:'tracing-calvino',n:'Tracing Calvino',y:'Dec 2015 – Nov 2016',place:'Booku, Taman United, Old Klang Road, Kuala Lumpur',fmt:'Reading club · Exhibition',plat:['DorisQuek'],role:'Curator',partners:'Booku',
  quote:'Reading is going toward something that is about to be, and no one yet knows what it will be.',
  p1:'The first season of the Booku reading club, given to Italo Calvino. Booku was a small book space opened by architects in December 2015, on the ground floor of their studio off Old Klang Road: a library of donated and private books, magazines and records, open to anyone who called ahead, where tea was free and the readers ran it themselves. Each season it chose one writer, read together and remade what it read.',
  p2:'Over ten sessions in ten months, from December 2015 to August 2016, readers moved from Calvino’s life to Six Memos for the Next Millennium, Difficult Loves, The Black Sheep, Cosmicomics and If on a Winter’s Night a Traveller. They answered each text with drawings, diagrams, photographs and writing. For Invisible Cities they went out to trace their own Kuala Lumpur and Old Klang Road as invisible cities, in hand-drawn maps and photographs of the road, its new condominiums, buses and shophouses.',

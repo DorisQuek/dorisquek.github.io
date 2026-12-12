@@ -308,6 +308,7 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px soli
 nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
 nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 nav.g a.pt:hover b,nav.g a.pt.on b{background:var(--hl)!important;padding:2px 5px!important;margin:0 -5px!important;text-decoration:none}
+nav.g a.pt.pd:hover b,nav.g a.pt.pd.on b{color:#fff!important}
 #rows .row.pl .nm{background:var(--phl);padding:0 4px;margin-left:-4px}
 
 /* ARCHIVE: the platform key now lives in the menu (the four coloured tabs filter the list on this page), so the menu
@@ -342,7 +343,7 @@ header.head .key{display:none!important}
 .pkey2 .pf i{display:block;width:12px;height:7px;background:var(--hl)}
 .pkey2 .pf b{font-weight:400!important;padding:1px 4px;margin-left:-4px;color:var(--ink)!important;background:none}
 .pkey2 .pf:hover b,.pkey2 .pf.on b{background:var(--hl)!important}
-.pkey2 .pf[data-pk=Independent]:hover b,.pkey2 .pf[data-pk=Independent].on b{color:#fff!important}
+.pkey2 .pf[data-pk=DorisQuek]:hover b,.pkey2 .pf[data-pk=DorisQuek].on b{color:#fff!important}
 @media (max-width:1099px){.tchart .tcl .pkey2{flex-direction:row;flex-wrap:wrap;gap:4px 16px;margin:0 0 18px}.tchart .tcl .pkey2 .flab{flex-basis:100%}}
 
 /* HOVER a project: its platform colour(s) sweep across the row from left to right, and the yellow of each study focus
@@ -442,6 +443,7 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
 
@@ -449,7 +451,7 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     <div><h1>Archive</h1><p class="sub">Projects by<br>Doris Quek, 2012–2026</p></div>
     <div class="key all" id="pkey" role="group" aria-label="Platform">
       <div class="pk pk-all" data-pk="All" role="button" tabindex="0" aria-pressed="true"><i class="ptri" aria-hidden="true"></i><span class="pal">All</span></div>
-      <div class="pk" data-pk="Independent" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#121212">Doris Quek</b><span>Personal practice</span></div>
+      <div class="pk" data-pk="DorisQuek" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#121212">Doris Quek</b><span>Personal practice</span></div>
       <div class="pk" data-pk="Colllab" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#29c5ff">Colllab 社計手</b><span>NGO · Founder</span></div>
       <div class="pk" data-pk="UCSI" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#ff3426">UCSI University</b><span>Lecturer</span></div>
       <div class="pk" data-pk="Grassspace" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#52ff3d">Grassspace Design 草草</b><span>Founder &amp; Principal</span></div>
@@ -472,7 +474,7 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     </div>
     <div class="pkey2 bplat" role="group" aria-labelledby="lab-pf"><span class="flab" id="lab-pf">Platform</span>
       <button type="button" class="opt pfa" aria-pressed="true"><i class="ar" aria-hidden="true">&gt;</i><span>All</span></button>
-      <button type="button" class="pf" data-pk="Independent" style="--hl:#121212"><i></i><b>Doris Quek</b></button>
+      <button type="button" class="pf" data-pk="DorisQuek" style="--hl:#121212"><i></i><b>Doris Quek</b></button>
       <button type="button" class="pf" data-pk="UCSI" style="--hl:#ff3426"><i></i><b>UCSI Architecture</b></button>
       <button type="button" class="pf" data-pk="Colllab" style="--hl:#29c5ff"><i></i><b>Colllab 社計手</b></button>
       <button type="button" class="pf" data-pk="Grassspace" style="--hl:#52ff3d"><i></i><b>Grassspace Design 草草</b></button>
@@ -498,9 +500,9 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
-const PL=[['Colllab','Colllab 社計手'],['UCSI','UCSI University'],['Grassspace','Grassspace Design 草草'],['Independent','Doris Quek · Personal']];
-const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',Independent:'R'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const PL=[['Colllab','Colllab 社計手'],['UCSI','UCSI University'],['Grassspace','Grassspace Design 草草'],['DorisQuek','Doris Quek']];
+const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',DorisQuek:'R'};
 const FOC=[
  ['Creative Archival','Oral history · Measured drawing · Film & photography · Mapping'],
  ['Art & Curatorial','Curation · Exhibition design · Literary adaptation · Digital transformation · Artwork'],
@@ -545,18 +547,18 @@ const P=[
 ['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','--LLL','keramat'],
 ['Duologue','','2020–21',2021,'Digital','Colllab','Colllab','-L-s-','duologue'],
 ['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','--LLL','public-plays'],
-['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','Independent','Independent','LL---','pasal-pasar'],
+['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','DorisQuek','DorisQuek','LL---','pasal-pasar'],
 ['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','--L--','form-play'],
 ['Wooden Joinery','','2018–20',2018,'Studio','UCSI','UCSI','--L--','wooden-joinery'],
-['PJ6 Micro Park','','2018–19',2019,'Live-Build','Independent','Independent','--ssL','pj6-micro-park'],
-['Activating KongsiKL','','2016',2016,'Installation','Independent','Independent','---sL','kongsikl'],
-['Parking Day · Carpark Intervention','','2018–19',2018,'Installation','Independent','Independent','----L','parking-day'],
-['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','Independent','Independent','-Lss-','cosmicomic'],
+['PJ6 Micro Park','','2018–19',2019,'Live-Build','DorisQuek','DorisQuek','--ssL','pj6-micro-park'],
+['Activating KongsiKL','','2016',2016,'Installation','DorisQuek','DorisQuek','---sL','kongsikl'],
+['Parking Day · Carpark Intervention','','2018–19',2018,'Installation','DorisQuek','DorisQuek','----L','parking-day'],
+['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','DorisQuek','DorisQuek','-Lss-','cosmicomic'],
 ['Urban Linear Park','','2016',2016,'Installation','UCSI','UCSI','----L','urban-linear-park'],
 ['Latrine Project','','2016–17',2016,'Live-Build','UCSI','UCSI','---L-','latrine'],
-['Tracing Calvino','','2016',2016,'Workshop','Independent','Independent','-L---','tracing-calvino'],
+['Tracing Calvino','','2016',2016,'Workshop','DorisQuek','DorisQuek','-L---','tracing-calvino'],
 ['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','-L---','miniature-town'],
-['Sasaran Installation Park','','2012',2012,'Live-Build','Independent','Independent','s-LLL','sasaran']
+['Sasaran Installation Park','','2012',2012,'Live-Build','DorisQuek','DorisQuek','s-LLL','sasaran']
 ].map(([n,zh,y,g,out,home,plat,f,id],i)=>({n,zh,y,g,out:out.split(' '),home,plat:plat.split(' '),f,id,i}));
 /* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
 {const MO={'Live-Build':'Live-build / Installation',Installation:'Live-build / Installation',Studio:'Studio / Workshop',Workshop:'Studio / Workshop'};P.forEach(p=>p.out=[...new Set(p.out.map(o=>MO[o]||o))])}
@@ -702,7 +704,7 @@ if(document.fonts)document.fonts.ready.then(layout);
 /* PROJECTS BY FOCUS: the same diagram as on Study Focus, here at the head of the Archive list */
 {const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
 const P=[
 ['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLsLs','sungai-lembing',['Colllab','Grassspace']],
 ['Reflections of New Villages','2025–26',2026,'LLs--','new-villages',['UCSI','Colllab','Grassspace']],
@@ -737,18 +739,18 @@ const P=[
 ['Keramat Garden Library','2020–21',2021,'--LLL','keramat',['Colllab']],
 ['Duologue','2020–21',2021,'-L-s-','duologue',['Colllab']],
 ['Public Plays · Belemang Playscape','2020',2020,'--LLL','public-plays',['Colllab']],
-['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['Independent']],
+['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['DorisQuek']],
 ['Form Play Precedence','2022',2022,'--L--','form-play',['UCSI']],
 ['Wooden Joinery','2018–20',2018,'--L--','wooden-joinery',['UCSI']],
-['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['Independent']],
-['Activating KongsiKL','2016',2016,'---sL','kongsikl',['Independent']],
-['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['Independent']],
-['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['Independent']],
+['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['DorisQuek']],
+['Activating KongsiKL','2016',2016,'---sL','kongsikl',['DorisQuek']],
+['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['DorisQuek']],
+['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['DorisQuek']],
 ['Urban Linear Park','2016',2016,'----L','urban-linear-park',['UCSI']],
 ['Latrine Project','2016–17',2016,'---L-','latrine',['UCSI']],
-['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['Independent']],
+['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['DorisQuek']],
 ['Miniature Town','2016',2016,'-L---','miniature-town',['UCSI']],
-['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['Independent']]
+['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['DorisQuek']]
 ].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
 
 const TEACH=new Set(['living-museum-studio','invisible-city','body-architecture','bamboo-joinery','project-cosimo','paper-reciprocal','lukis-siang-malam','temu-tamu-timun','form-play','wooden-joinery','urban-linear-park','latrine','miniature-town','unfolding-daylight','cycu-eco-materiality','hands-together','symphony-pavilion','barely-grounded','creative-archival','new-vernacular-ground','new-villages']);
@@ -907,7 +909,7 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
   const fh=document.querySelectorAll('#fhs .fh')[+k];if(!fh){band.classList.remove('on');return}
   band.style.left=(fh.getBoundingClientRect().left-R.getBoundingClientRect().left)+'px';band.classList.add('on')};
  new MutationObserver(put).observe(R,{attributes:true,attributeFilter:['data-col'],childList:true});addEventListener('resize',put);put()
- const PCOL={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'},hex=v=>{v=(v||'').trim().toLowerCase();const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
+ const PCOL={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'},hex=v=>{v=(v||'').trim().toLowerCase();const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
  const fade=pk=>{const bs=[...document.querySelectorAll('#chart .ov .b')];const RR=document.getElementById('rows');if(RR){RR.style.setProperty('--phl',PCOL[pk]||'transparent');RR.querySelectorAll('.row').forEach(r=>r.classList.toggle('pl',!!pk&&(r.dataset.plat||'').split(' ').includes(pk)))}if(!pk){bs.forEach(b=>b.classList.remove('pdim'));return}
   const want=PCOL[pk],keep=new Set();bs.forEach(b=>{const st=(b.getAttribute('style')||'').toLowerCase();if(st.includes(want)||b.classList.contains('tc')&&pk==='UCSI')keep.add(b.dataset.id)});
   bs.forEach(b=>b.classList.toggle('pdim',!keep.has(b.dataset.id)))};
@@ -922,7 +924,7 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
 </script>
 <script>
 /* row hover: platform colour sweep across the row; the project's focus columns fill with yellow from the top */
-{const R=document.getElementById('rows'),PC2={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+{const R=document.getElementById('rows'),PC2={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'};
  const fb=[0,1,2,3,4].map(()=>{const e=document.createElement('i');e.className='fband';e.setAttribute('aria-hidden','true');return e});
  let cur=null;
  const prep=r=>{if(r.dataset.pgd)return;r.dataset.pgd=1;const ps=(r.dataset.plat||'').split(' ').filter(x=>PC2[x]);return;/* mixed-platform rows keep the leading platform's colour */

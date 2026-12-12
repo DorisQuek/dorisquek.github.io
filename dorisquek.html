@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doris Quek · Personal practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet catalogue, same as every page
+   IDEA Doris Quek's own practice: the projects made under her name, as a plain list into their pages
+   COLOUR white ground, near-black ink, warm grey; the practice colour is the ink itself (#121212)
+   LAYOUT 12 modules between 72px margins: label 1–3, content 4–12; stacks below 1100px */
+:root{color-scheme:light;--ink:#121212;--mute:#55554f;--soft:#fff;--rule:#e8e8e3;--gs:#52ff3d;--m:72px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:13px/1.45 Inter,"Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) 0}
+.u:hover,a.u:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tbc{color:#1d47a8;background:#e3ecff;padding:0 3px}
+.head{padding:32px 0 40px;align-items:start}
+h1{margin:0;font-size:19px;line-height:22px;font-weight:700}
+.sub{margin:15px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.intro{grid-column:4/span 6;margin:0;font-size:15px;line-height:1.5;padding-right:24px}
+.toc{grid-column:10/span 3;font-size:11px}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) 32px;padding:4px 0;border-top:1px solid var(--rule)}
+.toc a:last-child{border-bottom:1px solid var(--rule)}
+.toc a span{color:var(--mute);text-align:right}
+.toc a:hover b{background:var(--ink);color:#fff}
+.toc b{font-weight:400;padding:0 4px;margin-left:-4px;justify-self:start}
+section.s{border-top:1px solid var(--ink);padding:24px 0 64px;align-items:start}
+.s>.sl{grid-column:1/span 3;padding-right:24px}
+.s>.sl h2{margin:0;font-size:19px;line-height:22px;font-weight:700}
+.s>.sl p{margin:8px 0 0;font-size:10px;line-height:15px;color:var(--mute);font-style:italic}
+.c{grid-column:4/span 9}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+dialog{border:0;padding:0;width:min(1180px,94vw);max-height:92vh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(255,255,255,.94)}
+
+
+
+
+
+
+
+
+
+@media (max-width:1099px){
+ :root{--m:clamp(16px,5vw,40px)}
+ .g{display:block}
+ .intro{padding:0;margin:16px 0 20px}
+ .s>.sl{padding:0;margin-bottom:16px}
+ 
+ 
+ 
+}
+
+
+
+/* SHARED · nav and footer, identical on every page (Archive index uses the same values) */
+nav.g{display:block;position:relative;height:44px;min-height:0;padding:0;font-size:11px;white-space:nowrap}
+nav.g a{position:absolute;top:calc(50% + 3px);transform:translate(-50%,-50%)}
+nav.g a{transform:translateY(-50%)!important}nav.g a:nth-child(1){left:0;font-weight:700}nav.g a:nth-child(2){left:25%}nav.g a:nth-child(3){left:40%}nav.g a:nth-child(4){left:55%}nav.g a:nth-child(5){left:70%}nav.g a:nth-child(6){left:85%}
+nav.g a:hover,nav.g a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+footer.g{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);min-height:64px;font-size:11px}
+@media (max-width:1099px){nav.g{display:flex;flex-wrap:wrap;gap:8px 24px;height:auto;padding:24px 0 16px;font-size:13px}nav.g a{position:static;transform:none!important}nav.g a:nth-child(1){flex-basis:100%}}
+/* page titles: IBM Plex Serif (Noto Serif TC for Chinese), the one display face on the site; everything else stays Inter */
+h1{font-family:"IBM Plex Serif","Noto Sans TC",Georgia,serif;font-size:32px;line-height:35px;font-weight:600;letter-spacing:-.01em}
+h1 span{font-weight:500}
+@media (max-width:1099px){h1{font-size:28px;line-height:31px}}
+/* TYPE as on Home: page titles in IBM Plex Serif; section headings, labels and quotes in IBM Plex Mono (typewriter,
+   like file cards); small captions, lists and reading text stay in Inter */
+body{counter-reset:sec}
+.s>h2,.s>.sl h2{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:12px;line-height:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.s>h2::before,.s>.sl h2::before{counter-increment:sec;content:none}
+.s>h2 small,.s>.sl h2 small{font-family:Inter,"Noto Sans TC",sans-serif;text-transform:none;letter-spacing:0}
+
+
+
+
+
+
+
+/* the last tab, About Doris, sits flush with the right edge of the page */
+@media (min-width:1100px){nav.g a:last-child{left:auto!important;right:0}}
+/* Colllab's study focuses: four of the five, as the project pages show them */
+
+
+
+
+
+
+
+
+/* Colllab: a short page until Colllab's own website is live; projects as a plain list into their pages */
+.crs{border-top:1px solid var(--rule)}
+.cr{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.cr .cy{font-size:11px;color:var(--mute)}.cr small{font-size:11px;color:var(--mute);margin-left:6px}.cr small.ty{display:block;margin:3px 0 0;font-size:12px;text-decoration:none}.cr .tbc{font-style:italic}.cr .ca{text-align:right;color:var(--mute);transition:transform .25s}
+.cr .cc{display:inline-flex;gap:2px;margin-right:8px;vertical-align:1px}.cr .cc i{display:block;width:12px;height:7px}
+.cr:hover .cn{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.cr:hover .ca{transform:translateX(4px);color:var(--ink)}
+/* menu: Home and Archive share the left quarter; Colllab to About Doris spread evenly from the 25 % line to the
+   right edge of the page (equal gaps between them, About Doris flush right) */
+@media (min-width:1100px){
+ nav.g{display:flex!important;justify-content:space-between;align-items:center;padding:6px 0 0 25%!important;height:44px}
+ nav.g a:nth-child(1),nav.g a:nth-child(2){position:absolute!important}
+ nav.g a:nth-child(1){left:0!important}nav.g a:nth-child(2){left:56px!important}
+ nav.g a:nth-child(n+3){position:static!important;transform:none!important;left:auto!important;right:auto!important}
+ nav.g a:nth-child(2)::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+@media (max-width:1099px){nav.g a:nth-child(1){flex-basis:auto!important}nav.g a:nth-child(2){margin-right:calc(100% - 160px)}}
+
+/* contact rows in the header list, styled like the links above them */
+.toc .tl{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:4px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:-1px}
+.toc .tl b{font-weight:400}.toc .tl .tbc{font-size:10px}
+
+/* MENU: Home / Archive / About Doris at the left; then the four platforms in their colours (Doris Quek black,
+   UCSI red, Colllab blue, Grassspace green), each with her role in small type underneath; Conversations at the right */
+nav.g a.pt b{font-weight:500;background:var(--hl);color:var(--ink);padding:2px 5px;margin:0 -5px}
+nav.g a.pt.pd b{color:#fff}
+nav.g a.pt small{display:block;font-size:9.5px;line-height:12px;color:var(--mute);font-style:italic;font-weight:400;white-space:nowrap}
+nav.g a.pt:hover,nav.g a.pt[aria-current]{text-decoration:none}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (min-width:1100px){
+ nav.g a.pt{position:relative!important;top:auto!important;transform:none!important}
+ nav.g a.pt small{position:absolute;left:0;top:calc(100% + 5px)}
+ nav.g a.ab{position:absolute!important;left:122px!important;transform:translateY(-50%)!important;top:calc(50% + 3px)!important}
+ nav.g a.ab::before{content:"/";position:absolute;left:-14px;color:var(--mute);text-decoration:none;pointer-events:none}}
+/* MENU on phones: the page tabs first, then the four platforms in two columns */
+@media (max-width:1099px){nav.g a{order:1}nav.g a.pt{order:2;margin:0!important;white-space:normal}
+ nav.g{row-gap:12px!important}nav.g a.pt b{margin-left:0!important}nav.g a.pt small{margin-top:4px;white-space:normal}}
+/* MENU: three platform tabs (UCSI, Colllab, Grassspace) set like Home / Archive / About Doris, with no colour; the
+   colour highlighter appears only on the Archive, where hovering a tab lights that platform's projects */
+nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
+nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="g" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html" class="ab">About Doris</a>
+    <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
+    <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
+    <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212" aria-current="page"><b>Doris Quek</b></a>
+    <a href="conversations.html">Conversations</a>
+  </nav>
+ <header class="g head">
+  <div style="grid-column:1/span 3"><h1>Doris Quek</h1><p class="sub">Personal practice<br>2012–2019</p></div>
+  <p class="intro">Projects made under Doris Quek’s own name, before Colllab and Grassspace: exhibitions, workshops, a reading club and live-builds with bookshops, art spaces and neighbourhood groups in Kuala Lumpur, Selangor and Penang. Each began with a place that was changing, from a fading fishing village to an old market and a riverside factory, and asked the people who use it to build, draw or read it together.</p>
+  <div class="toc"><a href="archive.html"><b>All projects in the Archive</b><span>→</span></a><a href="about.html"><b>About Doris</b><span>→</span></a></div>
+ </header>
+ <section class="g s" id="projects" aria-labelledby="h-pj"><div class="sl"><h2 id="h-pj">Projects</h2><p>Seven projects, newest first. Each opens its page here.</p></div>
+  <div class="c"><div class="crs"><a class="cr" href="project.html?p=pasal-pasar"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Pasal Pasar<small> with WhereAs Old Klang Road</small><small class="ty">exhibition · workshop</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=parking-day"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Parking Day · Carpark Intervention<small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=pj6-micro-park"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>PJ6 Micro Park<small> with Epic Communities</small><small class="ty">live-build</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=cosmicomic"><span class="cy">2017</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Cosmicomic Toyscape<small> with Little Planet / Booku</small><small class="ty">exhibition · workshop</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=kongsikl"><span class="cy">2016</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Activating KongsiKL<small> with KongsiKL</small><small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=tracing-calvino"><span class="cy">2016</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Tracing Calvino<small> with Booku</small><small class="ty">reading club · exhibition</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=sasaran"><span class="cy">2012</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Sasaran Installation Park<small class="ty">live-build</small></span><span class="ca">→</span></a></div></div>
+ </section>
+ <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
+</div>
+<script>document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script>
+</body>
+</html>

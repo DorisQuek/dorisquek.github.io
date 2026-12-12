@@ -1000,6 +1000,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
   <div id="page"></div>
@@ -1016,8 +1017,8 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=s=>`<span class="tbc">${s}</span>`;
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
-const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek · Personal'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',DorisQuek:'Doris Quek'};
 const FOC=[['Creative Archival','archive'],['Art & Curatorial','reimagine'],['Material & Tectonic','make'],['Participatory Build','part'],['Space Activation','place']];
 /* Archive order and focus marks, newest first (same as the Archive index) */
 const ORD=[['sungai-lembing','LLsLs'],['new-villages','LLs--'],['rezeki','LLs--'],['chung-hwa','sL---'],['unfolding-daylight','--L--'],['xiao-en','-sL--'],['cycu-eco-materiality','--Ls-'],['creative-archival','L--L-'],['reimagining-charcoal','LsL-s'],['gap-space','L-ssL'],['hands-together','--LLL'],['light-up-sinderut','---L-'],['barely-grounded','--LsL'],['symphony-pavilion','--LsL'],['shoka','---L-'],['reel-life','LL-s-'],['unreel','LssLL'],['duologue','-L-s-'],['living-museum-studio','--LsL'],['tan-kah-kee','sLs--'],['hainan','sLs--'],['forest-school','--L--'],['body-architecture','-Ls--'],['invisible-city','-L---'],['new-vernacular-ground','-sL--'],['paws-eden','--sLL'],['bamboo-joinery','--L--'],['project-cosimo','-L---'],['form-play','--L--'],['keramat','--LLL'],['paper-reciprocal','--L--'],['lukis-siang-malam','L----'],['temu-tamu-timun','L----'],['public-plays','--LLL'],['pasal-pasar','LL---'],['pj6-micro-park','--ssL'],['wooden-joinery','--L--'],['parking-day','----L'],['cosmicomic','-Lss-'],['kongsikl','---sL'],['urban-linear-park','----L'],['latrine','---L-'],['tracing-calvino','-L---'],['miniature-town','-L---'],['sasaran','s-LLL']];
@@ -1086,8 +1087,8 @@ if(!p){el.innerHTML='<p class="missing">This project page isn’t ready yet. <a 
 else{
  document.title=p.n+' · Doris Quek';
  const f=FM[p.id]||'-----',ph=photos(p);
- const plats=(p.plat&&p.plat.length?p.plat:['Independent']);
- const platHtml=plats.map(x=>`<div><b style="--hl:${PC[x]||PC.Independent}">${esc(PN[x]||x)}</b>${x==='Independent'&&p.hatNote?` · ${esc(p.hatNote)}`:''}</div>`).join('');
+ const plats=(p.plat&&p.plat.length?p.plat:['DorisQuek']);
+ const platHtml=plats.map(x=>`<div><b style="--hl:${PC[x]||PC.DorisQuek}">${esc(PN[x]||x)}</b>${x==='DorisQuek'&&p.hatNote?` · ${esc(p.hatNote)}`:''}</div>`).join('');
  const lead=FOC[f.indexOf('L')];
  const quote='';/* no quotes on project pages */
  const fmHtml=FOC.map(([n,k],i)=>{const c=f[i];if(c==='-')return '';return `<a class="fr${c==='L'?' L':''}" href="archive.html?focus=${k}" title="${n}: ${c==='L'?'main focus':c==='s'?'supporting focus':'not a focus'}"><span>${n}</span><i class="${c==='L'?'':c==='s'?'s':'n'}"></i></a>`}).join('');

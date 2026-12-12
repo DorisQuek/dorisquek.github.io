@@ -350,6 +350,7 @@ section.tchart{display:none!important}
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426" aria-current="page"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
 
@@ -385,7 +386,7 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=s=>`<span class="tbc">${s}</span>`;
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
 const MORE=Object.fromEntries((window.MORE||[]).map(m=>[m.id,m]));
 
 /* Projects: name, year label, year, focus string (Archive Reimagine Make Place Participatory), page id, platforms */
@@ -421,18 +422,18 @@ const P=[
 ['Temu Tamu Timun','2020–21',2020,'L----','temu-tamu-timun',['UCSI']],
 ['Keramat Garden Library','2020–21',2021,'--LLL','keramat',['Colllab']],
 ['Public Plays · Belemang Playscape','2020',2020,'--LLL','public-plays',['Colllab']],
-['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['Independent']],
+['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['DorisQuek']],
 ['Form Play Precedence','2022',2022,'--L--','form-play',['UCSI']],
 ['Wooden Joinery','2018–20',2018,'--L--','wooden-joinery',['UCSI']],
-['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['Independent']],
-['Activating KongsiKL','2016',2016,'---sL','kongsikl',['Independent']],
-['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['Independent']],
-['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['Independent']],
+['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['DorisQuek']],
+['Activating KongsiKL','2016',2016,'---sL','kongsikl',['DorisQuek']],
+['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['DorisQuek']],
+['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['DorisQuek']],
 ['Urban Linear Park','2016',2016,'----L','urban-linear-park',['UCSI']],
 ['Latrine Project','2016–17',2016,'---L-','latrine',['UCSI']],
-['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['Independent']],
+['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['DorisQuek']],
 ['Miniature Town','2016',2016,'-L---','miniature-town',['UCSI']],
-['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['Independent']]
+['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['DorisQuek']]
 ].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 /* this page is about teaching: UCSI studios, courses and student workshops */
