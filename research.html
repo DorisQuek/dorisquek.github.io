@@ -523,9 +523,9 @@ drawChart($('chart'),P.filter(p=>PED(p)).map(p=>({...p})),PATHS,{key:'t',w:5,g:2
  ['design','Design Studio','Semester-long design studios. Students read a place, or a text such as Italo Calvino, and turn it into space: a room, a body, a city, a living museum.',
   ['living-museum-studio','body-architecture','invisible-city','project-cosimo','miniature-town']],
  ['make','Material & Fabrication','Learning structure by making, by hand and by machine. From a single joint to a whole system in bamboo, timber, paper and fabric, modelled digitally, then cut and built at full size.',
-  ['unfolding-daylight','symphony-pavilion','barely-grounded','new-vernacular-ground','bamboo-joinery','paper-reciprocal','form-play','wooden-joinery']],
- ['workshop','Workshop & Collaboration','Short, intensive workshops and live builds outside the studio, and projects run with Colllab and Grassspace, with communities, markets and partner schools.',
-  ['new-villages','creative-archival','hands-together','cycu-eco-materiality','lukis-siang-malam','temu-tamu-timun','latrine','urban-linear-park']]];
+  ['unfolding-daylight','symphony-pavilion','bamboo-joinery','paper-reciprocal','form-play','wooden-joinery']],
+ ['workshop','Workshop & Collaboration','Short, intensive workshops and live builds outside the studio, with communities, markets and partner schools.',
+  ['hands-together','cycu-eco-materiality','lukis-siang-malam','temu-tamu-timun','latrine','urban-linear-park']]];
  $('tracks').innerHTML=TR.map(([k,t,d,ids])=>{const ps=ids.map(id=>BY[id]).filter(p=>p&&PED(p)).sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n));
   return `<section class="g studios" id="${k}" aria-labelledby="h-${k}"><div class="fl"><h2 id="h-${k}"><span>${t}</span></h2><p class="def">${ps.length} ${ps.length===1?'project':'projects'}</p></div>
    <p class="tdesc">${d}</p>
