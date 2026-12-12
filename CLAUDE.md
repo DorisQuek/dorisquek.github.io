@@ -73,7 +73,8 @@ Until the planned folders exist, the content is in these places:
   - Curvi Coffee Bar, Rustic Bar, Modular Block Tittar
   - Rice Lightbox Noodle, Acrylic Tube Noodle
   - Casa Taynton, Forest School, Casa Sering, Tensile Flyship
-- **Still to decide:** Symphony Pavilion and Unfolding Daylight (practice or teaching). Don't move them until Doris decides.
+- **Unfolding Daylight** is Teaching (Doris, 12 Dec 2026).
+- **Still to decide:** Symphony Pavilion (practice or teaching). Don't move it until Doris decides.
 - **Codes:** use GS 2600 / CL 2400 as placeholders where no project code is set.
 - **Master list:** one master project list in DQ Archive (`00 Master/02 Content`) becomes the source the site reads from.
 - **Focus order:** Creative Archival · Art & Curatorial · Material & Tectonic · Participatory Build · Space Activation.
@@ -113,3 +114,4 @@ Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
 
 Status lines:
 - 261212 Setup — Done: CLAUDE.md, DESIGN.md, dq-start, dq-handover / Left: open S1 / Branch: design/paper-feel
+- 261212 S1 Merge — Done: merged teaching split, Doris Quek page, placeholders and master list notes into design/paper-feel; Independent→DorisQuek, KongsiKL 2018, Reflections of New Villages Grassspace, Unfolding Daylight teaching, Dualogue, Xiao En Memorial Park, Gap_Space.Pasar 2025–26, origami in the list; 54 pages checked clean / Left: none (open P; About portrait still awaits Doris's OK) / Branch: design/paper-feel
