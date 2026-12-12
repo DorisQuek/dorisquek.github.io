@@ -847,7 +847,7 @@ section.s.zsec>h2{margin-bottom:22px!important}
 .zr button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
 .zr .zd img{aspect-ratio:29/15;object-fit:contain;background:#fff;outline:1px solid var(--rule);outline-offset:-1px}
 @media (max-width:1099px){.zr .zrow{grid-template-columns:32px repeat(3,minmax(0,1fr));gap:10px}.zr .zt{grid-column:2/-1}.zr .zd{grid-column:2}}
-/* Talks (Duologue): title and speakers left, film right */
+/* Talks (Dualogue): title and speakers left, film right */
 .tkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:22px 0;border-top:.5px solid #cfcfca;align-items:start}
 .tkl span{display:block;font:400 11px/1 "IBM Plex Mono",monospace;color:#8d8d88;margin-bottom:10px}.tkl h3{margin:0 0 14px;font:500 22px/1.2 "IBM Plex Serif",serif}
 .tkl ul{list-style:none;margin:0;padding:0}.tkl li{margin:0 0 8px;font-size:14px}.tkl li b{display:block;font-weight:500}.tkl li em{font-style:normal;color:#55554f;font-size:13px}
@@ -1000,6 +1000,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
   <div id="page"></div>
@@ -1007,17 +1008,18 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 </div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="l" aria-label="Previous">‹</button><button type="button" class="r" aria-label="Next">›</button><span class="ct"></span></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121212;color:#fff;font-size:13px;padding:10px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
-<script src="more.js?v=261210j"></script>
-<script src="less.js?v=261210j"></script>
+<script src="more.js?v=261212a"></script>
+<script src="less.js?v=261212a"></script>
 <script src="extra.js?v=261210j"></script>
 <script src="dims.js?v=261210j"></script>
+<script src="project-list.js?v=261212a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=s=>`<span class="tbc">${s}</span>`;
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
-const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',Independent:'Doris Quek · Personal'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',DorisQuek:'Doris Quek'};
 const FOC=[['Creative Archival','archive'],['Art & Curatorial','reimagine'],['Material & Tectonic','make'],['Participatory Build','part'],['Space Activation','place']];
 /* Archive order and focus marks, newest first (same as the Archive index) */
 const ORD=[['sungai-lembing','LLsLs'],['new-villages','LLs--'],['rezeki','LLs--'],['chung-hwa','sL---'],['unfolding-daylight','--L--'],['xiao-en','-sL--'],['cycu-eco-materiality','--Ls-'],['creative-archival','L--L-'],['reimagining-charcoal','LsL-s'],['gap-space','L-ssL'],['hands-together','--LLL'],['light-up-sinderut','---L-'],['barely-grounded','--LsL'],['symphony-pavilion','--LsL'],['shoka','---L-'],['reel-life','LL-s-'],['unreel','LssLL'],['duologue','-L-s-'],['living-museum-studio','--LsL'],['tan-kah-kee','sLs--'],['hainan','sLs--'],['forest-school','--L--'],['body-architecture','-Ls--'],['invisible-city','-L---'],['new-vernacular-ground','-sL--'],['paws-eden','--sLL'],['bamboo-joinery','--L--'],['project-cosimo','-L---'],['form-play','--L--'],['keramat','--LLL'],['paper-reciprocal','--L--'],['lukis-siang-malam','L----'],['temu-tamu-timun','L----'],['public-plays','--LLL'],['pasal-pasar','LL---'],['pj6-micro-park','--ssL'],['wooden-joinery','--L--'],['parking-day','----L'],['cosmicomic','-Lss-'],['kongsikl','---sL'],['urban-linear-park','----L'],['latrine','---L-'],['tracing-calvino','-L---'],['miniature-town','-L---'],['sasaran','s-LLL']];
@@ -1086,8 +1088,8 @@ if(!p){el.innerHTML='<p class="missing">This project page isn’t ready yet. <a 
 else{
  document.title=p.n+' · Doris Quek';
  const f=FM[p.id]||'-----',ph=photos(p);
- const plats=(p.plat&&p.plat.length?p.plat:['Independent']);
- const platHtml=plats.map(x=>`<div><b style="--hl:${PC[x]||PC.Independent}">${esc(PN[x]||x)}</b>${x==='Independent'&&p.hatNote?` · ${esc(p.hatNote)}`:''}</div>`).join('');
+ const plats=(p.plat&&p.plat.length?p.plat:['DorisQuek']);
+ const platHtml=plats.map(x=>`<div><b style="--hl:${PC[x]||PC.DorisQuek}">${esc(PN[x]||x)}</b>${x==='DorisQuek'&&p.hatNote?` · ${esc(p.hatNote)}`:''}</div>`).join('');
  const lead=FOC[f.indexOf('L')];
  const quote='';/* no quotes on project pages */
  const fmHtml=FOC.map(([n,k],i)=>{const c=f[i];if(c==='-')return '';return `<a class="fr${c==='L'?' L':''}" href="archive.html?focus=${k}" title="${n}: ${c==='L'?'main focus':c==='s'?'supporting focus':'not a focus'}"><span>${n}</span><i class="${c==='L'?'':c==='s'?'s':'n'}"></i></a>`}).join('');
@@ -1109,7 +1111,7 @@ else{
  const media=(m,k)=>`<div class="rm">${[].concat(m.yt||[]).map((x,j)=>yt(x,(m.ytl||[])[j]||'')).join('')}${(m.clip?[].concat(m.clip):[]).map(x=>`<video data-auto muted loop playsinline preload="none" ${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>`).join('')}${(m.img||[]).map((x,j)=>`<button type="button" data-li="${k}" data-j="${j}" aria-label="Enlarge photo"><img src="${U(p.id,x,'jpg')}" alt="" loading="lazy"></button>`).join('')}</div>`;
  const S=(h,sm,body,cls)=>`<section class="g s${cls?' '+cls:''}"><h2>${h}${sm?`<small>${sm}</small>`:''}</h2>${body}</section>`;
 
- let h=`<div class="g crumb"><a style="grid-column:1/span 3" href="archive.html">← Archive</a><span style="grid-column:10/span 3">${p.sel?'<a class="u" href="index.html">Selected work</a> · ':''}${esc(p.fmt.split(' · ')[0])}</span></div>
+ let h=`<div class="g crumb">${(window.PLIST||[]).some(x=>x.id===p.id&&x.kind==='t')?'<a style="grid-column:1/span 3" href="research.html">← UCSI Architecture</a>':'<a style="grid-column:1/span 3" href="archive.html">← Archive</a>'}<span style="grid-column:10/span 3">${p.sel?'<a class="u" href="index.html">Selected work</a> · ':''}${esc(p.fmt.split(' · ')[0])}</span></div>
  <header class="g head"><div class="ti"><h1>${esc(p.n)}${p.zh?`<span class="zh">${esc(p.zh)}</span>`:''}</h1><p class="sub">${p.y}<br>${p.place}</p>${RCG}</div>${quote}<div class="fm"><span class="lab">Study focus</span>${fmHtml}</div></header>
  ${photo}`;
 
@@ -1205,7 +1207,7 @@ else{
  const CLIP=(x,cap,cls)=>`<figure class="mclip ${cls||''}"><video data-auto muted loop playsinline preload="none"${PO(p.id,x)} data-src="${U(p.id,x,'mp4')}"></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
  /* a book that turns its own pages: each spread pairs a story title with its toy */
  /* p.joints with still:1 = photos instead of loops, cols:3 = a 3 × 2 grid with the names on the right (Bamboo Joinery); x[3] = a to-confirm note */
- const JOINTS2=()=>{const J=p.joints;if(!J||!(J.still||J.cols))return JOINTS();const JN=x=>esc(x[1])+(x[3]?' '+T(esc(x[3])):'');return `<section class="joints${J.cols?' c'+J.cols:''}" aria-label="${esc(J.lab)}"><div class="jtx" data-sp="glide"><span class="label">${esc(J.lab)}</span>${J.p?`<p>${esc(J.p)}</p>`:''}<ol>${J.items.map(x=>`<li>${JN(x)}</li>`).join('')}</ol></div>${J.items.map((x,i)=>`<figure class="jv" tabindex="0" data-sp="fade" style="--d:${i*90}ms">${J.still?`<img src="${src(p,x[0])}" alt="${esc(x[1])}, joint" loading="lazy">`:`<video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}"></video>`}<figcaption><b>${String(i+1).padStart(2,'0')}</b><span>${JN(x)}</span>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</section>`};
+ const JOINTS2=()=>{const J=p.joints;if(!J||!(J.still||J.cols))return JOINTS();const JN=x=>esc(x[1])+(x[3]?' '+T(esc(x[3])):'');return `<section class="joints${J.cols?' c'+J.cols:''}" aria-label="${esc(J.lab)}"><div class="jtx" data-sp="glide"><span class="label">${esc(J.lab)}</span>${J.p?`<p>${esc(J.p)}</p>`:''}<ol>${J.items.map((x,i)=>x[1]?`<li style="counter-set:j ${i+1}">${JN(x)}</li>`:'').join('')}</ol></div>${J.items.map((x,i)=>`<figure class="jv" tabindex="0" data-sp="fade" style="--d:${i*90}ms">${J.still?`<img src="${src(p,x[0])}" alt="${x[1]?esc(x[1])+', joint':'Bamboo joint '+(i+1)}" loading="lazy">`:`<video data-auto muted loop playsinline preload="none"${PO(p.id,x[0])} data-src="${U(p.id,x[0],'mp4')}" aria-label="${esc(x[1])}"></video>`}<figcaption><b>${String(i+1).padStart(2,'0')}</b><span>${JN(x)}</span>${(x[2]||[]).map(j=>`<span>${esc(j)}</span>`).join('')}</figcaption></figure>`).join('')}</section>`};
  const BOOK=()=>{const L=(p.list&&p.list.items)||[];return `<figure class="bk" aria-label="The six stories, turning like pages"><div class="bkb"><div class="bkl"><span class="bkt">Cosmicomics</span><span class="bks">six stories, six toys</span></div><div class="bkr">${L.map((s,k)=>{const m=s[2]||{};return `<div class="bkp" style="--i:${k}"><div class="bkf"><span class="d">${String(k+1).padStart(2,'0')}</span><b>${s[0]}</b><i>${m.st?m.st.replace(/^In the story, /,''):''}</i></div><div class="bkk">${m.clip?`<img src="${U(p.id,[].concat(m.clip)[0],'jpg')}" alt="" loading="lazy">`:''}</div></div>`}).join('')}</div></div><figcaption>The six stories the toys were drawn from, turning page by page.</figcaption></figure>`};
  /* how they were made, as a magazine spread: each stage a short paragraph with a small photo or clip set into it */
  const MADE=()=>{const C=(p.clips||[]).map(x=>Array.isArray(x)?x:[x,'']);let ci=0;return (p.steps||[]).map((s,k)=>{const im=(Array.isArray(s[3])?s[3]:[]);const side=k%2?'l':'r';
@@ -1358,8 +1360,10 @@ else{
  const rel=(p.thread||[]).map(t=>t[0]).filter(i=>BYID[i]);const thr=rel.length>0;
  if(!rel.length){const k=f.indexOf('L');if(k>=0)ORD.filter(([i,ff])=>i!==p.id&&ff[k]==='L'&&BYID[i]).slice(0,4).forEach(([i])=>rel.push(i))}
  /* no Threads section */
- const i=LIST.indexOf(p),prev=LIST[(i-1+LIST.length)%LIST.length],next=LIST[(i+1)%LIST.length];
- h+=`<div class="g pn"><a style="grid-column:1/span 4" href="project.html?p=${prev.id}"><small>← Newer in the Archive</small><b>${esc(prev.n)}</b></a><a style="grid-column:6/span 2;text-align:center" class="u" href="archive.html"><small>&nbsp;</small>All projects</a><a style="grid-column:9/span 4;text-align:right" href="project.html?p=${next.id}"><small>Older in the Archive →</small><b>${esc(next.n)}</b></a></div>`;
+ /* newer / older stay within the practice (the Archive) or within UCSI teaching (the teaching page) */
+ const KIND=Object.fromEntries((window.PLIST||[]).map(x=>[x.id,x.kind])),tch=KIND[p.id]==='t',GL=LIST.filter(x=>x===p||(KIND[x.id]==='t')===tch);
+ const i=GL.indexOf(p),prev=GL[(i-1+GL.length)%GL.length],next=GL[(i+1)%GL.length],where=tch?'in UCSI teaching':'in the Archive';
+ h+=`<div class="g pn"><a style="grid-column:1/span 4" href="project.html?p=${prev.id}"><small>← Newer ${where}</small><b>${esc(prev.n)}</b></a><a style="grid-column:6/span 2;text-align:center" class="u" href="${tch?'research.html':'archive.html'}"><small>&nbsp;</small>${tch?'All studios':'All projects'}</a><a style="grid-column:9/span 4;text-align:right" href="project.html?p=${next.id}"><small>Older ${where} →</small><b>${esc(next.n)}</b></a></div>`;
  el.innerHTML=h;
  if(!document.getElementById('shp'))document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="shp"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.6 0 -0.6 3.4 -0.6 0 -0.6 0"/></filter></svg>');
  {const t=el.querySelector('.head .ti h1');const fitT=()=>{if(!t)return;t.style.fontSize='';if(!matchMedia('(min-width:1100px)').matches)return;let fs=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>t.clientWidth+1&&fs>16){fs-=1;t.style.fontSize=fs+'px'}};fitT();addEventListener('resize',fitT);if(document.fonts)document.fonts.ready.then(fitT)}
@@ -1457,7 +1461,7 @@ else{
  el.querySelectorAll('.scl').forEach(row=>{const bs=[...row.querySelectorAll('.zim')];bs.forEach((b,k)=>b.onclick=()=>open(bs.map(x=>x.dataset.full),k,b,bs.map(x=>x.querySelector('img').alt)))});
  /* the photos run as one endless strip: drag (or swipe, or scroll sideways) and it glides on with the throw; a click
     without dragging opens that photo large */
- /* a page with a banner shows that one still image across the top instead of the photo strip (Duologue: the eight speakers) */
+ /* a page with a banner shows that one still image across the top instead of the photo strip (Dualogue: the eight speakers) */
  if(p.banner&&el.querySelector('#ph')){const host=el.querySelector('#ph');host.innerHTML=`<figure class="gban"><img src="${U(p.id,p.banner[0],'jpg')}" alt="${esc(p.banner[1]||'')}"></figure>`;const th=el.querySelector('.th');if(th)th.remove()}
  else if(ph.length>1&&el.querySelector('#ph')){const host=el.querySelector('#ph'),thumbs=el.querySelector('.th');
   const strip=document.createElement('div');strip.className='gstrip';strip.setAttribute('aria-label','Photos: drag to browse, click to enlarge');

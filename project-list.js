@@ -1,0 +1,56 @@
+/* ONE PROJECT LIST for the Archive (archive.html) and the teaching page (research.html).
+   Columns: name, chinese, year label, year, outcomes, home platform, platforms, focus (L / s = has the focus, - = not),
+   page id, kind.
+   kind: p = practice (Colllab, Grassspace, Doris Quek; shown in the Archive)
+         t = UCSI teaching studio (shown on the teaching page only)
+         u = still to decide, practice or teaching (shown in both until Doris decides)
+   Platform key "DorisQuek" (formerly Independent) is shown as Doris Quek. Until the master list in DQ Archive (00 Master/02 Content) feeds
+   the site, keep this file in step with it by hand. */
+window.PLIST=[
+['Revisit Sungai Lembing','重见林明','2026–27',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLsLs','sungai-lembing','p'],
+['Reflections of New Villages','映照新村','2025–26',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLs--','new-villages','p'],
+['Rezeki','隨遇而生','2026',2026,'Exhibition Digital','Colllab','Colllab','LLs--','rezeki','p'],
+['Chung Hwa Centenary Museum','中华女校百年印记','2026',2026,'Exhibition','Grassspace','Grassspace','sL---','chung-hwa','p'],
+['Unfolding Daylight','','2026',2026,'Installation','UCSI','UCSI','--L--','unfolding-daylight','t'],
+['Xiao En Memorial Park','之索椅親','2026',2026,'Installation','Grassspace','Grassspace','-sL--','xiao-en','p'],
+['Eco-Material × Water Workshop','','2026',2026,'Workshop','UCSI','UCSI','--Ls-','cycu-eco-materiality','t'],
+['Origami Architecture Workshop','','2026',2026,'Workshop Digital','Grassspace','Grassspace','--L--','origami','p'],
+['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','L--L-','creative-archival','p'],
+['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','LsL-s','reimagining-charcoal','p'],
+['Gap_Space.Pasar','','2025–26',2026,'Workshop','Colllab','Colllab','L-ssL','gap-space','p'],
+['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','--LLL','hands-together','t'],
+['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','---L-','light-up-sinderut','p'],
+['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','--LsL','barely-grounded','p'],
+['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','--LsL','symphony-pavilion','u'],
+["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','---L-','shoka','p'],
+['Reel Life Archival','沿海档案','2023–26',2023,'Research Digital','Colllab','Colllab','LL-s-','reel-life','p'],
+['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LssLL','unreel','p'],
+['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','--LsL','living-museum-studio','t'],
+['Body Architecture','','2022–23',2022,'Studio Digital','UCSI','UCSI','-Ls--','body-architecture','t'],
+['Invisible City · A Room to ___','','2022–23',2022,'Studio','UCSI','UCSI','-L---','invisible-city','t'],
+['Tan Kah Kee Memorial','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','tan-kah-kee','p'],
+['Hainan Museum','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','hainan','p'],
+['Forest School','','2023',2023,'Architecture','Grassspace','Grassspace','--L--','forest-school','p'],
+['New Vernacular Ground','','2022',2022,'Installation','Grassspace','Grassspace','-sL--','new-vernacular-ground','p'],
+["Paw's Eden",'','2022',2022,'Live-Build','Colllab','Colllab','--sLL','paws-eden','p'],
+['Bamboo Joinery','','2022',2022,'Studio','UCSI','UCSI','--L--','bamboo-joinery','t'],
+['Project Cosimo','','2021–22',2021,'Studio','UCSI','UCSI','-L---','project-cosimo','t'],
+['Paper Reciprocal','','2021',2021,'Studio','UCSI','UCSI','--L--','paper-reciprocal','t'],
+['Lukis Siang Malam','','2020',2020,'Workshop','UCSI','UCSI','L----','lukis-siang-malam','t'],
+['Temu Tamu Timun','','2020–21',2020,'Exhibition Workshop','UCSI','UCSI','L----','temu-tamu-timun','t'],
+['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','--LLL','keramat','p'],
+['Dualogue','','2020–21',2021,'Digital','Colllab','Colllab','-L-s-','duologue','p'],
+['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','--LLL','public-plays','p'],
+['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','DorisQuek','DorisQuek','LL---','pasal-pasar','p'],
+['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','--L--','form-play','t'],
+['Wooden Joinery','','2018–20',2018,'Studio','UCSI','UCSI','--L--','wooden-joinery','t'],
+['PJ6 Micro Park','','2018–19',2019,'Live-Build','DorisQuek','DorisQuek','--ssL','pj6-micro-park','p'],
+['Activating KongsiKL','','2018',2018,'Installation','DorisQuek','DorisQuek','---sL','kongsikl','p'],
+['Parking Day · Carpark Intervention','','2018–19',2018,'Installation','DorisQuek','DorisQuek','----L','parking-day','p'],
+['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','DorisQuek','DorisQuek','-Lss-','cosmicomic','p'],
+['Urban Linear Park','','2016',2016,'Installation','UCSI','UCSI','----L','urban-linear-park','t'],
+['Latrine Project','','2016–17',2016,'Live-Build','UCSI','UCSI','---L-','latrine','t'],
+['Tracing Calvino','','2016',2016,'Workshop','DorisQuek','DorisQuek','-L---','tracing-calvino','p'],
+['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','-L---','miniature-town','t'],
+['Sasaran Installation Park','','2012',2012,'Live-Build','DorisQuek','DorisQuek','s-LLL','sasaran','p']
+].map(([n,zh,y,g,out,home,plat,f,id,kind])=>({n,zh,y,g,out:out.split(' '),home,plat:plat.split(' '),f,id,kind}));

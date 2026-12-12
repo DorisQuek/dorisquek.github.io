@@ -1,45 +1,117 @@
-# DQ website (Doris Quek · Architect, educator and curator)
+# DQ website (Doris Quek · architect, educator and curator)
 
-Doris Quek's portfolio site. This repo is now the main copy, live at https://dorisquek.github.io (GitHub Pages, branch `main`, files at the root). It was moved here from the Claude artifact https://claude.ai/artifact/VMX6HJpUuzNuXhK59jpLzp (last version 1796697293-748d, 8 Dec 2026). From now on, edit here, not in the artifact.
+Doris Quek's portfolio site. Plain HTML, CSS and JavaScript, with no framework or builder.
+- **Repo:** `/Users/dorisquek/Documents/GitHub/dorisquek.github.io` (GitHub `DorisQuek/dorisquek.github.io`)
+- **Live:** https://dorisquek.github.io. GitHub Pages publishes branch `main` in ~2 min.
+- **Working branch:** `design/paper-feel`. Every chat works there or on its own branch, never on `main`.
+- **Local preview:** `.claude/launch.json` › `dq-site` (port 8000).
+- **Start a chat:** `/dq-start <name>`. **End a chat:** `/dq-handover`.
 
-## Ground rules
-- **Never push to `main` unless Doris says so** ("publish", "push it", "send it live", "I'm confident"). Pushing to `main` puts it on the public site. Commit freely on a working branch and push that branch for backup.
-- Ask Doris to approve photo and text choices before they go live.
-- Never delete files from the repo unless she asks. Never force-push.
-- Commit message for a live update: `Site update: <what changed> (<YYYY-MM-DD>)`.
+## Sources
+- **DQ Archive** (SSD `/Volumes/DQ Archive`) is the master source for this site. Read only: never move, rename or delete anything there.
+- The website hub on the SSD is `00 Master` (`02 Content` facts and project list, `03 Media`, `_Reports`). Never use `~/Downloads/DQ Archive`.
+- Doris's CV doc "Doris Quek — Career Master & CVs" (claude.ai artifact LtMzMS5o713JJdfeyM8jmy).
+- Use the SSD only in chats whose task needs it.
 
-## Saving tokens
-- Don't read whole pages. `index.html` (~140 KB), `project.html` (~130 KB) and `more.js` (~150 KB) are big. Use `grep -n` to find the place, then read only those lines.
-- Never open images or videos unless Doris asks you to look at one. The `media/` folder is ~600 MB.
-- Run the full site check (below) only before publishing, not after each edit.
-- Keep this file short.
+## Rules (every chat)
+- **Doris makes every final decision.** Ask before adding photos or text, before deleting anything, and before publishing.
+- **Never delete files. Never force-push.**
+- **Publishing:** only a P chat publishes, only after Doris says "publish" and then "yes". Commit message: `Site update: <what> (YYYY-MM-DD)`.
+- **Missing details** become blue to-confirm placeholders, so they can be found later:
+  - in HTML, `<span class="tbc">…</span>`
+  - in data, `T('…')`
+- **Never print** keys, passwords, phone numbers or emails in replies or notes.
+- **Committing:** commit notes and skills only after Doris approves. Keep replies short.
+- **Status:** every chat writes one Status line below before closing (`/dq-handover`).
+- **Saving tokens:**
+  - Never read the big files whole: `project.html` (203 KB), `more.js` (175 KB), `index.html` (149 KB), `less.js` (114 KB). Use `grep -n`, then read only those lines.
+  - Open images and videos only when choosing them.
 
-## How the site is built
-- Pages: `index`, `archive`, `about`, `research`, `colllab`, `grassspace`, `conversations` (.html), and `project.html?p=<id>` for each project. Drafts and tools: `new-home.html`, `atlas-keramat.html`, `clip-editor.html` (+ `clips.js`).
-- Project data: `more.js` (`window.MORE`) and `less.js` (`window.LESS`), one entry per project id. Media fields (`hero`, `gal`, `steps`, list `img`, `dia`, `vid`, `clips`, `loop`) point at `media/<id>/<file>`.
-- `window.BLOB` at the top of `more.js` maps `"<id>/<file>"` to the old artifact asset ids. Pages use it only when running inside a Claude artifact (`*.claudeusercontent.com`); everywhere else they load `media/<id>/<file>`. New media now go straight into `media/<id>/`, and need no BLOB entry.
-- Homepage videos: the `VIDS` map in `index.html`, loaded from `media/<id>/<v>.mp4`.
-- Archive project list: `const P=[...]` in `archive.html`. Awards: `C.awards` in `conversations.html`.
-- Placeholders still to fill: `<span class="tbc">` (blue to-confirm text) and the `T('...')` helper.
+## Folder map
+Page addresses never change, because links to the site already exist.
 
-## Design (keep consistent)
-- Type: page titles IBM Plex Serif; section labels and quotes IBM Plex Mono; small text Inter. (No page loads Fraunces.)
-- Platform colours: Grassspace green `#52ff3d`, UCSI red `#ff3426`, Colllab blue `#29c5ff`, Doris Quek `#121212`; neon yellow `#f3ff00` highlighter behind the focus dots.
-- Five focuses: Creative Archival · Curatorial Design · Material & Tectonic · Space Activation · Participatory (main = filled dot, supporting = open circle).
-- Grassspace photos are always in full colour.
-- The site must stay usable on slow internet: lazy-load images, keep new photos ≤ ~600 KB (long side ~2000 px) and clips short and compressed.
-- Copy avoids "I curate / I make" phrasing.
+| Folder | Holds | Chats |
+|---|---|---|
+| `/` | The real pages: `index`, `archive`, `about`, `research` (teaching), `colllab`, `grassspace`, `conversations`, `project.html?p=<id>`, the Doris Quek page | S, D |
+| `data/` (planned, S2–S3) | `projects.js` (the one project list), `project-pages.js`, `teaching.js`, `awards.js`, `home.js` | C |
+| `assets/` (planned, S4) | `site.css` (look), `site.js` (workings) | D for CSS, S for JS |
+| `media/<project-id>/` | Photos and clips | C |
+| `drafts/` (planned) | `new-home`, `atlas-keramat`, `clip-editor`: not linked from the site | S |
+| `tools/`, `_reports/` | Helper scripts, site-check reports | S, P |
 
-## Files on the SSD
-- Doris's files live on her SSD "DorisQ ssd" › "DQ Archive" (`/Volumes/DorisQ ssd/DQ Archive`). The website hub is `00 Master` (`01 Site Export`, `02 Content`, `03 Media`, `06 Working Files`, `_Reports`, `00 Drop here`). Never use `~/Downloads/DQ Archive` (old copy).
-- Don't move or rename anything outside `00 Master`. Never delete. Start new file names with YYMMDD.
-- New site photos: take from the SSD, resize, save into `media/<id>/`, and add to the project's entry in `more.js`.
+Until the planned folders exist, the content is in these places:
+- Project pages: `more.js` (`window.MORE`) and `less.js` (`window.LESS`).
+- The project list: `archive.html` `const P=[`. There are two copies, which must match.
+- Homepage choices: `index.html` (`FR`, `LIST`, `PICKS`).
+- Awards: `conversations.html` (`C.awards`).
+- Look: `paper.css`, plus a `<style>` block in each page.
+- Workings: `paper.js`, `extra.js`, `dims.js`.
 
-## Checking before publishing
-On "check the site": serve locally (`python3 -m http.server 8000`) and check every page and `project.html?p=<id>` for script errors, missing media (every reference in more.js / less.js / index VIDS must exist under `media/`), the mobile layout at 390 px, and leftovers (tbc text, "add email", links to the old Wix site). Use a fresh reviewer agent if available. Save the report to `00 Master/_Reports/<YYMMDD> Site check.md` on the SSD. Start it with PASS or NOT READY.
+`window.BLOB` at the top of `more.js` is only for the old Claude artifact; pages ignore it here.
 
-## Open task from the move (8 Dec 2026)
-516 uploaded media files (≈460 MB) that exist only in the artifact are not in `media/` yet. The artifact is too large for claude.ai's ZIP export, so take them from the SSD:
-    python3 tools/sync-media-from-export.py "/Volumes/DorisQ ssd/DQ Archive/00 Master/06 Working Files"
-then, for any still missing, the same command on "/Volumes/DorisQ ssd/DQ Archive/00 Master" and on the project folders.
-It matches files by checksum against `tools/blob-manifest.json` (names don't matter) and writes them to `media/<id>/<file>`. It only reads the SSD. List what is still missing at the end; those can be fetched from the artifact in a Claude chat. Until this is done, project pages with those photos show gaps when served from here.
+## File names
+- Lowercase, with hyphens. No "final", "v2", "new" or "copy".
+- Dates go first: YYMMDD for files, YYMM for folders.
+- Project ids, used for folders and URLs: `pasal-pasar`, `sungai-lembing`.
+- Media inside `media/<id>/`, numbered `01`, `02`:
+  - `p01` photo, `d01` drawing, `k01` card
+  - `c01` clip, `l01` homepage loop
+  - `01`, `02` gallery
+- Existing files keep their names.
+
+## Media rules
+- **Photos:** long side ≤ 2000 px, ≤ ~600 KB, lazy-loaded.
+- **Clips:** ≤ 20 s, ~1–3 MB, silent unless the sound matters.
+- **Films over 1 min:** put them on YouTube or Vimeo and link them, not store them.
+- **Whole site:** keep it under 900 MB. It is 968 MB now; GitHub Pages' limit is 1 GB, and bigger means slow or failed deploys.
+
+## Decisions
+- **Three practices:** Colllab (blue `#29c5ff`), Grassspace (green `#52ff3d`), Doris Quek (black `#121212`). "Independent" is renamed Doris Quek.
+- **Teaching:** UCSI (red `#ff3426`) is teaching, not a practice. Its studios live on the teaching page (`research.html`), not in the practice lists.
+- **Shared projects:** Reflections of New Villages and Revisit Sungai Lembing are Grassspace.
+- **Grassspace also includes:**
+  - Curvi Coffee Bar, Rustic Bar, Modular Block Tittar
+  - Rice Lightbox Noodle, Acrylic Tube Noodle
+  - Casa Taynton, Forest School, Casa Sering, Tensile Flyship
+- **Unfolding Daylight** is Teaching (Doris, 12 Dec 2026).
+- **Still to decide:** Symphony Pavilion (practice or teaching). Don't move it until Doris decides.
+- **Codes:** use GS 2600 / CL 2400 as placeholders where no project code is set.
+- **Master list:** one master project list in DQ Archive (`00 Master/02 Content`) becomes the source the site reads from.
+- **Focus order:** Creative Archival · Art & Curatorial · Material & Tectonic · Participatory Build · Space Activation.
+- **Copy:** avoid "I curate / I make" phrasing. Grassspace photos are always in full colour.
+- **KongsiKL:** the year is 2018.
+
+## Checking before publishing (P chat)
+1. Serve locally and open every page and every `project.html?p=<id>`. Check for:
+   - script errors
+   - missing media
+   - the layout at 390 px
+   - leftovers: to-confirm text, links to the old Wix site
+2. Use a fresh reviewer agent.
+3. Save the report as `_reports/<YYMMDD> Site check.md`, starting with PASS or NOT READY.
+4. Show Doris the list, and publish only on "publish" + "yes".
+
+## Status
+Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
+
+**To-do list of chats, in order.** C and D chats may run side by side once their "needs" are done.
+
+| # | Chat | What it does | Needs | Done when |
+|---|---|---|---|---|
+| 1 | **S1 Merge** | Combines the open thread branches (teaching split, Doris Quek page, placeholders) into `design/paper-feel` and fixes the clashes. | Doris approves each branch | One draft branch, pages check clean |
+| 2 | **P** | Checks the merged draft, shows the list, publishes. | S1 | Live site matches the draft |
+| 3 | **S2 One list** | Builds `data/projects.js` from the approved master list. Archive, homepage and practice pages all read it. | S1, master list approved | No project list typed in any page |
+| 4 | **S3 Data out** | Moves project text, awards and homepage choices out of the pages into `data/`. The artifact-only `BLOB` map goes to `tools/`. | S2 | Pages hold no content |
+| 5 | **S4 Look & workings** | Gathers page styles into `assets/site.css` and scripts into `assets/site.js`, and moves drafts to `drafts/`. | S3 | Each page is layout only |
+| 6 | **C.Grassspace** | Adds the missing Grassspace projects and checks the existing ones. | S2 | Every Grassspace project on the master list is online or marked "not online" |
+| 7 | **C.Colllab** | The same for Colllab. | S2 | As above |
+| 8 | **C.Doris Quek** | The same for Doris Quek. | S2 | As above |
+| 9 | **C.Teaching** | The teaching page and UCSI studios, and the Symphony Pavilion / Unfolding Daylight decision. | S1 | Studios complete, decision recorded |
+| 10 | **C.About** | Bio, education, CV facts, awards and talks (About and Conversations). | none | No to-confirm text left there |
+| 11 | **C.Films** | Moves long films to YouTube/Vimeo links and keeps short clips. | S1 | Site under 900 MB |
+| 12 | **D1 Tidy** | Applies `DESIGN.md`: contrast, mobile 390 px, consistent spacing. | S4 | Design checks clean on every page |
+| – | **H** | Questions only. Never changes anything. | none | – |
+
+Status lines:
+- 261212 Setup — Done: CLAUDE.md, DESIGN.md, dq-start, dq-handover / Left: open S1 / Branch: design/paper-feel
+- 261212 S1 Merge — Done: merged teaching split, Doris Quek page, placeholders and master list notes into design/paper-feel; Independent→DorisQuek, KongsiKL 2018, Reflections of New Villages Grassspace, Unfolding Daylight teaching, Dualogue, Xiao En Memorial Park, Gap_Space.Pasar 2025–26, origami in the list; 54 pages checked clean / Left: none (open P; About portrait still awaits Doris's OK) / Branch: design/paper-feel

@@ -308,6 +308,7 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b,nav.g a.pt.on b{outline:1.5px soli
 nav.g a.pt b{background:none!important;font-weight:400!important;padding:0!important;margin:0!important;color:var(--ink)!important;outline:0!important}
 nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 nav.g a.pt:hover b,nav.g a.pt.on b{background:var(--hl)!important;padding:2px 5px!important;margin:0 -5px!important;text-decoration:none}
+nav.g a.pt.pd:hover b,nav.g a.pt.pd.on b{color:#fff!important}
 #rows .row.pl .nm{background:var(--phl);padding:0 4px;margin-left:-4px}
 
 /* ARCHIVE: the platform key now lives in the menu (the four coloured tabs filter the list on this page), so the menu
@@ -342,7 +343,7 @@ header.head .key{display:none!important}
 .pkey2 .pf i{display:block;width:12px;height:7px;background:var(--hl)}
 .pkey2 .pf b{font-weight:400!important;padding:1px 4px;margin-left:-4px;color:var(--ink)!important;background:none}
 .pkey2 .pf:hover b,.pkey2 .pf.on b{background:var(--hl)!important}
-.pkey2 .pf[data-pk=Independent]:hover b,.pkey2 .pf[data-pk=Independent].on b{color:#fff!important}
+.pkey2 .pf[data-pk=DorisQuek]:hover b,.pkey2 .pf[data-pk=DorisQuek].on b{color:#fff!important}
 @media (max-width:1099px){.tchart .tcl .pkey2{flex-direction:row;flex-wrap:wrap;gap:4px 16px;margin:0 0 18px}.tchart .tcl .pkey2 .flab{flex-basis:100%}}
 
 /* HOVER a project: its platform colour(s) sweep across the row from left to right, and the yellow of each study focus
@@ -442,6 +443,7 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     <a href="research.html" class="pt" data-pk="UCSI" style="--hl:#ff3426"><b>UCSI Architecture</b></a>
     <a href="colllab.html" class="pt" data-pk="Colllab" style="--hl:#29c5ff"><b>Colllab 社計手</b></a>
     <a href="grassspace.html" class="pt" data-pk="Grassspace" style="--hl:#52ff3d"><b>Grassspace Design 草草</b></a>
+    <a href="dorisquek.html" class="pt pd" data-pk="DorisQuek" style="--hl:#121212"><b>Doris Quek</b></a>
     <a href="conversations.html">Conversations</a>
   </nav>
 
@@ -449,9 +451,8 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     <div><h1>Archive</h1><p class="sub">Projects by<br>Doris Quek, 2012–2026</p></div>
     <div class="key all" id="pkey" role="group" aria-label="Platform">
       <div class="pk pk-all" data-pk="All" role="button" tabindex="0" aria-pressed="true"><i class="ptri" aria-hidden="true"></i><span class="pal">All</span></div>
-      <div class="pk" data-pk="Independent" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#121212">Doris Quek</b><span>Personal practice</span></div>
+      <div class="pk" data-pk="DorisQuek" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#121212">Doris Quek</b><span>Personal practice</span></div>
       <div class="pk" data-pk="Colllab" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#29c5ff">Colllab 社計手</b><span>NGO · Founder</span></div>
-      <div class="pk" data-pk="UCSI" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#ff3426">UCSI University</b><span>Lecturer</span></div>
       <div class="pk" data-pk="Grassspace" role="button" tabindex="0" aria-pressed="false"><i class="ptri" aria-hidden="true"></i><b style="--hl:#52ff3d">Grassspace Design 草草</b><span>Founder &amp; Principal</span></div>
     </div>
   </header>
@@ -472,8 +473,7 @@ body.v-list #rows.enter .row .yr{animation-name:fadeinY}
     </div>
     <div class="pkey2 bplat" role="group" aria-labelledby="lab-pf"><span class="flab" id="lab-pf">Platform</span>
       <button type="button" class="opt pfa" aria-pressed="true"><i class="ar" aria-hidden="true">&gt;</i><span>All</span></button>
-      <button type="button" class="pf" data-pk="Independent" style="--hl:#121212"><i></i><b>Doris Quek</b></button>
-      <button type="button" class="pf" data-pk="UCSI" style="--hl:#ff3426"><i></i><b>UCSI Architecture</b></button>
+      <button type="button" class="pf" data-pk="DorisQuek" style="--hl:#121212"><i></i><b>Doris Quek</b></button>
       <button type="button" class="pf" data-pk="Colllab" style="--hl:#29c5ff"><i></i><b>Colllab 社計手</b></button>
       <button type="button" class="pf" data-pk="Grassspace" style="--hl:#52ff3d"><i></i><b>Grassspace Design 草草</b></button>
     </div>
@@ -492,15 +492,16 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="7" r="3.6"/><circle cx="9" cy="7" r="3.6"/></svg>',
  '<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" stroke-dasharray="2 1.6"/><circle class="f" cx="7" cy="7" r="1.7"/></svg>'];
 </script>
-<script src="more.js?v=261210j"></script>
-<script src="less.js?v=261210j"></script>
+<script src="more.js?v=261212a"></script>
+<script src="less.js?v=261212a"></script>
+<script src="project-list.js?v=261212a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
-const PL=[['Colllab','Colllab 社計手'],['UCSI','UCSI University'],['Grassspace','Grassspace Design 草草'],['Independent','Doris Quek · Personal']];
-const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',Independent:'R'};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const PL=[['Colllab','Colllab 社計手'],['Grassspace','Grassspace Design 草草'],['DorisQuek','Doris Quek']];
+const PSIDE={UCSI:'R',Colllab:'L',Grassspace:'L',DorisQuek:'R'};
 const FOC=[
  ['Creative Archival','Oral history · Measured drawing · Film & photography · Mapping'],
  ['Art & Curatorial','Curation · Exhibition design · Literary adaptation · Digital transformation · Artwork'],
@@ -510,54 +511,9 @@ const FOC=[
 /* x positions (% of page width) of the five focus marks per view; refined by fitCols() once fonts load */
 let XL=[55,62.5,70,77.5,85];let XS=[42,46,50,54,58];
 const OUT=['Exhibition','Live-build / Installation','Studio / Workshop','Digital'];/* four outcomes */
-/* name, chinese, year label, year, outcomes, home platform, platforms, focus (L / s = has the focus, - = not), page */
-const P=[
-['Revisit Sungai Lembing','重见林明','2026–27',2026,'Exhibition Digital','Grassspace','Grassspace Colllab','LLsLs','sungai-lembing'],
-['Reflections of New Villages','映照新村','2025–26',2026,'Exhibition Digital','UCSI','UCSI Grassspace Colllab','LLs--','new-villages'],
-['Rezeki','隨遇而生','2026',2026,'Exhibition Digital','Colllab','Colllab','LLs--','rezeki'],
-['Chung Hwa Centenary Museum','中华女校百年印记','2026',2026,'Exhibition','Grassspace','Grassspace','sL---','chung-hwa'],
-['Unfolding Daylight','','2026',2026,'Installation','UCSI','UCSI','--L--','unfolding-daylight'],
-['之索椅親','','2026',2026,'Installation','Grassspace','Grassspace','-sL--','xiao-en'],
-['Eco-Material × Water Workshop','','2026',2026,'Workshop','UCSI','UCSI','--Ls-','cycu-eco-materiality'],
-['Creative Archival Workshop','','2025–26',2026,'Workshop','Grassspace','Grassspace','L--L-','creative-archival'],
-['Re:imagining Charcoal','再造炭想','2024–25',2025,'Exhibition Workshop','Colllab','Colllab','LsL-s','reimagining-charcoal'],
-['Gap_Space.Pasar','','2024–26',2025,'Workshop','Colllab','Colllab','L-ssL','gap-space'],
-['Hands Together','','2024–25',2025,'Live-Build','UCSI','UCSI','--LLL','hands-together'],
-['Light-Up Sinderut','','2024–25',2025,'Live-Build','Colllab','Colllab','---L-','light-up-sinderut'],
-['Barely Grounded','','2024',2024,'Installation Workshop','Grassspace','Grassspace','--LsL','barely-grounded'],
-['Horizons of Intersection: Symphony Pavilion','','2024',2024,'Installation Workshop','UCSI','UCSI Grassspace','--LsL','symphony-pavilion'],
-["Sho'ka Participatory Game",'','2024',2024,'Workshop','Colllab','Colllab','---L-','shoka'],
-['Reel Life Archival','沿海档案','2023–26',2023,'Research Digital','Colllab','Colllab','LL-s-','reel-life'],
-['Unreel Pangkor Living Museum','','2023',2023,'Exhibition','Colllab','Colllab','LssLL','unreel'],
-['Living Museum Studio','','2023',2023,'Studio Live-build','UCSI','UCSI','--LsL','living-museum-studio'],
-['Body Architecture','','2022–23',2022,'Studio Digital','UCSI','UCSI','-Ls--','body-architecture'],
-['Invisible City · A Room to ___','','2022–23',2022,'Studio','UCSI','UCSI','-L---','invisible-city'],
-['Tan Kah Kee Memorial','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','tan-kah-kee'],
-['Hainan Museum','','2023',2023,'Exhibition','Grassspace','Grassspace','sLs--','hainan'],
-['Forest School','','2023',2023,'Architecture','Grassspace','Grassspace','--L--','forest-school'],
-['New Vernacular Ground','','2022',2022,'Installation','Grassspace','UCSI Grassspace','-sL--','new-vernacular-ground'],
-["Paw's Eden",'','2022',2022,'Live-Build','Colllab','Colllab','--sLL','paws-eden'],
-['Bamboo Joinery','','2022',2022,'Studio','UCSI','UCSI','--L--','bamboo-joinery'],
-['Project Cosimo','','2022–23',2022,'Studio','UCSI','UCSI','-L---','project-cosimo'],
-['Paper Reciprocal','','2020–21',2020,'Studio','UCSI','UCSI','--L--','paper-reciprocal'],
-['Lukis Siang Malam','','2020',2020,'Workshop','UCSI','UCSI','L----','lukis-siang-malam'],
-['Temu Tamu Timun','','2020–21',2020,'Exhibition Workshop','UCSI','UCSI','L----','temu-tamu-timun'],
-['Keramat Garden Library','','2020–21',2021,'Live-Build','Colllab','Colllab','--LLL','keramat'],
-['Duologue','','2020–21',2021,'Digital','Colllab','Colllab','-L-s-','duologue'],
-['Public Plays · Belemang Playscape','','2020',2020,'Live-Build','Colllab','Colllab','--LLL','public-plays'],
-['Pasal Pasar','','2018–19',2019,'Exhibition Workshop','Independent','Independent','LL---','pasal-pasar'],
-['Form Play Precedence','','2022',2022,'Studio','UCSI','UCSI','--L--','form-play'],
-['Wooden Joinery','','2018–20',2018,'Studio','UCSI','UCSI','--L--','wooden-joinery'],
-['PJ6 Micro Park','','2018–19',2019,'Live-Build','Independent','Independent','--ssL','pj6-micro-park'],
-['Activating KongsiKL','','2016',2016,'Installation','Independent','Independent','---sL','kongsikl'],
-['Parking Day · Carpark Intervention','','2018–19',2018,'Installation','Independent','Independent','----L','parking-day'],
-['Cosmicomic Toyscape','','2017',2017,'Exhibition Workshop','Independent','Independent','-Lss-','cosmicomic'],
-['Urban Linear Park','','2016',2016,'Installation','UCSI','UCSI','----L','urban-linear-park'],
-['Latrine Project','','2016–17',2016,'Live-Build','UCSI','UCSI','---L-','latrine'],
-['Tracing Calvino','','2016',2016,'Workshop','Independent','Independent','-L---','tracing-calvino'],
-['Miniature Town','','2016',2016,'Studio','UCSI','UCSI','-L---','miniature-town'],
-['Sasaran Installation Park','','2012',2012,'Live-Build','Independent','Independent','s-LLL','sasaran']
-].map(([n,zh,y,g,out,home,plat,f,id],i)=>({n,zh,y,g,out:out.split(' '),home,plat:plat.split(' '),f,id,i}));
+/* the projects come from project-list.js (one list, shared with the teaching page); UCSI teaching studios are on
+   the teaching page, not here. Projects still to decide (practice or teaching) stay in both for now. */
+const P=(window.PLIST||[]).filter(p=>p.kind!=='t').map((p,i)=>({...p,out:[...p.out],plat:[...p.plat],i}));
 /* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
 {const MO={'Live-Build':'Live-build / Installation',Installation:'Live-build / Installation',Studio:'Studio / Workshop',Workshop:'Studio / Workshop'};P.forEach(p=>p.out=[...new Set(p.out.map(o=>MO[o]||o))])}
 /* recognition: grants and awards, shown as a one-line note once a project's row is highlighted */
@@ -677,7 +633,7 @@ function fitCols(){const g=document.querySelector('.key>div:last-child b'),R=$('
  let ext=12;const lb=document.querySelector('.fh:last-child button');if(lb&&S.view==='list'){const lf=lb.parentNode.getBoundingClientRect().left;ext=Math.max(ext,lb.getBoundingClientRect().right-lf)}
  const end=((gr-ext-rr.left)/rr.width)*100;
  if(end>st)XL=[0,1,2,3,4].map(k=>+(st+(end-st)*k/4).toFixed(3));
- const cb=document.querySelector('.pk[data-pk=Colllab] b'),ub=document.querySelector('.pk[data-pk=UCSI] b');
+ const cb=document.querySelector('.pk[data-pk=Colllab] b'),ub=document.querySelector('.pk:last-child b');
  if(cb&&ub){const cl=cb.getBoundingClientRect().left-rr.left,ur=ub.getBoundingClientRect().right-rr.left,c0=cl+36,c4=ur-36;
   if(c4>c0){XS=[0,1,2,3,4].map(k=>+((c0+(c4-c0)*k/4)/rr.width*100).toFixed(3));R.style.setProperty('--gl',cl+'px');R.style.setProperty('--gr',(rr.width-ur)+'px')}}
  R.style.setProperty('--sl',XS[0]+'%');R.style.setProperty('--sr',XS[4]+'%');
@@ -702,56 +658,10 @@ if(document.fonts)document.fonts.ready.then(layout);
 /* PROJECTS BY FOCUS: the same diagram as on Study Focus, here at the head of the Archive list */
 {const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',Independent:'#121212'};
-const P=[
-['Revisit Sungai Lembing 重见林明','2026–27',2026,'LLsLs','sungai-lembing',['Colllab','Grassspace']],
-['Reflections of New Villages','2025–26',2026,'LLs--','new-villages',['UCSI','Colllab','Grassspace']],
-['Rezeki 隨遇而生','2026',2026,'LLs--','rezeki',['Colllab']],
-['Chung Hwa Centenary Museum','2026',2026,'sL---','chung-hwa',['Grassspace']],
-['Unfolding Daylight','2026',2026,'--L--','unfolding-daylight',['UCSI']],
-['之索椅親','2026',2026,'-sL--','xiao-en',['Grassspace']],
-['Eco-Material × Water Workshop','2026',2026,'--Ls-','cycu-eco-materiality',['UCSI']],
-['Creative Archival Workshop','2025–26',2026,'L--L-','creative-archival',['Grassspace']],
-['Re:imagining Charcoal','2024–25',2025,'LsL-s','reimagining-charcoal',['Colllab']],
-['Gap_Space.Pasar','2024–26',2025,'L-ssL','gap-space',['Colllab']],
-['Hands Together','2024–25',2025,'--LLL','hands-together',['UCSI']],
-['Light-Up Sinderut','2024–25',2025,'---L-','light-up-sinderut',['Colllab']],
-['Barely Grounded','2024',2024,'--LsL','barely-grounded',['Grassspace']],
-['Horizons of Intersection: Symphony Pavilion','2024',2024,'--LsL','symphony-pavilion',['UCSI','Grassspace']],
-["Sho'ka Participatory Game",'2024',2024,'---L-','shoka',['Colllab']],
-['Reel Life Archival','2023–26',2023,'LL-s-','reel-life',['Colllab']],
-['Unreel Pangkor Living Museum','2023',2023,'LssLL','unreel',['Colllab']],
-['Living Museum Studio','2023',2023,'--LsL','living-museum-studio',['UCSI']],
-['Body Architecture','2022–23',2022,'-Ls--','body-architecture',['UCSI']],
-['Invisible City · A Room to ___','2022–23',2022,'-L---','invisible-city',['UCSI']],
-['Tan Kah Kee Memorial','2023',2023,'sLs--','tan-kah-kee',['Grassspace']],
-['Hainan Museum','2023',2023,'sLs--','hainan',['Grassspace']],
-['Forest School','2023',2023,'--L--','forest-school',['Grassspace']],
-['New Vernacular Ground','2022',2022,'-sL--','new-vernacular-ground',['UCSI','Grassspace']],
-["Paw's Eden",'2022',2022,'--sLL','paws-eden',['Colllab']],
-['Bamboo Joinery','2022',2022,'--L--','bamboo-joinery',['UCSI']],
-['Project Cosimo','2021–22',2021,'-L---','project-cosimo',['UCSI']],
-['Paper Reciprocal','2021',2021,'--L--','paper-reciprocal',['UCSI']],
-['Lukis Siang Malam','2020',2020,'L----','lukis-siang-malam',['UCSI']],
-['Temu Tamu Timun','2020–21',2020,'L----','temu-tamu-timun',['UCSI']],
-['Keramat Garden Library','2020–21',2021,'--LLL','keramat',['Colllab']],
-['Duologue','2020–21',2021,'-L-s-','duologue',['Colllab']],
-['Public Plays · Belemang Playscape','2020',2020,'--LLL','public-plays',['Colllab']],
-['Pasal Pasar','2018–19',2019,'LL---','pasal-pasar',['Independent']],
-['Form Play Precedence','2022',2022,'--L--','form-play',['UCSI']],
-['Wooden Joinery','2018–20',2018,'--L--','wooden-joinery',['UCSI']],
-['PJ6 Micro Park','2018–19',2019,'--ssL','pj6-micro-park',['Independent']],
-['Activating KongsiKL','2016',2016,'---sL','kongsikl',['Independent']],
-['Parking Day · Carpark Intervention','2018–19',2018,'----L','parking-day',['Independent']],
-['Cosmicomic Toyscape','2017',2017,'-Lss-','cosmicomic',['Independent']],
-['Urban Linear Park','2016',2016,'----L','urban-linear-park',['UCSI']],
-['Latrine Project','2016–17',2016,'---L-','latrine',['UCSI']],
-['Tracing Calvino','2016',2016,'-L---','tracing-calvino',['Independent']],
-['Miniature Town','2016',2016,'-L---','miniature-town',['UCSI']],
-['Sasaran Installation Park','2012',2012,'s-LLL','sasaran',['Independent']]
-].map(([n,y,g,f,id,plat])=>({n,y,g,f,id,plat}));
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+/* the same list as the Archive below (project-list.js), names with their Chinese titles */
+const P=(window.PLIST||[]).filter(p=>p.kind!=='t').map(p=>({n:p.n+(p.zh?' '+p.zh:''),y:p.y,g:p.g,f:p.f,id:p.id,plat:[...p.plat]}));
 
-const TEACH=new Set(['living-museum-studio','invisible-city','body-architecture','bamboo-joinery','project-cosimo','paper-reciprocal','lukis-siang-malam','temu-tamu-timun','form-play','wooden-joinery','urban-linear-park','latrine','miniature-town','unfolding-daylight','cycu-eco-materiality','hands-together','symphony-pavilion','barely-grounded','creative-archival','new-vernacular-ground','new-villages']);
 
 const F=[
  {k:'archive',name:'Creative Archival',def:'Recording what a place knows: people, places, livelihoods.',
@@ -839,13 +749,13 @@ function drawChart(c,T,PATHS,o){o=o||{};
 }
 const allPieces=id=>document.querySelectorAll(`.ov .b[data-id="${id}"]`);
 function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));document.querySelectorAll('.ov .b').forEach(b=>b.classList.toggle('hl',k>=0&&b.dataset.ks.split(',').includes(String(k))));document.querySelectorAll('.focus').forEach((s,i)=>s.classList.toggle('on',i===k))}
-/* one diagram: UCSI teaching in red, Colllab in blue, Grassspace in green (half and half when both); a project that
-   began as a UCSI studio and was carried on by Colllab or Grassspace takes their colour with a red UCSI tip */
+/* one diagram of the practice: Colllab in blue, Grassspace in green (half and half when both), Doris Quek in black.
+   UCSI teaching studios are on the teaching page; the two projects still to decide keep their red UCSI colour or tip */
 {const pr=p=>p.plat.filter(x=>x==='Colllab'||x==='Grassspace');
  drawChart($('chart'),P.map(p=>({...p})),PATHS,{key:'t',w:5,g:2,
   /* shared projects show who did which part: Colllab blue on Participatory and Creative Archival, Grassspace green on the rest */
-  col:(p,a,b,cut)=>{const q=pr(p);if(!q.length)return TEACH.has(p.id)||p.plat.includes('UCSI')?'#ff3426':'#121212';if(q.length<2)return PC[q[0]];if(a>=2)return PC.Grassspace;if(b<=1)return PC.Colllab;return `linear-gradient(to bottom,${PC.Colllab} ${cut}px,${PC.Grassspace} ${cut}px)`},
-  cls:p=>pr(p).length&&(TEACH.has(p.id)||p.plat.includes('UCSI'))?'tc':''})}
+  col:(p,a,b,cut)=>{const q=pr(p);if(!q.length)return p.plat.includes('UCSI')?'#ff3426':'#121212';if(q.length<2)return PC[q[0]];if(a>=2)return PC.Grassspace;if(b<=1)return PC.Colllab;return `linear-gradient(to bottom,${PC.Colllab} ${cut}px,${PC.Grassspace} ${cut}px)`},
+  cls:p=>pr(p).length&&p.plat.includes('UCSI')?'tc':''})}
 }
 </script>
 <script>
@@ -907,7 +817,7 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
   const fh=document.querySelectorAll('#fhs .fh')[+k];if(!fh){band.classList.remove('on');return}
   band.style.left=(fh.getBoundingClientRect().left-R.getBoundingClientRect().left)+'px';band.classList.add('on')};
  new MutationObserver(put).observe(R,{attributes:true,attributeFilter:['data-col'],childList:true});addEventListener('resize',put);put()
- const PCOL={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'},hex=v=>{v=(v||'').trim().toLowerCase();const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
+ const PCOL={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'},hex=v=>{v=(v||'').trim().toLowerCase();const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
  const fade=pk=>{const bs=[...document.querySelectorAll('#chart .ov .b')];const RR=document.getElementById('rows');if(RR){RR.style.setProperty('--phl',PCOL[pk]||'transparent');RR.querySelectorAll('.row').forEach(r=>r.classList.toggle('pl',!!pk&&(r.dataset.plat||'').split(' ').includes(pk)))}if(!pk){bs.forEach(b=>b.classList.remove('pdim'));return}
   const want=PCOL[pk],keep=new Set();bs.forEach(b=>{const st=(b.getAttribute('style')||'').toLowerCase();if(st.includes(want)||b.classList.contains('tc')&&pk==='UCSI')keep.add(b.dataset.id)});
   bs.forEach(b=>b.classList.toggle('pdim',!keep.has(b.dataset.id)))};
@@ -922,7 +832,7 @@ function mark(k){document.querySelectorAll('.frow').forEach(r=>r.classList.toggl
 </script>
 <script>
 /* row hover: platform colour sweep across the row; the project's focus columns fill with yellow from the top */
-{const R=document.getElementById('rows'),PC2={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',Independent:'#121212'};
+{const R=document.getElementById('rows'),PC2={UCSI:'#ff3426',Colllab:'#29c5ff',Grassspace:'#52ff3d',DorisQuek:'#121212'};
  const fb=[0,1,2,3,4].map(()=>{const e=document.createElement('i');e.className='fband';e.setAttribute('aria-hidden','true');return e});
  let cur=null;
  const prep=r=>{if(r.dataset.pgd)return;r.dataset.pgd=1;const ps=(r.dataset.plat||'').split(' ').filter(x=>PC2[x]);return;/* mixed-platform rows keep the leading platform's colour */
