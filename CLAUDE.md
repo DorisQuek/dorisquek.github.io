@@ -2,7 +2,7 @@
 
 Doris Quek's portfolio site. Plain HTML, CSS and JavaScript, with no framework or builder.
 - **Repo:** `/Users/dorisquek/Documents/GitHub/dorisquek.github.io` (GitHub `DorisQuek/dorisquek.github.io`)
-- **Live:** https://dorisquek.github.io. GitHub Pages publishes branch `main` in ~2 min.
+- **Live:** https://dorisq.work (custom domain since 16 Dec 2026; `dorisquek.github.io` forwards to it). DNS is in Wix (Grass space account); the `CNAME` file on `main` must stay. GitHub Pages publishes branch `main` in ~2 min.
 - **Working branch:** `design/paper-feel`. Every chat works there or on its own branch, never on `main`.
 - **Local preview:** `.claude/launch.json` › `dq-site` (port 8000).
 - **Start a chat:** `/dq-start <name>`. **End a chat:** `/dq-handover`.
@@ -118,3 +118,4 @@ Status lines:
 - 261212 S1 Merge — Done: merged teaching split, Doris Quek page, placeholders and master list notes into design/paper-feel; Independent→DorisQuek, KongsiKL 2018, Reflections of New Villages Grassspace, Unfolding Daylight teaching, Dualogue, Xiao En Memorial Park, Gap_Space.Pasar 2025–26, origami in the list; 54 pages checked clean / Left: none (open P; About portrait still awaits Doris's OK) / Branch: design/paper-feel
 - 261212 P — Done: site check PASS (_reports/261212 Site check.md), About portrait OK, _reports kept off the live site (untracked, .gitignore), published 9925cab and live site confirmed / Left: none (next S2 One list once the master list is approved; site 968 MB, C.Films to bring under 900 MB) / Branch: design/paper-feel
 - 261212 Main (review, threads, setup) — Done: answers relayed to the thread chats, S1 Merge and P opened, Keep-chats-light rule added, S1 and P ticked / Left: next S2 One list (master list is final on the SSD) / Branch: design/paper-feel
+- 261216 Domain — Done: dorisq.work set as the Pages custom domain (CNAME on main), Wix www CNAME → dorisquek.github.io, HTTPS certificate approved / Left: optional GitHub domain verification (TXT); AAAA skipped (Wix has none) / Branch: design/paper-feel
