@@ -373,7 +373,7 @@ section.tchart{display:none!important}
 </div>
 <div id="toast" role="status"></div>
 <script src="more.js?v=261212a"></script>
-<script src="project-list.js?v=261212a"></script>
+<script src="data/projects.js?v=261216a"></script>
 <script>
 /* one symbol per study focus, used beside the focus names (and alone where the names stand upright) */
 window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 5.5h11M5.5 8.2h3"/></svg>',
@@ -391,13 +391,13 @@ const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#1212
 const MORE=Object.fromEntries((window.MORE||[]).map(m=>[m.id,m]));
 
 /* Projects: name, year label, year, focus string (Archive Reimagine Make Place Participatory), page id, platforms */
-/* the projects come from project-list.js, the same list as the Archive */
+/* the projects come from data/projects.js, the same list as the Archive */
 const P=(window.PLIST||[]).map(p=>({n:p.n+(p.zh?' '+p.zh:''),y:p.y,g:p.g,f:p.f,id:p.id,plat:[...p.plat],kind:p.kind}));
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 /* this page is about teaching: UCSI studios, courses and student workshops */
 const PED=p=>TEACH.has(p.id);/* UCSI teaching, including the studios run with Colllab or Grassspace */
 /* Studio-based teaching: UCSI studios and courses, plus workshops run with students */
-/* teaching: the UCSI studios, and the projects still to decide (practice or teaching), in project-list.js */
+/* teaching: the UCSI studios, and the projects still to decide (practice or teaching), in data/projects.js */
 const TEACH=new Set(P.filter(p=>p.kind!=='p').map(p=>p.id));
 
 const F=[

@@ -171,10 +171,10 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-und
   
  </header>
  <section class="g s" id="projects" aria-labelledby="h-pj"><div class="sl"><h2 id="h-pj">Self-initiated</h2><p>Projects Colllab started and led. Each opens its page here; the full stories, teams and timelines are on <a class="u" href="https://colllab-my.github.io/" target="_blank" rel="noopener noreferrer">Colllab’s website ↗</a>.</p></div>
-  <div class="c"><div class="crs"><a class="cr" href="project.html?p=rezeki"><span class="cy">2026</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Rezeki · 隨遇而生<small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=gap-space"><span class="cy">2025–26</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Gap_Space.Pasar<small class="ty">activation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=reimagining-charcoal"><span class="cy">2024–25</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Re:imagining Charcoal · 再造炭想<small class="ty">research</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=shoka"><span class="cy">2024</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Sho’ka Participatory Game<small class="ty">activation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=reel-life"><span class="cy">2023–26</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Reel Life Archival · 沿海档案<small class="ty">publication</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=unreel"><span class="cy">2023</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Unreel Pangkor Living Museum<small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="https://colllab-my.github.io/#star-of-the-sea" target="_blank" rel="noopener noreferrer"><span class="cy">2023</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Star of the Sea · 海星幼稚园<small class="ty">build</small></span><span class="ca">↗</span></a><a class="cr" href="project.html?p=paws-eden"><span class="cy">2022</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Paw’s Eden<small class="ty">build</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=keramat"><span class="cy">2020–21</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Keramat Garden Library<small class="ty">build</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=duologue"><span class="cy">2020–21</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Dualogue<small class="ty">publication</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=public-plays"><span class="cy">2020</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Public Plays · Belemang Playscape<small class="ty">build</small></span><span class="ca">→</span></a></div></div>
+  <div class="c"><div class="crs"></div></div>
  </section>
  <section class="g s" id="with" aria-labelledby="h-with"><div class="sl"><h2 id="h-with">Collaborations</h2><p>Colllab supporting, or working alongside, another initiative.</p></div>
-  <div class="c"><div class="crs"><a class="cr" href="project.html?p=sungai-lembing"><span class="cy">2026–27</span><span class="cn"><span class="cc"><i style="background:#52ff3d"></i><i style="background:#29c5ff"></i></span>Revisit Sungai Lembing · 重见林明<small> with Grassspace</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=new-villages"><span class="cy">2025–26</span><span class="cn"><span class="cc"><i style="background:#ff3426"></i><i style="background:#52ff3d"></i><i style="background:#29c5ff"></i></span>Reflections of New Villages · 映照新村<small> with Grassspace</small></span><span class="ca">→</span></a><div class="cr"><span class="cy">2025</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Light-Up Nyamok<small> with Light Up Borneo</small></span><span class="ca"></span></div><a class="cr" href="project.html?p=light-up-sinderut"><span class="cy">2024–25</span><span class="cn"><span class="cc"><i style="background:#29c5ff"></i></span>Light-Up Sinderut<small> with Light Up Borneo</small></span><span class="ca">→</span></a></div></div>
+  <div class="c"><div class="crs"></div></div>
  </section>
 
  <section class="g s" id="pubs" aria-labelledby="h-pubs"><div class="sl"><h2 id="h-pubs">Publications</h2><p>Writing by and about Colllab. The full list, with talks and interviews, is on Conversations.</p></div>
@@ -182,6 +182,35 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-und
  </section>
  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
 </div>
+<script src="data/projects.js?v=261216a"></script>
+<script>
+/* the project rows come from data/projects.js; this page keeps only its choices: order, "with" notes and type.
+   Each row: page id (or the name, for a project with no page), with …, type */
+{const ROWS={
+ projects:[
+  ['rezeki','','installation'],
+  ['gap-space','','activation'],
+  ['reimagining-charcoal','','research'],
+  ['shoka','','activation'],
+  ['reel-life','','publication'],
+  ['unreel','','installation'],
+  ['Star of the Sea','','build'],
+  ['paws-eden','','build'],
+  ['keramat','','build'],
+  ['duologue','','publication'],
+  ['public-plays','','build']],
+ with:[
+  ['sungai-lembing','with Grassspace'],
+  ['new-villages','with Grassspace'],
+  ['Light-Up Nyamok','with Light Up Borneo'],
+  ['light-up-sinderut','with Light Up Borneo']]};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=([k,w,ty])=>{const p=window.PFIND&&PFIND(k);if(!p)return'';const on=p.online==='yes'&&p.id,ext=!on&&p.link;
+ const t=`<span class="cy">${esc(p.y)}</span><span class="cn"><span class="cc">${p.plat.map(x=>`<i style="background:${PC[x]}"></i>`).join('')}</span>${esc(p.n.replace(/'/g,'’'))}${p.zh?' · '+esc(p.zh):''}${w?`<small> ${esc(w)}</small>`:''}${ty?`<small class="ty">${esc(ty)}</small>`:''}</span><span class="ca">${on?'→':ext?'↗':''}</span>`;
+ return on?`<a class="cr" href="project.html?p=${p.id}">${t}</a>`:ext?`<a class="cr" href="${p.link}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<div class="cr">${t}</div>`};
+for(const[sec,list]of Object.entries(ROWS))document.querySelector('#'+sec+' .crs').innerHTML=list.map(row).join('');}
+</script>
 <script>document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script>
 </body>
 </html>

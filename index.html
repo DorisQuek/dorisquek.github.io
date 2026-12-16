@@ -1005,7 +1005,7 @@ body.soft #stage .slide .sp .tile:not(.t0) img,body.soft #stage .slide .sp .tile
   <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
 
 </div>
-<script src="project-list.js?v=261212a"></script>
+<script src="data/projects.js?v=261216a"></script>
 <script>/* the front page stands still like a magazine spread: no gliding, dragging or sideways scrolling for now */var STILL=true;</script>
 <script>
 {
@@ -1021,9 +1021,9 @@ const FOC=[
  ['Participatory Build','part','Co-design · Live-build · Community workshop · Participatory game'],
  ['Space Activation','place','Public-space intervention · Temporary installation · Play & programming']];
 /* every project's year and focuses (same data as archive.html; - = focus does not apply) */
-const A='2026 LLsLs|2026 LLs--|2026 LLs--|2026 sL---|2026 --L--|2026 -sL--|2026 --Ls-|2026 L--L-|2025 LsL-s|2025 L-ssL|2025 --LLL|2025 ---L-|2024 --LsL|2024 --LsL|2024 ---L-|2023 LssLL|2022 -Ls--|2023 sLs--|2023 sLs--|2022 -sL--|2022 --sLL|2022 --L--|2022 -L---|2020 --L--|2020 L----|2020 L----|2021 --LLL|2020 --LLL|2019 LL---|2022 --L--|2018 --L--|2019 --ssL|2016 ---sL|2018 ----L|2017 -Lss-|2016 ----L|2016 ---L-|2016 -L---|2016 -L---|2012 s-LLL'.split('|').map(s=>s.split(' ')).map(([y,f])=>({y:+y,f}));
-const IDS='sungai-lembing new-villages rezeki chung-hwa unfolding-daylight xiao-en cycu-eco-materiality creative-archival reimagining-charcoal gap-space hands-together light-up-sinderut barely-grounded symphony-pavilion shoka unreel body-architecture tan-kah-kee hainan new-vernacular-ground paws-eden bamboo-joinery project-cosimo paper-reciprocal lukis-siang-malam temu-tamu-timun keramat public-plays pasal-pasar form-play wooden-joinery pj6-micro-park kongsikl parking-day cosmicomic urban-linear-park latrine tracing-calvino miniature-town sasaran'.split(' ');A.forEach((p,i)=>p.id=IDS[i]);
-/* practice only: UCSI teaching studios (kind t in project-list.js) are on the teaching page, not in the homepage map or rows */
+const A=(window.PLIST||[]).map(p=>({y:p.g,f:p.f,id:p.id}));/* year and focuses of every project, from data/projects.js */
+const IDS=A.map(p=>p.id);
+/* practice only: UCSI teaching studios (kind t in data/projects.js) are on the teaching page, not in the homepage map or rows */
 {const TS=new Set((window.PLIST||[]).filter(p=>p.kind==='t').map(p=>p.id));for(let i=A.length-1;i>=0;i--)if(TS.has(A[i].id)){A.splice(i,1);IDS.splice(i,1)}}
 
 /* one column per focus, each opening on its strongest project with photographs, then the rest newest first.
@@ -1035,7 +1035,7 @@ const PICK=[
  [['symphony-pavilion','Symphony Pavilion',2024],['reimagining-charcoal','Re:imagining Charcoal',2025,'再造炭想'],['unfolding-daylight','Unfolding Daylight',2026]],
  [['public-plays','Public Plays · Belemang Playscape',2020],['kongsikl','Activating KongsiKL',2018],['parking-day','Parking Day · Carpark Intervention',2018]]];
 /* platforms of each selected project, lead platform first (same as the Archive) */
-const PLT={'sungai-lembing':['Grassspace','Colllab'],unreel:['Colllab'],'pasal-pasar':['DorisQuek'],'new-villages':['Grassspace','Colllab'],rezeki:['Colllab'],cosmicomic:['DorisQuek'],'reimagining-charcoal':['Colllab'],'symphony-pavilion':['UCSI','Grassspace'],'unfolding-daylight':['UCSI'],kongsikl:['DorisQuek'],'parking-day':['DorisQuek'],'public-plays':['Colllab'],keramat:['Colllab'],'hands-together':['UCSI'],'light-up-sinderut':['Colllab']};
+const PLT=Object.fromEntries((window.PLIST||[]).map(p=>[p.id,p.plat]));
 const PCOL={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'},PLAB={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',DorisQuek:'Doris Quek'};
 window.PLT=PLT;const chipsOf=id=>`<span class="pch" aria-hidden="true">${(PLT[id]||[]).map(x=>`<span style="background:${PCOL[x]}"></span>`).join('')}</span>`;
 /* spread templates: [left, top, width, height] in % of the spread, one per project, varied by focus */
@@ -1051,7 +1051,7 @@ const GRADED=new Set(['sungai-lembing','new-villages','symphony-pavilion','hands
 /* a chosen still for the homepage, when it is not the project's first photo */
 const HIMG={'parking-day':'p01','tracing-calvino':'q00','new-villages':'h00','reimagining-charcoal':'h00','chung-hwa':'q00','paper-reciprocal':'p03'};
 /* projects with no photographs yet: left out of the picture rows until photos come in */
-const NOPIC=new Set(['cycu-eco-materiality']);
+const NOPIC=new Set(['cycu-eco-materiality','origami']);
 /* stills kept as uploaded files on Claude (same file sits at media/<id>/<f>.jpg on the public copy) */
 window.IBL={'xiao-en/p00':'d4ea2cae87a4da0e0658124b46edcbdf','chung-hwa/q00':'fc3b847a8c7c2b0e2731165f752af25d'};
 window.ONCLAUDE=/\.claudeusercontent\.com$/.test(location.hostname);
@@ -1109,7 +1109,7 @@ once(document.querySelector('.strip'),()=>document.querySelector('.strip').class
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  pk.addEventListener('click',e=>{if(mode==='open')return;e.preventDefault();arc.scrollIntoView({behavior:RM.matches?'auto':'smooth'})})}
 {/* hover a band in the Archive map: its project shows in its platform colour, named under the years */
- const NM={"sungai-lembing": ["Revisit Sungai Lembing", "Grassspace"], "new-villages": ["Reflections of New Villages", "Grassspace"], "rezeki": ["Rezeki", "Colllab"], "chung-hwa": ["Chung Hwa Centenary Museum", "Grassspace"], "unfolding-daylight": ["Unfolding Daylight", "UCSI"], "xiao-en": ["Xiao En Memorial Park", "Grassspace"], "cycu-eco-materiality": ["Eco-Material × Water Workshop", "UCSI"], "creative-archival": ["Creative Archival Workshop", "Grassspace"], "reimagining-charcoal": ["Re:imagining Charcoal", "Colllab"], "gap-space": ["Gap_Space.Pasar", "Colllab"], "hands-together": ["Hands Together", "UCSI"], "light-up-sinderut": ["Light-Up Sinderut", "Colllab"], "barely-grounded": ["Barely Grounded", "Grassspace"], "symphony-pavilion": ["Symphony Pavilion", "UCSI"], "shoka": ["Sho'ka Participatory Game", "Colllab"], "unreel": ["Unreel Pangkor Living Museum", "Colllab"], "body-architecture": ["Body Architecture", "UCSI"], "tan-kah-kee": ["Tan Kah Kee Memorial", "Grassspace"], "hainan": ["Hainan Museum", "Grassspace"], "new-vernacular-ground": ["New Vernacular Ground", "Grassspace"], "paws-eden": ["Paw's Eden", "Colllab"], "bamboo-joinery": ["Bamboo Joinery", "UCSI"], "project-cosimo": ["Project Cosimo", "UCSI"], "paper-reciprocal": ["Paper Reciprocal", "UCSI"], "lukis-siang-malam": ["Lukis Siang Malam", "UCSI"], "temu-tamu-timun": ["Temu Tamu Timun", "UCSI"], "keramat": ["Keramat Garden Library", "Colllab"], "public-plays": ["Public Plays · Belemang Playscape", "Colllab"], "pasal-pasar": ["Pasal Pasar", "DorisQuek"], "form-play": ["Form Play Precedence", "UCSI"], "wooden-joinery": ["Wooden Joinery", "UCSI"], "pj6-micro-park": ["PJ6 Micro Park", "DorisQuek"], "kongsikl": ["Activating KongsiKL", "DorisQuek"], "parking-day": ["Parking Day · Carpark Intervention", "DorisQuek"], "cosmicomic": ["Cosmicomic Toyscape", "DorisQuek"], "urban-linear-park": ["Urban Linear Park", "UCSI"], "latrine": ["Latrine Project", "UCSI"], "tracing-calvino": ["Tracing Calvino", "DorisQuek"], "miniature-town": ["Miniature Town", "UCSI"], "sasaran": ["Sasaran Installation Park", "DorisQuek"]};window.NM=NM;
+ const NM=Object.fromEntries((window.PLIST||[]).map(p=>[p.id,[{'symphony-pavilion':'Symphony Pavilion'}[p.id]||p.n,p.home]]));/* names from data/projects.js; a shorter name on the homepage for Symphony Pavilion */window.NM=NM;
  /* DRAG FOR MORE, endless: each spread and the row of its focus's other projects form one loop that can be dragged
     either way without end (drag, trackpad swipe, or the arrow tab on the right edge); lead projects first, newest first.
     A small nudge the first time a spread comes into view shows that it moves. */

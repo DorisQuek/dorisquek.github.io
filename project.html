@@ -1012,7 +1012,7 @@ section.s.mtd.inom{display:block!important;margin:44px 0 10px;padding:0!importan
 <script src="less.js?v=261212a"></script>
 <script src="extra.js?v=261210j"></script>
 <script src="dims.js?v=261210j"></script>
-<script src="project-list.js?v=261212a"></script>
+<script src="data/projects.js?v=261216a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1022,7 +1022,7 @@ const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#1212
 const PN={Grassspace:'Grassspace Design 草草',Colllab:'Colllab 社計手',UCSI:'UCSI University',DorisQuek:'Doris Quek'};
 const FOC=[['Creative Archival','archive'],['Art & Curatorial','reimagine'],['Material & Tectonic','make'],['Participatory Build','part'],['Space Activation','place']];
 /* Archive order and focus marks, newest first (same as the Archive index) */
-const ORD=[['sungai-lembing','LLsLs'],['new-villages','LLs--'],['rezeki','LLs--'],['chung-hwa','sL---'],['unfolding-daylight','--L--'],['xiao-en','-sL--'],['cycu-eco-materiality','--Ls-'],['creative-archival','L--L-'],['reimagining-charcoal','LsL-s'],['gap-space','L-ssL'],['hands-together','--LLL'],['light-up-sinderut','---L-'],['barely-grounded','--LsL'],['symphony-pavilion','--LsL'],['shoka','---L-'],['reel-life','LL-s-'],['unreel','LssLL'],['duologue','-L-s-'],['living-museum-studio','--LsL'],['tan-kah-kee','sLs--'],['hainan','sLs--'],['forest-school','--L--'],['body-architecture','-Ls--'],['invisible-city','-L---'],['new-vernacular-ground','-sL--'],['paws-eden','--sLL'],['bamboo-joinery','--L--'],['project-cosimo','-L---'],['form-play','--L--'],['keramat','--LLL'],['paper-reciprocal','--L--'],['lukis-siang-malam','L----'],['temu-tamu-timun','L----'],['public-plays','--LLL'],['pasal-pasar','LL---'],['pj6-micro-park','--ssL'],['wooden-joinery','--L--'],['parking-day','----L'],['cosmicomic','-Lss-'],['kongsikl','---sL'],['urban-linear-park','----L'],['latrine','---L-'],['tracing-calvino','-L---'],['miniature-town','-L---'],['sasaran','s-LLL']];
+const ORD=(window.PLIST||[]).map(p=>[p.id,p.f]);/* from data/projects.js */
 const FM=Object.fromEntries(ORD);
 
 const MORE=(window.MORE||[]).map(p=>Object.assign({tier:'more'},p));

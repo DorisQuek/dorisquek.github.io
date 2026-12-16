@@ -170,10 +170,30 @@ nav.g a.pt:hover b,nav.g a.pt[aria-current] b{text-decoration:underline;text-und
   <div class="toc"><a href="archive.html"><b>All projects in the Archive</b><span>→</span></a><a href="about.html"><b>About Doris</b><span>→</span></a></div>
  </header>
  <section class="g s" id="projects" aria-labelledby="h-pj"><div class="sl"><h2 id="h-pj">Projects</h2><p>Seven projects, newest first. Each opens its page here.</p></div>
-  <div class="c"><div class="crs"><a class="cr" href="project.html?p=pasal-pasar"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Pasal Pasar<small> with WhereAs Old Klang Road</small><small class="ty">exhibition · workshop</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=parking-day"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Parking Day · Carpark Intervention<small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=pj6-micro-park"><span class="cy">2018–19</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>PJ6 Micro Park<small> with Epic Communities</small><small class="ty">live-build</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=cosmicomic"><span class="cy">2017</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Cosmicomic Toyscape<small> with Little Planet / Booku</small><small class="ty">exhibition · workshop</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=kongsikl"><span class="cy">2018</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Activating KongsiKL<small> with KongsiKL</small><small class="ty">installation</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=tracing-calvino"><span class="cy">2016</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Tracing Calvino<small> with Booku</small><small class="ty">reading club · exhibition</small></span><span class="ca">→</span></a><a class="cr" href="project.html?p=sasaran"><span class="cy">2012</span><span class="cn"><span class="cc"><i style="background:#121212"></i></span>Sasaran Installation Park<small class="ty">live-build</small></span><span class="ca">→</span></a></div></div>
+  <div class="c"><div class="crs"></div></div>
  </section>
  <footer class="g"><span>Doris Quek</span><a class="u" href="#top" id="totop">Back to top ↑</a></footer>
 </div>
+<script src="data/projects.js?v=261216a"></script>
+<script>
+/* the project rows come from data/projects.js; this page keeps only its choices: order, "with" notes and type.
+   Each row: page id (or the name, for a project with no page), with …, type */
+{const ROWS={
+ projects:[
+  ['pasal-pasar','with WhereAs Old Klang Road','exhibition · workshop'],
+  ['parking-day','','installation'],
+  ['pj6-micro-park','with Epic Communities','live-build'],
+  ['cosmicomic','with Little Planet / Booku','exhibition · workshop'],
+  ['kongsikl','with KongsiKL','installation'],
+  ['tracing-calvino','with Booku','reading club · exhibition'],
+  ['sasaran','','live-build']]};
+const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=([k,w,ty])=>{const p=window.PFIND&&PFIND(k);if(!p)return'';const on=p.online==='yes'&&p.id,ext=!on&&p.link;
+ const t=`<span class="cy">${esc(p.y)}</span><span class="cn"><span class="cc">${p.plat.map(x=>`<i style="background:${PC[x]}"></i>`).join('')}</span>${esc(p.n.replace(/'/g,'’'))}${p.zh?' · '+esc(p.zh):''}${w?`<small> ${esc(w)}</small>`:''}${ty?`<small class="ty">${esc(ty)}</small>`:''}</span><span class="ca">${on?'→':ext?'↗':''}</span>`;
+ return on?`<a class="cr" href="project.html?p=${p.id}">${t}</a>`:ext?`<a class="cr" href="${p.link}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<div class="cr">${t}</div>`};
+for(const[sec,list]of Object.entries(ROWS))document.querySelector('#'+sec+' .crs').innerHTML=list.map(row).join('');}
+</script>
 <script>document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script>
 </body>
 </html>

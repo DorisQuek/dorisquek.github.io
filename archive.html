@@ -494,7 +494,7 @@ window.FSYM=['<svg class="fsym" viewBox="0 0 14 14" aria-hidden="true"><rect x="
 </script>
 <script src="more.js?v=261212a"></script>
 <script src="less.js?v=261212a"></script>
-<script src="project-list.js?v=261212a"></script>
+<script src="data/projects.js?v=261216a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -511,7 +511,7 @@ const FOC=[
 /* x positions (% of page width) of the five focus marks per view; refined by fitCols() once fonts load */
 let XL=[55,62.5,70,77.5,85];let XS=[42,46,50,54,58];
 const OUT=['Exhibition','Live-build / Installation','Studio / Workshop','Digital'];/* four outcomes */
-/* the projects come from project-list.js (one list, shared with the teaching page); UCSI teaching studios are on
+/* the projects come from data/projects.js (one list, shared with the teaching page); UCSI teaching studios are on
    the teaching page, not here. Projects still to decide (practice or teaching) stay in both for now. */
 const P=(window.PLIST||[]).filter(p=>p.kind!=='t').map((p,i)=>({...p,out:[...p.out],plat:[...p.plat],i}));
 /* outcomes merged into four: Exhibition · Live-build / Installation · Studio / Workshop · Digital */
@@ -659,7 +659,7 @@ if(document.fonts)document.fonts.ready.then(layout);
 {const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PC={Grassspace:'#52ff3d',Colllab:'#29c5ff',UCSI:'#ff3426',DorisQuek:'#121212'};
-/* the same list as the Archive below (project-list.js), names with their Chinese titles */
+/* the same list as the Archive below (data/projects.js), names with their Chinese titles */
 const P=(window.PLIST||[]).filter(p=>p.kind!=='t').map(p=>({n:p.n+(p.zh?' '+p.zh:''),y:p.y,g:p.g,f:p.f,id:p.id,plat:[...p.plat]}));
 
 
