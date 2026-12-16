@@ -34,7 +34,7 @@ Page addresses never change, because links to the site already exist.
 | Folder | Holds | Chats |
 |---|---|---|
 | `/` | The real pages: `index`, `archive`, `about`, `research` (teaching), `colllab`, `grassspace`, `conversations`, `project.html?p=<id>`, the Doris Quek page | S, D |
-| `data/` (planned, S2–S3) | `projects.js` (the one project list), `project-pages.js`, `teaching.js`, `awards.js`, `home.js` | C |
+| `data/` (S2 started, S3 next) | `projects.js` (the one project list, done), planned: `project-pages.js`, `teaching.js`, `awards.js`, `home.js` | C |
 | `assets/` (planned, S4) | `site.css` (look), `site.js` (workings) | D for CSS, S for JS |
 | `media/<project-id>/` | Photos and clips | C |
 | `drafts/` (planned) | `new-home`, `atlas-keramat`, `clip-editor`: not linked from the site | S |
@@ -42,7 +42,7 @@ Page addresses never change, because links to the site already exist.
 
 Until the planned folders exist, the content is in these places:
 - Project pages: `more.js` (`window.MORE`) and `less.js` (`window.LESS`).
-- The project list: `archive.html` `const P=[`. There are two copies, which must match.
+- The project list: `data/projects.js` (all 68 master rows; every page reads it). `project-list.js` is an empty pointer.
 - Homepage choices: `index.html` (`FR`, `LIST`, `PICKS`).
 - Awards: `conversations.html` (`C.awards`).
 - Look: `paper.css`, plus a `<style>` block in each page.
@@ -101,7 +101,7 @@ Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
 |---|---|---|---|---|
 | 1 ✓ | **S1 Merge** | Combines the open thread branches (teaching split, Doris Quek page, placeholders) into `design/paper-feel` and fixes the clashes. | Doris approves each branch | One draft branch, pages check clean |
 | 2 ✓ | **P** | Checks the merged draft, shows the list, publishes. | S1 | Live site matches the draft |
-| 3 | **S2 One list** | Builds `data/projects.js` from the approved master list. Archive, homepage and practice pages all read it. | S1, master list approved | No project list typed in any page |
+| 3 ✓ | **S2 One list** | Builds `data/projects.js` from the approved master list. Archive, homepage and practice pages all read it. | S1, master list approved | No project list typed in any page |
 | 4 | **S3 Data out** | Moves project text, awards and homepage choices out of the pages into `data/`. The artifact-only `BLOB` map goes to `tools/`. | S2 | Pages hold no content |
 | 5 | **S4 Look & workings** | Gathers page styles into `assets/site.css` and scripts into `assets/site.js`, and moves drafts to `drafts/`. | S3 | Each page is layout only |
 | 6 | **C.Grassspace** | Adds the missing Grassspace projects and checks the existing ones. | S2 | Every Grassspace project on the master list is online or marked "not online" |
@@ -119,3 +119,4 @@ Status lines:
 - 261212 P — Done: site check PASS (_reports/261212 Site check.md), About portrait OK, _reports kept off the live site (untracked, .gitignore), published 9925cab and live site confirmed / Left: none (next S2 One list once the master list is approved; site 968 MB, C.Films to bring under 900 MB) / Branch: design/paper-feel
 - 261212 Main (review, threads, setup) — Done: answers relayed to the thread chats, S1 Merge and P opened, Keep-chats-light rule added, S1 and P ticked / Left: next S2 One list (master list is final on the SSD) / Branch: design/paper-feel
 - 261216 Domain — Done: dorisq.work set as the Pages custom domain (CNAME on main), Wix www CNAME → dorisquek.github.io, HTTPS certificate approved / Left: optional GitHub domain verification (TXT); AAAA skipped (Wix has none) / Branch: design/paper-feel
+- 261216 S2 One list — Done: data/projects.js (68 master rows, codes, status, online) read by Archive, homepage, teaching, project, Colllab, Grassspace and Doris Quek pages; report _reports/261216 S2 One list.md / Left: Doris to decide 5 master-vs-site differences (KongsiKL year, Eco-Material practice, Symphony Pavilion, 5 years, Nyamok spelling); homepage choices and Grassspace services lists still type names (S3) / Branch: design/paper-feel
