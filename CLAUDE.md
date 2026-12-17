@@ -75,7 +75,9 @@ Until the planned folders exist, the content is in these places:
   - Rice Lightbox Noodle, Acrylic Tube Noodle
   - Casa Taynton, Forest School, Casa Sering, Tensile Flyship
 - **Unfolding Daylight** is Teaching (Doris, 12 Dec 2026).
-- **Still to decide:** Symphony Pavilion (practice or teaching). Don't move it until Doris decides.
+- **Symphony Pavilion** is Grassspace (Doris, 18 Dec 2026).
+- **Eco-Material × Water Workshop** is Teaching (Doris, 18 Dec 2026).
+- **Years kept as on the site** (Doris, 18 Dec 2026): Paper Reciprocal 2021, Bamboo Joinery 2022, Light-Up Sinderut 2024–25, Rustic Korean Bar 2016; Project Cosimo is 2022–23. The name is Light-Up Nyamok.
 - **Codes:** use GS 2600 / CL 2400 as placeholders where no project code is set.
 - **Master list:** one master project list in DQ Archive (`00 Master/02 Content`) becomes the source the site reads from.
 - **Focus order:** Creative Archival · Art & Curatorial · Material & Tectonic · Participatory Build · Space Activation.
@@ -107,7 +109,7 @@ Format: `<YYMMDD> <chat> — Done: … / Left: … / Branch: …`
 | 6 | **C.Grassspace** | Adds the missing Grassspace projects and checks the existing ones. | S2 | Every Grassspace project on the master list is online or marked "not online" |
 | 7 | **C.Colllab** | The same for Colllab. | S2 | As above |
 | 8 | **C.Doris Quek** | The same for Doris Quek. | S2 | As above |
-| 9 | **C.Teaching** | The teaching page and UCSI studios, and the Symphony Pavilion / Unfolding Daylight decision. | S1 | Studios complete, decision recorded |
+| 9 | **C.Teaching** | The teaching page and UCSI studios (Symphony Pavilion and Unfolding Daylight are decided). | S1 | Studios complete, decision recorded |
 | 10 | **C.About** | Bio, education, CV facts, awards and talks (About and Conversations). | none | No to-confirm text left there |
 | 11 | **C.Films** | Moves long films to YouTube/Vimeo links and keeps short clips. | S1 | Site under 900 MB |
 | 12 | **D1 Tidy** | Applies `DESIGN.md`: contrast, mobile 390 px, consistent spacing. | S4 | Design checks clean on every page |
@@ -120,3 +122,4 @@ Status lines:
 - 261212 Main (review, threads, setup) — Done: answers relayed to the thread chats, S1 Merge and P opened, Keep-chats-light rule added, S1 and P ticked / Left: next S2 One list (master list is final on the SSD) / Branch: design/paper-feel
 - 261216 Domain — Done: dorisq.work set as the Pages custom domain (CNAME on main), Wix www CNAME → dorisquek.github.io, HTTPS certificate approved / Left: optional GitHub domain verification (TXT); AAAA skipped (Wix has none) / Branch: design/paper-feel
 - 261216 S2 One list — Done: data/projects.js (68 master rows, codes, status, online) read by Archive, homepage, teaching, project, Colllab, Grassspace and Doris Quek pages; report _reports/261216 S2 One list.md / Left: Doris to decide 5 master-vs-site differences (KongsiKL year, Eco-Material practice, Symphony Pavilion, 5 years, Nyamok spelling); homepage choices and Grassspace services lists still type names (S3) / Branch: design/paper-feel
+- 261218 S2 One list b — Done: Doris's 5 answers in data/projects.js and Decisions (KongsiKL 2018, Eco-Material Teaching, Symphony Pavilion Grassspace, Project Cosimo 2022–23, other site years kept, Light-Up Nyamok); pages checked / Left: update the master list on the SSD to match (KongsiKL 2016→2018, Eco-Material Colllab→Teaching, 4 years); next S3 Data out / Branch: design/paper-feel
