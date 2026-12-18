@@ -155,7 +155,7 @@
       var d=new Date(document.lastModified);
       var ed=isNaN(d)?'':d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear();
       var c=document.createElement('aside');c.className='pp-colo';c.setAttribute('aria-label','Colophon');
-      c.innerHTML='<p class="pp-lbl">Colophon</p><p>Doris Quek, <em>Selected works, 2012–2026</em>. Set in IBM Plex Serif, IBM Plex Mono and Inter.'
+      c.innerHTML='<p class="pp-lbl">Colophon</p><p>Doris Quek, <em>Selected works, 2012–2026</em>. Set in Crimson Text, IBM Plex Mono and Inter.'
         +(ed?' This edition '+ed+'.':'')+'</p>';
       foot.parentNode.insertBefore(c,foot);
     }

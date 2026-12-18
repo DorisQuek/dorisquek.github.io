@@ -3,9 +3,11 @@
 A quiet "paper" look: off-white page, black text, hairline rules, and colour only where it carries meaning (practice, focus).
 
 ## Fonts
-- **IBM Plex Serif:** page titles and project names.
+- **Crimson Text:** page titles and project names, including the homepage name (replaced IBM Plex Serif, 19 Dec 2026). Weights 400 / 600 / 700.
 - **IBM Plex Mono:** section labels, years, quotes and small caps-style tags. Usually `500 11px/1.5`, uppercase, letter-spacing `.06em`.
 - **Inter:** body and small text, `12–14px/1.5`. The bio's lead paragraph is larger (17 px on phones).
+- **Raleway:** every other word on the homepage only (trial, 19 Dec 2026); other pages keep Plex Mono and Inter.
+- **Chinese:** Noto Sans TC / Noto Serif TC.
 - No other fonts (Fraunces is not used).
 
 ## Colours

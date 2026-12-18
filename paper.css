@@ -38,7 +38,7 @@
 .pp-note{font:400 11px/1.5 Inter,sans-serif;color:var(--mute);border-top:var(--hair);padding-top:8px;margin:0 0 18px}
 .pp-note p{margin:0 0 8px}
 .pp-note span{display:block;font:400 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--crop)}
-.pp-q p{font:italic 400 15px/1.4 "IBM Plex Serif",Georgia,serif;color:var(--ink)}
+.pp-q p{font:italic 400 15px/1.4 "Crimson Text",Georgia,serif;color:var(--ink)}
 @media (min-width:1100px){
   #page .omb{position:relative}
   .pp-note{float:right;clear:right;width:132px;margin:4px -152px 24px 0}
@@ -210,7 +210,7 @@
 #page .narr .nax{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0}
 #page .narr .nax img{width:100%;height:auto;display:block}
 #page .narr .nlb{position:absolute;left:var(--x);top:var(--y);width:var(--w);font:400 12px/1.5 Inter,sans-serif;color:#555}
-#page .narr .nlb b{display:block;font:500 15px/1.3 "IBM Plex Serif",serif;color:#121212;margin-bottom:4px}
+#page .narr .nlb b{display:block;font:500 15px/1.3 "Crimson Text",serif;color:#121212;margin-bottom:4px}
 @media (max-width:900px){
   #page .kplan{grid-template-columns:1fr}#page .kplan .zpl{text-align:left;columns:2;padding-top:12px}#page .kplan .zpl button{text-align:left}
   #page .narr{aspect-ratio:auto;display:flex;flex-direction:column;gap:6px}
@@ -223,7 +223,7 @@
 .joints{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 72px}
 .joints .jtx{grid-column:1/3;grid-row:1/3;align-self:start;padding-right:16px}
 .joints .jtx p{font:500 11px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px;color:#777}
-.joints .jtx ol{list-style:none;margin:0;padding:0;font:15px/1.7 'IBM Plex Serif',serif;counter-reset:j}
+.joints .jtx ol{list-style:none;margin:0;padding:0;font:15px/1.7 'Crimson Text',serif;counter-reset:j}
 .joints .jtx li{counter-increment:j}
 .joints .jtx li::before{content:counter(j,decimal-leading-zero);font:11px 'IBM Plex Mono',monospace;color:#999;margin-right:10px}
 .joints .jv{margin:0}
@@ -247,7 +247,7 @@
 .joints .jv{position:relative;outline:none}
 .joints .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;opacity:0;transition:opacity .25s;color:#121212}
 .joints .jv figcaption b{font:500 11px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.joints .jv figcaption span{font:13px/1.35 'IBM Plex Serif',serif}
+.joints .jv figcaption span{font:13px/1.35 'Crimson Text',serif}
 .joints .jv:hover figcaption,.joints .jv:focus-visible figcaption,.joints .jv:focus figcaption{opacity:1}
 /* drawings that come apart and fit back together: --dx/--dy is how far piece A must move against piece B to close the joint; --ex/--ey a short pull apart along the same line */
 .dan{position:relative;display:block;aspect-ratio:1;width:100%}
@@ -271,14 +271,14 @@
 .jrow .jv video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f1f1ee}
 .jrow .jv figcaption{position:absolute;inset:0;margin:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px;opacity:0;transition:opacity .25s;color:#121212}
 .jrow .jv figcaption b{font:500 10px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.jrow .jv figcaption span{font:12px/1.3 'IBM Plex Serif',serif}
+.jrow .jv figcaption span{font:12px/1.3 'Crimson Text',serif}
 .jrow .jv:hover figcaption,.jrow .jv:focus figcaption{opacity:1}
 @media (max-width:900px){.jrow{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:500px){.jrow .jv figcaption{padding:5px;gap:1px}.jrow .jv figcaption b{font-size:8px;margin-bottom:2px}.jrow .jv figcaption span{font-size:9px;line-height:1.2}}
 
 /* KongsiKL: event types along the top, the partnership diagram and the event photo below; everything fades from one state to the next */
 .prog{margin:64px 0 72px}
-.prog .pghd p{font:15px/1.6 'IBM Plex Serif',serif;margin:10px 0 0;max-width:560px}
+.prog .pghd p{font:15px/1.6 'Crimson Text',serif;margin:10px 0 0;max-width:560px}
 .pgtabs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 22px;border-bottom:1px solid #e4e4e0;padding-bottom:12px}
 .pgtabs button{font:500 12px/1 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;background:none;border:0;padding:6px 2px;color:#8a8a86;cursor:pointer;position:relative;transition:color .3s}
 .pgtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;background:#121212;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
@@ -304,7 +304,7 @@
 .pgph figcaption{position:relative;min-height:5.5em;margin-top:10px}
 .pgph figcaption>span{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease;font:12px/1.5 Inter,sans-serif;color:#555}
 .pgph figcaption>span.on{opacity:1;transform:none}
-.pgph figcaption b{display:block;font:15px/1.4 'IBM Plex Serif',serif;color:#121212;font-weight:400}
+.pgph figcaption b{display:block;font:15px/1.4 'Crimson Text',serif;color:#121212;font-weight:400}
 .pgph figcaption i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#888}
 .pgph figcaption em{display:block;font-style:normal}
 @media (max-width:760px){
@@ -339,7 +339,7 @@
 .pgcap>span{grid-area:1/1;align-self:end;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
 .pgcap>span.on{opacity:1;transform:none}
 .pgcap i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-.pgcap b{display:block;font:400 clamp(18px,2.1vw,28px)/1.2 'IBM Plex Serif',serif}
+.pgcap b{display:block;font:400 clamp(18px,2.1vw,28px)/1.2 'Crimson Text',serif}
 .pgstage .pgdia{position:absolute;right:18px;top:18px;width:min(40%,420px);aspect-ratio:1;background:rgba(255,255,255,.9);border-radius:50%;z-index:2;backdrop-filter:blur(4px)}
 .pgstage .pgdia .pgring{width:58%}
 .pgstage .pgdia .pgc{scale:.94}
@@ -401,7 +401,7 @@
 /* === urban-linear-park === */
 /* the axonometric through the day: frames cross-fade on a fixed frame (no layout shift); ticks per group, play/pause */
 #page .ulpt,#page .ulpx{margin:56px 0 64px}
-#page .ulhd p{font:15px/1.6 'IBM Plex Serif',serif;margin:10px 0 0;max-width:560px}
+#page .ulhd p{font:15px/1.6 'Crimson Text',serif;margin:10px 0 0;max-width:560px}
 #page .ulst{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#fff;overflow:hidden}
 #page .ulst img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
 #page .ulst img.on{opacity:1}
@@ -440,7 +440,7 @@
 #page .ulsxt p{grid-area:1/1;margin:0;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
 #page .ulsxt p.on{opacity:1;transform:none;visibility:visible}
 #page .ulsxt i{display:block;font:500 11px/1.6 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#8a8a86}
-#page .ulsxt b{display:block;font:400 26px/1.2 'IBM Plex Serif',serif;color:#121212;margin:4px 0 10px}
+#page .ulsxt b{display:block;font:400 26px/1.2 'Crimson Text',serif;color:#121212;margin:4px 0 10px}
 #page .ulsxt span{display:block;font:13px/1.6 Inter,sans-serif;color:#444}
 @media (min-width:1100px){#page .ulpt,#page .ulpx{margin-right:-152px}}
 @media (max-width:760px){
